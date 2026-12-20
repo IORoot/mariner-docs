@@ -7,9 +7,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { parse, rendererNames } from "mariner";
+import { parse, rendererNames } from "mariner-js";
 import { isLargeFence, pictureName } from "../.vitepress/diagrams.ts";
-import { MARINER, parseMarkdown, markdownPages, read, REPO, SITE, walk, type MdNode } from "./lib.ts";
+import { markdownPages, parseMarkdown, POLLER, read, REPO, SITE, walk, type MdNode } from "./lib.ts";
 
 const CHECK_DIR = join(SITE, ".check");
 const NOT_CODE = new Set(["sh", "text", "output"]);
@@ -64,7 +64,7 @@ const marinerProblems = async (block: Block): Promise<string[]> => {
 
 /** Every `yaml` block is a poller config, and must read as one with the poller's own parser. */
 const yamlProblems = async (block: Block): Promise<string[]> => {
-  const { parseConfig } = (await import(pathToFileURL(join(MARINER, "packages/poller/src/index.ts")).href)) as {
+  const { parseConfig } = (await import(pathToFileURL(join(POLLER, "src/index.ts")).href)) as {
     parseConfig: (text: string) => unknown;
   };
   try {
@@ -77,25 +77,19 @@ const yamlProblems = async (block: Block): Promise<string[]> => {
   }
 };
 
-/** Type-checks every `ts` block at once, each as its own module, with the workspace packages mapped in. */
+/** Type-checks every `ts` block at once, each as its own module, against the installed mariner-js. */
 const typeProblems = (tsBlocks: Block[]): string[] => {
   rmSync(CHECK_DIR, { recursive: true, force: true });
   mkdirSync(CHECK_DIR, { recursive: true });
   tsBlocks.forEach((block, index) => {
     writeFileSync(join(CHECK_DIR, `block-${index}.ts`), `${block.value}\nexport {};\n`);
   });
-  const paths = {
-    mariner: [join(MARINER, "packages/mariner/src/index.ts")],
-    "mariner/remark": [join(MARINER, "packages/mariner/src/remark.ts")],
-    "mariner/markdown-it": [join(MARINER, "packages/mariner/src/markdown-it.ts")],
-    "mariner/update-server": [join(MARINER, "packages/mariner/src/update-server.ts")],
-  };
   writeFileSync(
     join(CHECK_DIR, "tsconfig.json"),
     JSON.stringify(
       {
         extends: "../tsconfig.json",
-        compilerOptions: { types: ["node"], paths, noEmit: true },
+        compilerOptions: { types: ["node"], noEmit: true },
         include: ["./*.ts"],
       },
       null,

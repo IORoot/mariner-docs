@@ -20,27 +20,16 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      # The docs link the library by path (`link:../mariner/packages/mariner`), so it is checked out beside them.
-      # The library is private, so both checkouts use the publish token, which needs read access to it.
+      # The library comes from npm (mariner-js), so only this repo is checked out.
       - uses: actions/checkout@v4
         with:
           path: mariner-docs
-
-      - uses: actions/checkout@v4
-        with:
-          repository: IORoot/mariner.js
-          token: ${{ secrets.PAGES_PUBLISH_TOKEN }}
-          path: mariner
 
       - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Install the library
-        working-directory: mariner
-        run: pnpm install --frozen-lockfile
 
       - name: Install the docs
         working-directory: mariner-docs

@@ -2,7 +2,7 @@ import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import { remarkMariner } from "mariner/remark";
+import { remarkMariner } from "mariner-js/remark";
 
 const markdown = `# Network
 

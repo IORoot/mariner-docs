@@ -6,7 +6,7 @@
     "build": "tsc --noEmit -p . && vite build"
   },
   "dependencies": {
-    "mariner": "link:../../../mariner/packages/mariner"
+    "mariner-js": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

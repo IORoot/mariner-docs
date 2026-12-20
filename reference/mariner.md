@@ -9,7 +9,7 @@ Everything the `mariner` package exports. Each heading is one export, named as i
 Draws Source into an element, which needs a size. It never rejects: if the diagram can't be drawn, the element shows an error box and the result is `undefined`. Use [`parse`](#parse) to get the error itself. See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-2
-import { render } from "mariner";
+import { render } from "mariner-js";
 declare const element: HTMLElement;
 const view = await render("server web", element, { meter: true });
 ```
@@ -19,7 +19,7 @@ const view = await render("server web", element, { meter: true });
 Replaces every `mariner` block under `root` with its diagram, and resolves to the views of those that could be drawn. A block already drawn is left alone, so calling it again after the page changes is safe. Call `dispose` on each view before removing its part of the page. See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-2
-import { run } from "mariner";
+import { run } from "mariner-js";
 declare const page: HTMLElement;
 const views = await run({ root: page, height: "300px" });
 ```
@@ -29,7 +29,7 @@ const views = await run({ root: page, height: "300px" });
 The options of [`run`](#run): every [`RenderOptions`](#RenderOptions) field, plus `root` (where to look, the whole document by default), `height` (the CSS height of each diagram, `"400px"` by default) and `onChange`, which gets the new Source and its element after an edit made in an editable diagram. See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts
-import type { RunOptions } from "mariner";
+import type { RunOptions } from "mariner-js";
 
 const options: RunOptions = {
   height: "300px",
@@ -42,7 +42,7 @@ const options: RunOptions = {
 The options of [`render`](#render). `renderer` names a registered renderer and wins over the Source's header. `meter` starts with the performance meter shown. `animate` and `labels` control motion and labels. `editable` lets the user change the diagram, and each change is reported through the view's `edit` event. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
 
 ```ts
-import type { RenderOptions } from "mariner";
+import type { RenderOptions } from "mariner-js";
 
 const options: RenderOptions = { renderer: "iso-pixel", meter: false, editable: true };
 ```
@@ -52,7 +52,7 @@ const options: RenderOptions = { renderer: "iso-pixel", meter: false, editable: 
 A drawn diagram. Its methods change what is shown without changing the Source: `setMap` replaces the diagram, `setCamera` moves the camera, `select` and `focus` pick a Node or Link, `setCollapsed` opens or closes Platforms, and `dispose` removes it. Several methods throw for an id that is not in the diagram, changing nothing; each one's comment in the source says so. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
-import type { View } from "mariner";
+import type { View } from "mariner-js";
 
 type Dispose = View["dispose"];
 ```
@@ -62,7 +62,7 @@ type Dispose = View["dispose"];
 The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, and `edit`, which fires for each change the user makes in an editable view. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
-import type { ViewEvents } from "mariner";
+import type { ViewEvents } from "mariner-js";
 
 type EditPayload = ViewEvents["edit"];
 ```
@@ -72,7 +72,7 @@ type EditPayload = ViewEvents["edit"];
 What is drawn behind the diagram: a `colour` (a CSS hex value, in place of the theme's), and a `grid`. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
-import type { Backdrop } from "mariner";
+import type { Backdrop } from "mariner-js";
 
 const backdrop: Backdrop = { colour: "#101820" };
 ```
@@ -82,7 +82,7 @@ const backdrop: Backdrop = { colour: "#101820" };
 A grid behind the diagram: `kind` is `"line"` or `"dot"`, `size` is the spacing in `unit`s, which are map `"units"` or screen `"px"`, and `colour` is its CSS hex value. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
-import type { BackdropGrid } from "mariner";
+import type { BackdropGrid } from "mariner-js";
 
 const grid: BackdropGrid = { kind: "dot", size: 16, unit: "px", colour: "#334455" };
 ```
@@ -92,7 +92,7 @@ const grid: BackdropGrid = { kind: "dot", size: 16, unit: "px", colour: "#334455
 The colours a renderer draws in. `palette` holds named CSS hex colours, `roles` names the palette colour of each part (such as `body`), and `background`, `outline`, `text` and `textBackground` are CSS hex values. Build a variant of an existing one with [`extendTheme`](#extendTheme). See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
-import type { Theme } from "mariner";
+import type { Theme } from "mariner-js";
 
 type ThemeName = Theme["name"];
 ```
@@ -102,7 +102,7 @@ type ThemeName = Theme["name"];
 Returns a theme like `base`, with `changes` applied. `palette`, `shades` and `roles` are merged entry by entry, so one colour can be overridden or added on its own. For a wholly different palette, write a `Theme` from scratch. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts fold=1-1
-import { extendTheme, navy } from "mariner";
+import { extendTheme, navy } from "mariner-js";
 const warm = extendTheme(navy, { name: "warm", background: "#2a1a0a" });
 ```
 
@@ -111,7 +111,7 @@ const warm = extendTheme(navy, { name: "warm", background: "#2a1a0a" });
 The default theme of the lowpoly renderer. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
-import { navy, type Theme } from "mariner";
+import { navy, type Theme } from "mariner-js";
 
 const theme: Theme = navy;
 ```
@@ -121,7 +121,7 @@ const theme: Theme = navy;
 A theme of the original Game Boy's four greens, for the pixel renderer. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
-import { gameboy, type Theme } from "mariner";
+import { gameboy, type Theme } from "mariner-js";
 
 const theme: Theme = gameboy;
 ```
@@ -131,7 +131,7 @@ const theme: Theme = gameboy;
 A theme of the PICO-8 palette, for the pixel renderer. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
-import { pico8, type Theme } from "mariner";
+import { pico8, type Theme } from "mariner-js";
 
 const theme: Theme = pico8;
 ```
@@ -141,7 +141,7 @@ const theme: Theme = pico8;
 Adds a renderer, which the Source's header can then name. `theme` is the colours it draws in; without one it takes the pixel renderer's. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
 
 ```ts fold=1-2
-import { registerRenderer } from "mariner";
+import { registerRenderer } from "mariner-js";
 declare const create: Parameters<typeof registerRenderer>[1];
 registerRenderer("my-renderer", create);
 ```
@@ -151,7 +151,7 @@ registerRenderer("my-renderer", create);
 The names of every registered renderer, in the order they were registered. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
 
 ```ts
-import { rendererNames } from "mariner";
+import { rendererNames } from "mariner-js";
 
 const names: string[] = rendererNames();
 ```
@@ -163,7 +163,7 @@ const names: string[] = rendererNames();
 Turns Source text into a laid-out Map. Rejects with a [`ParseError`](#ParseError) when the Source is wrong. See [Map](/learn/from-text-to-picture#map) in Learn.
 
 ```ts fold=1-1
-import { parse } from "mariner";
+import { parse } from "mariner-js";
 const map = await parse("cloud internet \"Internet\"\nserver web \"Web\"\ninternet --> web : HTTPS");
 ```
 
@@ -172,9 +172,29 @@ const map = await parse("cloud internet \"Internet\"\nserver web \"Web\"\nintern
 The Map: the renderer-agnostic JSON model of a laid-out diagram, which [`parse`](#parse) returns. Positions and sizes are integer units. Its `nodes` are flat, and containment is expressed by each node's `parent`. See [Map](/learn/from-text-to-picture#map) in Learn.
 
 ```ts
-import type { MarinerMap } from "mariner";
+import type { MarinerMap } from "mariner-js";
 
 type Nodes = MarinerMap["nodes"];
+```
+
+### MapNode {#MapNode}
+
+One Object in a [`MarinerMap`](#MarinerMap)'s `nodes`, with its `id`, which live values are sent under. See [Map](/learn/from-text-to-picture#map) in Learn.
+
+```ts
+import type { MapNode } from "mariner-js";
+
+type Id = MapNode["id"];
+```
+
+### MapLink {#MapLink}
+
+One Link in a [`MarinerMap`](#MarinerMap)'s `links`. Its `id`, when the Source gives one, is the id live values are sent under for it. See [Map](/learn/from-text-to-picture#map) in Learn.
+
+```ts
+import type { MapLink } from "mariner-js";
+
+type Id = MapLink["id"];
 ```
 
 ### ParseError {#ParseError}
@@ -182,7 +202,7 @@ type Nodes = MarinerMap["nodes"];
 A problem in the Source, with a `line` and a `column` (both 1-based). Rejected by [`parse`](#parse). See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-1
-import { ParseError, parse } from "mariner";
+import { ParseError, parse } from "mariner-js";
 try {
   await parse("server web \"unclosed");
 } catch (error) {
@@ -195,7 +215,7 @@ try {
 The Source uses an entity type that no registered pack defines. A kind of [`ParseError`](#ParseError), with the name in `entityType`. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
-import { UnknownEntityError } from "mariner";
+import { UnknownEntityError } from "mariner-js";
 
 const isUnknown = (error: unknown): boolean => error instanceof UnknownEntityError;
 ```
@@ -205,7 +225,7 @@ const isUnknown = (error: unknown): boolean => error instanceof UnknownEntityErr
 Where an element is written in the Source: a node's statement with its block, followed by those of the objects it shares with another platform, or a link's line. See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-2
-import { sourceSpans, parse, type ElementRef } from "mariner";
+import { sourceSpans, parse, type ElementRef } from "mariner-js";
 declare const source: string;
 const ref: ElementRef = { kind: "node", id: "web" };
 const spans = sourceSpans(source, await parse(source), ref);
@@ -216,7 +236,7 @@ const spans = sourceSpans(source, await parse(source), ref);
 What to give [`parse`](#parse) as `previous` for the Source an edit makes: the Map, with a renamed node under its new id, so that it stays where it was. See [Map](/learn/from-text-to-picture#map) in Learn.
 
 ```ts fold=1-2
-import { parse, previousFor, editSource, type MarinerMap } from "mariner";
+import { parse, previousFor, editSource, type MarinerMap } from "mariner-js";
 declare const map: MarinerMap;
 declare const source: string;
 const edit = { type: "move" as const, id: "web", dx: 1, dy: 0 };
@@ -228,7 +248,7 @@ const next = await parse(editSource(source, map, edit), { previous: previousFor(
 A reference to a Node or a Link, by its kind and id. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```ts
-import type { ElementRef } from "mariner";
+import type { ElementRef } from "mariner-js";
 
 const web: ElementRef = { kind: "node", id: "web" };
 ```
@@ -238,7 +258,7 @@ const web: ElementRef = { kind: "node", id: "web" };
 What is at a point of the view: the topmost Node there, if any, and where that point is on the ground plane, in units. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```ts
-import type { Location } from "mariner";
+import type { Location } from "mariner-js";
 
 const at: Location = { node: "web", x: 2.5, y: -1 };
 ```
@@ -250,7 +270,7 @@ const at: Location = { node: "web", x: 2.5, y: -1 };
 Returns the Source with an [`Edit`](#Edit) made to it. `map` is the Map on screen, laid out from this `source`, and the edit is in its terms. Returns the Source unchanged if there is nothing to do. Throws an [`EditError`](#EditError) for an edit that can't be written, and a [`ParseError`](#ParseError) if the result doesn't parse. See [Edit](/learn/looking-and-changing#edit) in Learn.
 
 ```ts fold=1-2
-import { editSource, parse } from "mariner";
+import { editSource, parse } from "mariner-js";
 declare const source: string;
 const map = await parse(source);
 const next = editSource(source, map, { type: "move", id: "web", dx: 1, dy: 0 });
@@ -261,7 +281,7 @@ const next = editSource(source, map, { type: "move", id: "web", dx: 1, dy: 0 });
 One change to a diagram, of one of several kinds, such as `move`, `resize`, `scale` or `rotate` a Node. Passed to [`editSource`](#editSource). See [Edit](/learn/looking-and-changing#edit) in Learn.
 
 ```ts
-import type { Edit } from "mariner";
+import type { Edit } from "mariner-js";
 
 const move: Edit = { type: "move", id: "web", dx: 1, dy: 0 };
 ```
@@ -271,7 +291,7 @@ const move: Edit = { type: "move", id: "web", dx: 1, dy: 0 };
 An edit that can't be written into the Source, such as renaming a Node to an id that is taken. See [Edit](/learn/looking-and-changing#edit) in Learn.
 
 ```ts
-import { EditError } from "mariner";
+import { EditError } from "mariner-js";
 
 const isEditError = (error: unknown): boolean => error instanceof EditError;
 ```
@@ -281,7 +301,7 @@ const isEditError = (error: unknown): boolean => error instanceof EditError;
 A Node dragged by whole units on the ground plane: its `id`, the change in `dx` and `dy`, and `also`, the other Nodes that move by the same amount when several are selected. See [Edit](/learn/looking-and-changing#edit) in Learn.
 
 ```ts
-import type { NodeMove } from "mariner";
+import type { NodeMove } from "mariner-js";
 
 const move: NodeMove = { id: "web", dx: 1, dy: 0, also: ["db"] };
 ```
@@ -291,7 +311,7 @@ const move: NodeMove = { id: "web", dx: 1, dy: 0, also: ["db"] };
 The arrow a Link is written with: `-->`, `<-->`, `---`, `-.->` or `==>`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
 ```ts
-import type { LinkOperator } from "mariner";
+import type { LinkOperator } from "mariner-js";
 
 const arrow: LinkOperator = "-->";
 ```
@@ -303,7 +323,7 @@ const arrow: LinkOperator = "-->";
 A set of entity types and their skins, registered with [`registerEntities`](#registerEntities). `types` holds the types by the name the Source uses. `skins` gives, for each renderer, what that renderer draws for each type. See [Pack](/learn/kinds-of-thing#pack) in Learn.
 
 ```ts
-import type { EntityPack } from "mariner";
+import type { EntityPack } from "mariner-js";
 
 const pack: EntityPack = { types: {} };
 ```
@@ -313,7 +333,7 @@ const pack: EntityPack = { types: {} };
 An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, and the attributes it takes. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
-import type { EntityType } from "mariner";
+import type { EntityType } from "mariner-js";
 
 type Size = EntityType["size"];
 ```
@@ -323,7 +343,7 @@ type Size = EntityType["size"];
 Adds a pack's entity types and skins. A later pack replaces what an earlier one had under the same name. See [Pack](/learn/kinds-of-thing#pack) in Learn.
 
 ```ts fold=1-1
-import { registerEntities } from "mariner";
+import { registerEntities } from "mariner-js";
 registerEntities({ types: {} });
 ```
 
@@ -332,7 +352,7 @@ registerEntities({ types: {} });
 The name of every registered entity type, in the order they were registered. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
-import { entityTypeNames } from "mariner";
+import { entityTypeNames } from "mariner-js";
 
 const names: string[] = entityTypeNames();
 ```
@@ -342,7 +362,7 @@ const names: string[] = entityTypeNames();
 The registered entity type of this name, or `undefined` if there is none. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
-import { getEntityType } from "mariner";
+import { getEntityType } from "mariner-js";
 
 const size = getEntityType("server")?.size;
 ```
@@ -352,7 +372,7 @@ const size = getEntityType("server")?.size;
 The names of the basic primitive shapes that the basic entity types are drawn from. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
-import { primitiveNames } from "mariner";
+import { primitiveNames } from "mariner-js";
 
 const names: readonly string[] = primitiveNames;
 ```
@@ -364,7 +384,7 @@ const names: readonly string[] = primitiveNames;
 Adds named SVG icons, as their source text. A later icon replaces an earlier one of the same name. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
 
 ```ts fold=1-1
-import { registerIcons } from "mariner";
+import { registerIcons } from "mariner-js";
 registerIcons({ star: "<svg viewBox='0 0 10 10'><path d='M5 0l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z'/></svg>" });
 ```
 
@@ -373,7 +393,7 @@ registerIcons({ star: "<svg viewBox='0 0 10 10'><path d='M5 0l2 4 4 1-3 3 1 4-4-
 The name of every registered icon, in the order they were registered. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
 
 ```ts
-import { iconNames } from "mariner";
+import { iconNames } from "mariner-js";
 
 const names: string[] = iconNames();
 ```
@@ -383,7 +403,7 @@ const names: string[] = iconNames();
 Stops, or starts again, icons loading from paths and URLs. Pages that embed Source they don't trust should turn it off. It is allowed by default. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
 
 ```ts
-import { setIconUrlLoading } from "mariner";
+import { setIconUrlLoading } from "mariner-js";
 
 setIconUrlLoading(false);
 ```
@@ -395,7 +415,7 @@ setIconUrlLoading(false);
 How a label is set: its `size`, `color` and `background` (palette names, CSS colour names or hex values), its `font`, and its `offset`. The text may also say where clicking it leads. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import type { LabelLook } from "mariner";
+import type { LabelLook } from "mariner-js";
 
 const look: LabelLook = { size: 14, color: "#ffffff", font: "sans" };
 ```
@@ -405,7 +425,7 @@ const look: LabelLook = { size: 14, color: "#ffffff", font: "sans" };
 The fonts to offer for a label: the built-in ones, and the label's own font if that is another. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import { fontChoices } from "mariner";
+import { fontChoices } from "mariner-js";
 
 const choices: string[] = fontChoices({ font: "sans" });
 ```
@@ -415,7 +435,7 @@ const choices: string[] = fontChoices({ font: "sans" });
 The built-in label fonts: `pixel`, `sans`, `serif` and `mono`. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import { FONTS } from "mariner";
+import { FONTS } from "mariner-js";
 
 const fonts: readonly string[] = FONTS;
 ```
@@ -425,7 +445,7 @@ const fonts: readonly string[] = FONTS;
 Returns a label's offset with one of its two numbers changed to `typed`. The result is empty once both numbers are empty. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import { moveOffset } from "mariner";
+import { moveOffset } from "mariner-js";
 
 const offset: string = moveOffset({ offset: [2, 3] }, "x", "5");
 ```
@@ -435,7 +455,7 @@ const offset: string = moveOffset({ offset: [2, 3] }, "x", "5");
 Where a label can sit on its object: `top`, `bottom`, `left`, `right` or `center`. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import { POSITIONS } from "mariner";
+import { POSITIONS } from "mariner-js";
 
 const positions: readonly string[] = POSITIONS;
 ```
@@ -445,7 +465,7 @@ const positions: readonly string[] = POSITIONS;
 A platform's sides as seen in the default view, clockwise: `left`, `top`, `right`, `bottom`. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```ts
-import { NODE_SIDES } from "mariner";
+import { NODE_SIDES } from "mariner-js";
 
 const sides: readonly string[] = NODE_SIDES;
 ```
@@ -455,7 +475,7 @@ const sides: readonly string[] = NODE_SIDES;
 The names of what can move along a line, which the `traffic` attribute takes: `pulses`, `comet`, `gradient`, `dashes`, `packets`, `chevrons`, `dots` and `none`. See [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn.
 
 ```ts
-import { TRAFFIC } from "mariner";
+import { TRAFFIC } from "mariner-js";
 
 const traffic: readonly string[] = TRAFFIC;
 ```
@@ -465,7 +485,7 @@ const traffic: readonly string[] = TRAFFIC;
 What the header can set for every label at once: every label setting except where one links. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import type { SharedLookKey } from "mariner";
+import type { SharedLookKey } from "mariner-js";
 
 const key: SharedLookKey = "color";
 ```
@@ -475,19 +495,39 @@ const key: SharedLookKey = "color";
 Splits a hex colour into its solid colour and how solid it is, from 0 to 1. Names and plain hex values are solid. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
-import { splitAlpha } from "mariner";
+import { splitAlpha } from "mariner-js";
 
 const [colour, opacity]: readonly [string, number] = splitAlpha("#2255cc80");
 ```
 
+### richText {#richText}
+
+Makes a Label's Markdown or HTML safe to show outside the diagram, as a `DocumentFragment` with unsafe tags and attributes removed. Pass `linked` as `true` when the whole Label is already a link, so the text's own links are dropped. See [Label](/learn/what-is-in-a-diagram#label) in Learn.
+
+```ts fold=1-2
+import { richText } from "mariner-js";
+declare const document: Document;
+const fragment = richText(document, "**Web** server", false);
+```
+
 ## Colours
+
+### linkColours {#linkColours}
+
+The line colour and background a Link is drawn in, for a legend or a page that matches the diagram. It takes the Map, the Link (or just its `color`) and the same [`RenderOptions`](#RenderOptions) the Map is drawn with. See [Colour theme](/learn/kinds-of-thing#colour-theme) in Learn.
+
+```ts fold=1-2
+import { linkColours, parse } from "mariner-js";
+const map = await parse("server web\ndatabase db\nweb ==> db [id: wan1]");
+const { line, background } = linkColours(map, map.links[0]!);
+```
 
 ### createColourPicker {#createColourPicker}
 
 Makes a colour picker: a button showing the colour, which opens swatches, any colour of the system's own picker, and a way back to the default. A host page restyles it through its `data-mariner` hooks. See [Colour theme](/learn/kinds-of-thing#colour-theme) in Learn.
 
 ```ts fold=1-2
-import { createColourPicker } from "mariner";
+import { createColourPicker } from "mariner-js";
 declare const document: Document;
 const picker = createColourPicker(document, {
   label: "Body",
@@ -503,7 +543,7 @@ const picker = createColourPicker(document, {
 The options of [`createColourPicker`](#createColourPicker): its `label`, the `name` of its custom colour input, the current `value`, the `swatches`, `onPick`, and optional `alpha`, `fallback` and `clearable`. See [Colour theme](/learn/kinds-of-thing#colour-theme) in Learn.
 
 ```ts
-import type { ColourPickerOptions } from "mariner";
+import type { ColourPickerOptions } from "mariner-js";
 
 const options: ColourPickerOptions = { label: "Body", name: "body", value: "", swatches: [], onPick: () => {} };
 ```
@@ -513,7 +553,7 @@ const options: ColourPickerOptions = { label: "Body", name: "body", value: "", s
 A colour for a percentage, from `from` up to the next band's `from`. A metric's bands decide the colour it is drawn in. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
-import type { Band } from "mariner";
+import type { Band } from "mariner-js";
 
 const warning: Band = { from: 80, colour: "#ffaa00" };
 ```
@@ -525,7 +565,7 @@ const warning: Band = { from: 80, colour: "#ffaa00" };
 One update: for each Object's or Link's id, its metrics' new values by name. Sent to [`createUpdateServer`](/reference/update-server#createUpdateServer) or applied with a view's `update`. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
-import type { LiveBatch } from "mariner";
+import type { LiveBatch } from "mariner-js";
 
 const batch: LiveBatch = { web: { cpu: { value: 42, unit: "%" } } };
 ```
@@ -535,7 +575,7 @@ const batch: LiveBatch = { web: { cpu: { value: 42, unit: "%" } } };
 A metric's latest value, with the unit it is shown in. Only the latest value is kept, never a history. `stale` is set once it is older than the stale timeout. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
-import type { LiveValue } from "mariner";
+import type { LiveValue } from "mariner-js";
 
 const cpu: LiveValue = { value: 42, unit: "%" };
 ```
@@ -545,7 +585,7 @@ const cpu: LiveValue = { value: 42, unit: "%" };
 A metric an Object or Link has had, as the list for it shows it: its `name`, `unit`, whether it is `shown`, when it last arrived (`at`), whether it is `stale`, and for a percentage the colour bands it is drawn with. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
-import type { LiveMetric } from "mariner";
+import type { LiveMetric } from "mariner-js";
 
 type Shown = LiveMetric["shown"];
 ```
@@ -555,7 +595,7 @@ type Shown = LiveMetric["shown"];
 The reply to an update: each id it could not apply, with why. The rest were applied. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
-import type { LiveReply } from "mariner";
+import type { LiveReply } from "mariner-js";
 
 const reply: LiveReply = { rejected: [{ id: "ghost", reason: "unknown id" }] };
 ```
@@ -565,7 +605,7 @@ const reply: LiveReply = { rejected: [{ id: "ghost", reason: "unknown id" }] };
 Connects a rendered view to the reference server's event stream at `url` (its `/events`), and applies each update and metric delete sent from then on. It only reads, so it needs no token. Returns a function that disconnects. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts fold=1-2
-import { connectUpdates, type View } from "mariner";
+import { connectUpdates, type View } from "mariner-js";
 declare const view: View;
 const disconnect = connectUpdates(view, "http://127.0.0.1:8787/events");
 ```
@@ -577,7 +617,7 @@ const disconnect = connectUpdates(view, "http://127.0.0.1:8787/events");
 Returns a handler for a `POST` whose JSON body is a [`LiveBatch`](#LiveBatch), and a `DELETE` of one metric at `/update/<id>/<metric>`. A missing or wrong token gets the same 401, so the reply reveals nothing about the token. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts fold=1-2
-import { createUpdateHandler, type View } from "mariner";
+import { createUpdateHandler, type View } from "mariner-js";
 declare const view: View;
 const handle = createUpdateHandler({
   token: "example-token",
@@ -591,7 +631,7 @@ const handle = createUpdateHandler({
 The options of [`createUpdateHandler`](#createUpdateHandler): the `token` a request must send, and the `update` and `remove` functions that apply each accepted change. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
-import type { UpdateHandlerOptions } from "mariner";
+import type { UpdateHandlerOptions } from "mariner-js";
 
 const options: UpdateHandlerOptions = {
   token: "example-token",
@@ -605,7 +645,7 @@ const options: UpdateHandlerOptions = {
 The request header that carries the shared token: `x-mariner-token`. See [Poller](/learn/live-data#poller) in Learn.
 
 ```ts
-import { TOKEN_HEADER } from "mariner";
+import { TOKEN_HEADER } from "mariner-js";
 
 const header: string = TOKEN_HEADER;
 ```
@@ -617,7 +657,7 @@ const header: string = TOKEN_HEADER;
 A voxel model as compact JSON, with one voxel per unit. `layers` run bottom up, and `colours` maps each character in the layers to a colour role. See [Skin](/learn/kinds-of-thing#skin) in Learn.
 
 ```ts
-import type { VoxelSkin } from "mariner";
+import type { VoxelSkin } from "mariner-js";
 
 const skin: VoxelSkin = { colours: { "#": "body" }, layers: [["#"]] };
 ```
@@ -627,7 +667,7 @@ const skin: VoxelSkin = { colours: { "#": "body" }, layers: [["#"]] };
 Builds a skin from the bytes of a MagicaVoxel `.vox` file. `roles` gives the colour role of each palette slot the model uses, numbered 1 to 255 as in MagicaVoxel's palette. See [Skin](/learn/kinds-of-thing#skin) in Learn.
 
 ```ts fold=1-1
-import { voxSkin } from "mariner";
+import { voxSkin } from "mariner-js";
 declare const bytes: Uint8Array;
 const skin = voxSkin(bytes, { 1: "body", 2: "roof" });
 ```
@@ -639,7 +679,7 @@ const skin = voxSkin(bytes, { 1: "body", 2: "roof" });
 Where the view looks: `panX` and `panY` (the offset of the view's target from the centre, in units), `zoom` (1 is the default scale), `yaw` (degrees of spin around the vertical axis), and optional `pitch` and `roll`. Plain numbers, so it can be saved and handed from one renderer to another. See [Camera](/learn/looking-and-changing#camera) in Learn.
 
 ```ts
-import type { Camera } from "mariner";
+import type { Camera } from "mariner-js";
 
 const camera: Camera = { panX: 0, panY: 0, zoom: 1, yaw: 45 };
 ```
@@ -649,7 +689,7 @@ const camera: Camera = { panX: 0, panY: 0, zoom: 1, yaw: 45 };
 The camera a new view starts with. See [Camera](/learn/looking-and-changing#camera) in Learn.
 
 ```ts
-import { DEFAULT_CAMERA, type Camera } from "mariner";
+import { DEFAULT_CAMERA, type Camera } from "mariner-js";
 
 const camera: Camera = DEFAULT_CAMERA;
 ```

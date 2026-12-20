@@ -7,7 +7,7 @@ Values reach a diagram as a batch, sent to the [update server](/live-data/update
 A batch is keyed by the id of a node or link in the diagram. Each id holds its [metrics](/learn/live-data#metric) by name:
 
 ```ts
-import type { LiveBatch } from "mariner";
+import type { LiveBatch } from "mariner-js";
 
 const batch: LiveBatch = { web: { up: true, cpu: { value: 42, unit: "%" } } };
 ```

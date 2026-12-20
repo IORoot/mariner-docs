@@ -2,7 +2,7 @@
  * Draws each Source in the browser and returns its picture as a PNG data URL, or the
  * parse error. Driven by `build.ts`, which saves the pictures under `public/diagrams`.
  */
-import { parse, registerIcons, render } from "mariner";
+import { parse, registerIcons, render } from "mariner-js";
 import { centringPan } from "../.vitepress/centre.ts";
 import { sampleIcons } from "../.vitepress/icons.ts";
 

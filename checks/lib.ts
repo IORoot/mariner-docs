@@ -7,8 +7,10 @@ import { unified } from "unified";
 export const SITE = new URL("..", import.meta.url).pathname;
 /** This repo: the docs site, with its quick starts and checks. */
 export const REPO = SITE;
-/** The mariner.js checkout the docs describe. Set MARINER_REPO if it is not at ../mariner. */
+/** The mariner.js checkout, read by the checks that need its source (not in the npm package). Set MARINER_REPO if it is not at ../mariner. */
 export const MARINER = resolve(SITE, process.env.MARINER_REPO ?? "../mariner");
+/** The mariner-poller checkout, which the poller-config check reads. Set MARINER_POLLER_REPO if it is not at ../mariner-poller. */
+export const POLLER = resolve(SITE, process.env.MARINER_POLLER_REPO ?? "../mariner-poller");
 export const DIST = join(SITE, ".vitepress", "dist");
 
 /** Every file under `dir` with one of `extensions`, skipping build output and dependencies. */

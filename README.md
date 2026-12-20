@@ -2,7 +2,7 @@
 
 The documentation site for [mariner.js](https://github.com/IORoot/mariner.js): quick starts, Learn, Guides and Reference. Built with VitePress.
 
-The library lives in a separate checkout. The site links to its `packages/mariner` and reads its source for the checks, from `../mariner` by default. Set `MARINER_REPO` to point somewhere else.
+The site installs the library from npm as `mariner-js`. Three checks also read sources that the package does not ship: the attribute tables, the glossary and the `MARINER_*` variables. They read a mariner.js checkout at `../mariner` by default (set `MARINER_REPO` to point somewhere else). The poller-config check reads a [mariner-poller](https://github.com/IORoot/mariner-poller) checkout at `../mariner-poller` (set `MARINER_POLLER_REPO`).
 
 ## Commands
 

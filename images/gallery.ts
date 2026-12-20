@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { rendererNames } from "mariner";
+import { rendererNames } from "mariner-js";
 import { pictureName } from "../.vitepress/diagrams.ts";
 import { SITE } from "../checks/lib.ts";
 
