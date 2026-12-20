@@ -6,8 +6,8 @@
     "build": "tsc --noEmit -p . && node build.ts"
   },
   "dependencies": {
-    "markdown-it": "^15.1.0",
-    "mariner-js": "^0.1.0"
+    "mariner-js": "^0.2.1",
+    "markdown-it": "^15.1.0"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.2.0",

@@ -276,6 +276,15 @@ const map = await parse(source);
 const next = editSource(source, map, { type: "move", id: "web", dx: 1, dy: 0 });
 ```
 
+### pinConnectionIds {#pinConnectionIds}
+
+Writes `[id: N]` on each link that has none, so the id a link has now is the one it keeps when another link is typed in above it later. Text that does not parse is returned as it is. See [id](/reference/block-language#id) in the block language, and [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+```ts
+import { pinConnectionIds } from "mariner-js";
+const pinned = pinConnectionIds("server a\nserver b\na --> b");
+```
+
 ### Edit {#Edit}
 
 One change to a diagram, of one of several kinds, such as `move`, `resize`, `scale` or `rotate` a Node. Passed to [`editSource`](#editSource). See [Edit](/learn/looking-and-changing#edit) in Learn.

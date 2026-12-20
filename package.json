@@ -14,7 +14,7 @@
     "format:check": "biome format ."
   },
   "dependencies": {
-    "mariner-js": "^0.1.0",
+    "mariner-js": "^0.2.1",
     "vitepress": "1.6.4"
   },
   "devDependencies": {
