@@ -38,6 +38,19 @@ jobs:
           SITE_BASE: /mariner-docs/
         run: pnpm build
 
+      # The playground is built from the library's repository and served beside the docs, at /mariner-docs/playground/.
+      - uses: actions/checkout@v4
+        with:
+          repository: IORoot/mariner.js
+          path: mariner
+
+      - name: Build the playground
+        working-directory: mariner
+        run: |
+          pnpm install --frozen-lockfile
+          cd packages/playground
+          pnpm exec vite build --base /mariner-docs/playground/ --outDir "$GITHUB_WORKSPACE/mariner-docs/.vitepress/dist/playground" --emptyOutDir
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist

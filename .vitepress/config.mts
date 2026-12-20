@@ -17,7 +17,8 @@ export default defineConfig({
   appearance: "dark",
   // Dead links to pages fail the build. Anchors are checked by checks/links.ts,
   // because VitePress does not check them (spike S2).
-  ignoreDeadLinks: false,
+  // The playground is built into the site beside the docs, so the docs do not have a page for it.
+  ignoreDeadLinks: [/^\/playground\//],
   themeConfig: {
     nav: [
       { text: "Quick start", link: "/quick-start/browser" },
@@ -28,6 +29,8 @@ export default defineConfig({
       { text: "Guides", link: "/guides/run-the-playground" },
       { text: "Agents", link: "/agents/" },
       { text: "Reference", link: "/reference/mariner" },
+      // The playground is a separate app built into the site, not a docs page.
+      { text: "Playground", link: "/playground/" },
     ],
     sidebar: [
       {
