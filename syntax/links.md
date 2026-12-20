@@ -2,7 +2,7 @@
 
 A link joins two nodes. It is written as the id it starts from, an operator, and the id it ends at, with an optional label after a colon:
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 database db "Orders"
 web --> db : SQL
@@ -19,7 +19,7 @@ The operator sets the look of the link:
 | `-.->`   | a dotted link with an arrow at the end   |
 | `==>`    | a heavy link with an arrow at the end    |
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 server c "C"
@@ -35,7 +35,7 @@ a ==> e
 ## Labels
 The text after the colon is drawn on the link. It runs to the `[` of any attributes, or to the end of the line. A label in quotes may contain spaces, and can be used when the text has a colon or a bracket in it:
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 database db "Orders"
 web --> db : "read/write, 20 ms"
@@ -47,7 +47,7 @@ Quoted labels cannot contain a quote mark.
 
 Attributes on a link name where it leaves and arrives. `from` and `to` take a side of the node, as `left`, `top`, `right` or `bottom`, and an optional offset along that side:
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 database db "Orders"
 web --> db [from: right, to: left]
@@ -55,7 +55,7 @@ web --> db [from: right, to: left]
 
 `via` gives points the link is routed through, in whole units, as `via: x,y x,y`:
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 database db "Orders"
 web --> db [via: 2,6 6,6]
@@ -67,7 +67,7 @@ Each link can also take an `id`, a colour, traffic and text styles. Those are li
 
 A link can end at a point on the ground instead of a node. Write the point as `x,y`. A loose end has no side, so it cannot be a `to:` target.
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 web --> 6,4
 ```

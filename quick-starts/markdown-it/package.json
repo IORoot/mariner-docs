@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "markdown-it": "^15.1.0",
-    "mariner": "link:../../../inframapper/packages/mariner"
+    "mariner": "link:../../../mariner/packages/mariner"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.2.0",

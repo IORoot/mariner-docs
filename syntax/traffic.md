@@ -4,7 +4,7 @@ Traffic is the moving mark drawn along a link, to show data flowing. A link with
 
 Set the mark with `traffic:`. The names are `pulses`, `comet`, `gradient`, `dashes`, `packets`, `chevrons`, `dots`, and `none`.
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 database db "Orders"
 web --> db [traffic: pulses]
@@ -12,49 +12,49 @@ web --> db [traffic: pulses]
 
 ## Each name
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: pulses]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: comet]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: gradient]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: dashes]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: packets]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: chevrons]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: dots]
 ```
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: none]
@@ -64,10 +64,10 @@ a --> b [traffic: none]
 
 `traffic-color` sets the colour of the mark, and `traffic-opacity` how solid it is, from 0 to 1:
 
-```mariner-picture
+```mariner zoom=2
 server a "A"
 server b "B"
 a --> b [traffic: comet, traffic-color: orange, traffic-opacity: 0.6]
 ```
 
-The idea of traffic is in [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn. Live values can change the traffic while the diagram is shown; see [Send live values](/guides/send-live-values).
+The idea of traffic is in [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn. Live values can change the traffic while the diagram is shown; see [Send live values](/live-data/send-values).

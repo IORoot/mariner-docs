@@ -1,22 +1,20 @@
-/** Draws the live diagrams on each page, in the browser only. */
+/// <reference types="vite/client" />
+/** Draws the live diagrams on each page as they come into view, in the browser only. */
 import DefaultTheme from "vitepress/theme";
+import "./custom.css";
 import type { Theme } from "vitepress";
 import { inBrowser } from "vitepress";
-import { sampleIcons } from "../icons.ts";
-
-const draw = async (): Promise<void> => {
-  const { registerIcons, run } = await import("mariner");
-  registerIcons(sampleIcons);
-  await run();
-};
+import { drawLive } from "./live.ts";
 
 const theme: Theme = {
   extends: DefaultTheme,
   enhanceApp({ router }) {
     if (!inBrowser) return;
-    const draw_ = () => setTimeout(() => void draw(), 0);
-    draw_();
-    router.onAfterRouteChange = () => draw_();
+    const later = () => {
+      setTimeout(drawLive, 0);
+    };
+    later();
+    router.onAfterRouteChange = later;
   },
 };
 

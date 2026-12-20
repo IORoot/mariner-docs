@@ -11,20 +11,30 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "vite";
-import { pictureName } from "../.vitepress/diagrams.ts";
-import { filesUnder, markdownPages, parseMarkdown, read, SITE, walk, type MdNode } from "../checks/lib.ts";
+import { isLargeFence, pictureName } from "../.vitepress/diagrams.ts";
+import { markdownPages, parseMarkdown, read, SITE, walk, type MdNode } from "../checks/lib.ts";
+import { galleryPictures } from "./gallery.ts";
 
 const PUBLIC = join(SITE, "public", "diagrams");
 
+/** One picture to draw: its Source, and whether it is the large size. */
+interface Request {
+  readonly source: string;
+  readonly large: boolean;
+}
+
 /** The Source of every `mariner` and `mariner-picture` block in the docs, by picture name. */
-export const sources = (): Map<string, string> => {
-  const found = new Map<string, string>();
+export const sources = (): Map<string, Request> => {
+  const found = new Map<string, Request>();
+  // The Renderers page's pictures are not in a fence, so they come from their own module.
+  for (const { name, source } of galleryPictures()) found.set(name, { source, large: true });
   for (const page of markdownPages()) {
     walk(parseMarkdown(read(join(SITE, page))), (node: MdNode) => {
       const kind = node.lang?.trim().split(/\s+/)[0];
       if (node.type === "code" && (kind === "mariner" || kind === "mariner-picture")) {
         const source = (node.value ?? "").trim();
-        found.set(pictureName(source), source);
+        const large = isLargeFence(node.meta);
+        found.set(pictureName(source, large), { source, large });
       }
     });
   }
@@ -52,7 +62,7 @@ const findChrome = (): string => {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const drawMissing = async (missing: [string, string][]): Promise<string[]> => {
+const drawMissing = async (missing: [string, Request][]): Promise<string[]> => {
   const server = await createServer({
     root: join(SITE, "images"),
     logLevel: "error",
@@ -103,16 +113,17 @@ const drawMissing = async (missing: [string, string][]): Promise<string[]> => {
       if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
       return result.value;
     };
-    await send("Emulation.setDeviceMetricsOverride", { width: 800, height: 600, deviceScaleFactor: 1, mobile: false });
+    // Wide enough for the large picture (1280 x 800) to be drawn whole.
+    await send("Emulation.setDeviceMetricsOverride", { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
     await send("Page.navigate", { url });
     for (let i = 0; i < 200 && !(await evaluate("typeof window.renderAll")).includes("function"); i++) await sleep(100);
-    const sourcesList = missing.map(([, source]) => source);
+    const requests = missing.map(([, request]) => request);
     const results: ({ png: string } | { error: string })[] = await evaluate(
-      `window.renderAll(${JSON.stringify(sourcesList)})`,
+      `window.renderAll(${JSON.stringify(requests)})`,
     );
     mkdirSync(PUBLIC, { recursive: true });
     results.forEach((result, i) => {
-      const [name, source] = missing[i]!;
+      const [name, { source }] = missing[i]!;
       if ("error" in result) failures.push(`${name} (${JSON.stringify(source.split("\n")[0])}): ${result.error}`);
       else writeFileSync(join(PUBLIC, name), Buffer.from(result.png.replace(/^data:image\/png;base64,/, ""), "base64"));
     });

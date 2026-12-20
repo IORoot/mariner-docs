@@ -1,22 +1,31 @@
-# Diagram language
+# Syntax
 
-How a `mariner` block turns into a diagram, one part at a time. Each section explains one part of the language, shows a diagram, a picture of it, and the source that makes it. Each diagram on these pages is drawn from the block shown under it, so the picture cannot drift from the code.
+How a `mariner` block turns into a diagram, one part at a time. Each section explains one part of the language, shows a live diagram and the source that makes it. Each diagram on these pages is drawn from the block shown under it, so the picture cannot drift from the code.
+
+Here is a complete block. It has a comment, two nodes and a link:
+
+```mariner zoom=2
+%% A web tier talking to its database
+server web "Web" [at: 0,0]
+database db "Orders"
+web --> db : SQL
+```
+
+Each line is a statement. `server` is the entity type, `web` the id, and `"Web"` the label. `[at: 0,0]` is an attribute in square brackets. `-->` is the link operator, and `: SQL` is the label on the link. The `%%` line is a comment, which is left out of the diagram.
 
 The names in each section link to their home in [Learn](/learn/), where the concept is explained first.
 
-- [Syntax](/reference/diagrams/syntax): the statements, comments, and the header line.
-- [Nodes](/reference/diagrams/nodes): the things in a diagram, their ids and labels.
-- [Entity types](/reference/diagrams/entity-types): every type a node can have, with a picture of each.
-- [Platforms](/reference/diagrams/platforms): nesting nodes inside zones, racks and other platforms.
-- [Links](/reference/diagrams/links): connections between nodes, their operators, labels and routes.
-- [Traffic](/reference/diagrams/traffic): the moving marks along a link.
-- [Icons](/reference/diagrams/icons): small pictures on the faces of an object.
-- [Colours](/reference/diagrams/colours): colour roles, named colours and hex colours.
-- [Placement](/reference/diagrams/placement): where each node goes on the ground.
-- [Header](/reference/diagrams/header): the settings written at the top of a block.
-- [Renderers](/reference/diagrams/renderers): the sixteen looks, one diagram in each.
-- [Live values](/reference/diagrams/live-values): batches of values, up and down, bands, bandwidth and stale values.
-- [Editing](/reference/diagrams/editing): changing a diagram on screen and writing the change back into the text.
-- [Errors](/reference/diagrams/errors): the messages a bad block produces, and what they mean.
+- [Statements](/syntax/statements): the statements, comments, and the header line.
+- [Nodes](/syntax/nodes): the things in a diagram, their ids and labels.
+- [Entity types](/syntax/entity-types): every type a node can have, with a picture of each.
+- [Platforms](/syntax/platforms): nesting nodes inside zones, racks and other platforms.
+- [Links](/syntax/links): connections between nodes, their operators, labels and routes.
+- [Traffic](/syntax/traffic): the moving marks along a link.
+- [Icons](/syntax/icons): small pictures on the faces of an object.
+- [Colours](/syntax/colours): colour roles, named colours and hex colours.
+- [Placement](/syntax/placement): where each node goes on the ground.
+- [Header](/syntax/header): the settings written at the top of a block.
+- [Editing](/syntax/editing): changing a diagram on screen and writing the change back into the text.
+- [Errors](/syntax/errors): the messages a bad block produces, and what they mean.
 
 For the attributes in square brackets, see [Block language](/reference/block-language).

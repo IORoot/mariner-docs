@@ -21,6 +21,6 @@ The picture updates as you type. Each change you make on screen is written back 
 
 To see every renderer draw the same diagram, use the renderer list in the playground. A diagram can also name one in its header; the [block language](/reference/block-language#renderer) lists the header settings.
 
-The playground also serves an MCP endpoint, so an AI tool can read and change the diagram too. See [connect an AI to the playground over MCP](/guides/connect-an-ai-over-mcp).
+The playground also serves an MCP endpoint, so an AI tool can read and change the diagram too. See [connect an AI to the playground over MCP](/agents/connect-over-mcp).
 
 To check your setup, run the tests with `pnpm test`, and `pnpm build` to build the playground.

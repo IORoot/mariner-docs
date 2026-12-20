@@ -1,6 +1,6 @@
 # mariner/update-server
 
-A Node HTTP server for live values. It takes updates at `POST /update`, lets a client delete one metric, and streams every accepted change to connected pages at `GET /events`. The pages read the stream with [`connectUpdates`](/reference/mariner#connectUpdates). The server runs in Node, not the browser.
+A Node HTTP server for live values, run as described in [Update server](/live-data/update-server) under Live data. It takes updates at `POST /update`, lets a client delete one metric, and streams every accepted change to connected pages at `GET /events`. The pages read the stream with [`connectUpdates`](/reference/mariner#connectUpdates). The server runs in Node, not the browser.
 
 ## createUpdateServer {#createUpdateServer}
 

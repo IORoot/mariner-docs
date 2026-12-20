@@ -82,13 +82,17 @@ export const checkLearnOrder = (): string[] => {
   return problems;
 };
 
-/** Guides and quick starts: the first prose mention of each term must be a link to its home. */
+/**
+ * Guides, quick starts and the sections that act on Learn's ideas: the first prose mention of each
+ * term must be a link to its home. Headings are titles, not prose, so they are not counted.
+ */
 export const checkFirstMentions = (): string[] => {
   const terms = glossaryTerms();
   const problems: string[] = [];
-  for (const page of markdownPages().filter((p) => p.startsWith("guides/") || p.startsWith("quick-start/"))) {
+  for (const page of markdownPages().filter((p) => /^(guides|quick-start|live-data|agents|renderers)\//.test(p))) {
     const seen = new Set<string>();
     const visit = (node: MdNode, linkedTo: string | undefined): void => {
+      if (node.type === "heading") return;
       const here = node.type === "link" ? node.url : linkedTo;
       if (node.type === "text" && node.value) {
         for (const term of terms) {

@@ -1,7 +1,9 @@
 import { defineConfig } from "vitepress";
 import { marinerMarkdown } from "./mariner-markdown.ts";
+import { marinerSource } from "./mariner-grammar.ts";
+import { navIcons } from "./nav-icons.ts";
 
-// Quick starts first, then Learn, Guides and Reference.
+// Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference: one section each.
 export default defineConfig({
   // The path the site is served from: `/` locally, `/<repo>/` on a project Pages site.
   base: process.env.SITE_BASE ?? "/",
@@ -11,19 +13,26 @@ export default defineConfig({
   vite: { esbuild: { tsconfigRaw: { compilerOptions: { target: "es2022" } } } },
   title: "mariner.js",
   description: "Isometric infrastructure diagrams from text",
+  // Starts in dark mode; a reader can still switch to light, and the choice is kept.
+  appearance: "dark",
   // Dead links to pages fail the build. Anchors are checked by checks/links.ts,
   // because VitePress does not check them (spike S2).
   ignoreDeadLinks: false,
   themeConfig: {
     nav: [
       { text: "Quick start", link: "/quick-start/browser" },
+      { text: "Syntax", link: "/syntax/" },
+      { text: "Renderers", link: "/renderers/" },
       { text: "Learn", link: "/learn/" },
+      { text: "Live data", link: "/live-data/" },
       { text: "Guides", link: "/guides/run-the-playground" },
+      { text: "Agents", link: "/agents/" },
       { text: "Reference", link: "/reference/mariner" },
     ],
     sidebar: [
       {
-        text: "Quick start",
+        text: `${navIcons["Quick start"]}Quick start`,
+        collapsed: true,
         items: [
           { text: "On a web page", link: "/quick-start/browser" },
           { text: "With remark", link: "/quick-start/remark" },
@@ -32,7 +41,50 @@ export default defineConfig({
         ],
       },
       {
-        text: "Learn",
+        text: `${navIcons.Syntax}Syntax`,
+        collapsed: true,
+        items: [
+          { text: "Overview", link: "/syntax/" },
+          { text: "Statements", link: "/syntax/statements" },
+          { text: "Nodes", link: "/syntax/nodes" },
+          { text: "Entity types", link: "/syntax/entity-types" },
+          { text: "Platforms", link: "/syntax/platforms" },
+          { text: "Links", link: "/syntax/links" },
+          { text: "Traffic", link: "/syntax/traffic" },
+          { text: "Icons", link: "/syntax/icons" },
+          { text: "Colours", link: "/syntax/colours" },
+          { text: "Placement", link: "/syntax/placement" },
+          { text: "Header", link: "/syntax/header" },
+          { text: "Editing", link: "/syntax/editing" },
+          { text: "Errors", link: "/syntax/errors" },
+        ],
+      },
+      {
+        text: `${navIcons.Renderers}Renderers`,
+        collapsed: true,
+        items: [
+          { text: "Overview", link: "/renderers/" },
+          { text: "iso-pixel", link: "/renderers/#iso-pixel" },
+          { text: "gameboy", link: "/renderers/#gameboy" },
+          { text: "iso-lowpoly", link: "/renderers/#iso-lowpoly" },
+          { text: "sketch", link: "/renderers/#sketch" },
+          { text: "colour-pencil", link: "/renderers/#colour-pencil" },
+          { text: "minimal", link: "/renderers/#minimal" },
+          { text: "tech", link: "/renderers/#tech" },
+          { text: "storybook", link: "/renderers/#storybook" },
+          { text: "specimen", link: "/renderers/#specimen" },
+          { text: "anime", link: "/renderers/#anime" },
+          { text: "clean", link: "/renderers/#clean" },
+          { text: "duotone", link: "/renderers/#duotone" },
+          { text: "cobalt", link: "/renderers/#cobalt" },
+          { text: "scifi", link: "/renderers/#scifi" },
+          { text: "biodome", link: "/renderers/#biodome" },
+          { text: "standard", link: "/renderers/#standard" },
+        ],
+      },
+      {
+        text: `${navIcons.Learn}Learn`,
+        collapsed: true,
         items: [
           { text: "Introduction", link: "/learn/" },
           { text: "From text to picture", link: "/learn/from-text-to-picture" },
@@ -44,49 +96,50 @@ export default defineConfig({
         ],
       },
       {
-        text: "Guides",
+        text: `${navIcons["Live data"]}Live data`,
+        collapsed: true,
+        items: [
+          { text: "Overview", link: "/live-data/" },
+          { text: "Send values", link: "/live-data/send-values" },
+          { text: "Poller", link: "/live-data/poller" },
+          { text: "Update server", link: "/live-data/update-server" },
+          { text: "Values in a diagram", link: "/live-data/values" },
+        ],
+      },
+      {
+        text: `${navIcons.Guides}Guides`,
+        collapsed: true,
         items: [
           { text: "Run the playground locally", link: "/guides/run-the-playground" },
-          { text: "Connect an AI to the playground over MCP", link: "/guides/connect-an-ai-over-mcp" },
-          { text: "Send live values to a diagram", link: "/guides/send-live-values" },
           { text: "Set how a diagram looks", link: "/guides/set-how-a-diagram-looks" },
         ],
       },
       {
-        text: "Reference",
+        text: `${navIcons.Agents}Agents`,
+        collapsed: true,
+        items: [
+          { text: "Overview", link: "/agents/" },
+          { text: "Connect an AI over MCP", link: "/agents/connect-over-mcp" },
+          { text: "MCP settings", link: "/agents/mcp-settings" },
+        ],
+      },
+      {
+        text: `${navIcons.Reference}Reference`,
+        collapsed: true,
         items: [
           { text: "mariner", link: "/reference/mariner" },
           { text: "mariner/remark", link: "/reference/remark" },
           { text: "mariner/markdown-it", link: "/reference/markdown-it" },
           { text: "mariner/update-server", link: "/reference/update-server" },
           { text: "Block language", link: "/reference/block-language" },
-          {
-            text: "Diagram language",
-            collapsed: false,
-            items: [
-              { text: "Overview", link: "/reference/diagrams/" },
-              { text: "Syntax", link: "/reference/diagrams/syntax" },
-              { text: "Nodes", link: "/reference/diagrams/nodes" },
-              { text: "Entity types", link: "/reference/diagrams/entity-types" },
-              { text: "Platforms", link: "/reference/diagrams/platforms" },
-              { text: "Links", link: "/reference/diagrams/links" },
-              { text: "Traffic", link: "/reference/diagrams/traffic" },
-              { text: "Icons", link: "/reference/diagrams/icons" },
-              { text: "Colours", link: "/reference/diagrams/colours" },
-              { text: "Placement", link: "/reference/diagrams/placement" },
-              { text: "Header", link: "/reference/diagrams/header" },
-              { text: "Renderers", link: "/reference/diagrams/renderers" },
-              { text: "Live values", link: "/reference/diagrams/live-values" },
-              { text: "Editing", link: "/reference/diagrams/editing" },
-              { text: "Errors", link: "/reference/diagrams/errors" },
-            ],
-          },
           { text: "Environment variables", link: "/reference/environment" },
         ],
       },
     ],
   },
   markdown: {
+    // Highlights the Source of each diagram in the code shown beside it.
+    languages: [marinerSource],
     config: (md) => {
       marinerMarkdown(md);
       // Spike S4: a `ts fold=1-4` fence keeps its range as data-fold on the <pre>.

@@ -1,6 +1,6 @@
 # Entity types
 
-Every node has an entity type, the first word of its statement. The type says what the node looks like and whether it is an object or a platform. Each type has a picture below, drawn from the block under it. Any type can be used in a diagram as written here.
+Every node has an entity type, the first word of its statement. The type says what the node looks like and whether it is an object or a platform. Each type has a live diagram below, drawn from the block under it. Any type can be used in a diagram as written here.
 
 The names are also listed by [`entityTypeNames`](/reference/mariner#entityTypeNames), and the kinds of thing are explained in [Kinds of thing](/learn/kinds-of-thing) in Learn.
 
@@ -10,259 +10,259 @@ Objects stand on the ground. Most of the types here are for infrastructure, devi
 
 ### server
 
-```mariner-picture
+```mariner zoom=2
 server server "server"
 ```
 
 ### vm
 
-```mariner-picture
+```mariner zoom=2
 vm vm "vm"
 ```
 
 ### container
 
-```mariner-picture
+```mariner zoom=2
 container container "container"
 ```
 
 ### function
 
-```mariner-picture
+```mariner zoom=2
 function function "function"
 ```
 
 ### database
 
-```mariner-picture
+```mariner zoom=2
 database database "database"
 ```
 
 ### cache
 
-```mariner-picture
+```mariner zoom=2
 cache cache "cache"
 ```
 
 ### bucket
 
-```mariner-picture
+```mariner zoom=2
 bucket bucket "bucket"
 ```
 
 ### queue
 
-```mariner-picture
+```mariner zoom=2
 queue queue "queue"
 ```
 
 ### load-balancer
 
-```mariner-picture
+```mariner zoom=2
 load-balancer loadbalancer "load-balancer"
 ```
 
 ### firewall
 
-```mariner-picture
+```mariner zoom=2
 firewall firewall "firewall"
 ```
 
 ### router
 
-```mariner-picture
+```mariner zoom=2
 router router "router"
 ```
 
 ### switch
 
-```mariner-picture
+```mariner zoom=2
 switch switch "switch"
 ```
 
 ### gateway
 
-```mariner-picture
+```mariner zoom=2
 gateway gateway "gateway"
 ```
 
 ### dns
 
-```mariner-picture
+```mariner zoom=2
 dns dns "dns"
 ```
 
 ### cdn
 
-```mariner-picture
+```mariner zoom=2
 cdn cdn "cdn"
 ```
 
 ### cloud
 
-```mariner-picture
+```mariner zoom=2
 cloud cloud "cloud"
 ```
 
 ### user
 
-```mariner-picture
+```mariner zoom=2
 user user "user"
 ```
 
 ### client
 
-```mariner-picture
+```mariner zoom=2
 client client "client"
 ```
 
 ### laptop
 
-```mariner-picture
+```mariner zoom=2
 laptop laptop "laptop"
 ```
 
 ### phone
 
-```mariner-picture
+```mariner zoom=2
 phone phone "phone"
 ```
 
 ### nas
 
-```mariner-picture
+```mariner zoom=2
 nas nas "nas"
 ```
 
 ### wifi-hotspot
 
-```mariner-picture
+```mariner zoom=2
 wifi-hotspot wifihotspot "wifi-hotspot"
 ```
 
 ### camera
 
-```mariner-picture
+```mariner zoom=2
 camera camera "camera"
 ```
 
 ### tv
 
-```mariner-picture
+```mariner zoom=2
 tv tv "tv"
 ```
 
 ### tablet
 
-```mariner-picture
+```mariner zoom=2
 tablet tablet "tablet"
 ```
 
 ### lightbulb
 
-```mariner-picture
+```mariner zoom=2
 lightbulb lightbulb "lightbulb"
 ```
 
 ### power-strip
 
-```mariner-picture
+```mariner zoom=2
 power-strip powerstrip "power-strip"
 ```
 
 ### speaker
 
-```mariner-picture
+```mariner zoom=2
 speaker speaker "speaker"
 ```
 
 ### modem
 
-```mariner-picture
+```mariner zoom=2
 modem modem "modem"
 ```
 
 ### access-point
 
-```mariner-picture
+```mariner zoom=2
 access-point accesspoint "access-point"
 ```
 
 ### patch-panel
 
-```mariner-picture
+```mariner zoom=2
 patch-panel patchpanel "patch-panel"
 ```
 
 ### ups
 
-```mariner-picture
+```mariner zoom=2
 ups ups "ups"
 ```
 
 ### printer
 
-```mariner-picture
+```mariner zoom=2
 printer printer "printer"
 ```
 
 ### cell-tower
 
-```mariner-picture
+```mariner zoom=2
 cell-tower celltower "cell-tower"
 ```
 
 ### satellite-dish
 
-```mariner-picture
+```mariner zoom=2
 satellite-dish satellitedish "satellite-dish"
 ```
 
 ### desk-phone
 
-```mariner-picture
+```mariner zoom=2
 desk-phone deskphone "desk-phone"
 ```
 
 ### iot-hub
 
-```mariner-picture
+```mariner zoom=2
 iot-hub iothub "iot-hub"
 ```
 
 ### games-console
 
-```mariner-picture
+```mariner zoom=2
 games-console gamesconsole "games-console"
 ```
 
 ### printer-3d
 
-```mariner-picture
+```mariner zoom=2
 printer-3d printer3d "printer-3d"
 ```
 
 ### laser-cutter
 
-```mariner-picture
+```mariner zoom=2
 laser-cutter lasercutter "laser-cutter"
 ```
 
 ### vpn
 
-```mariner-picture
+```mariner zoom=2
 vpn vpn "vpn"
 ```
 
 ### proxy
 
-```mariner-picture
+```mariner zoom=2
 proxy proxy "proxy"
 ```
 
 ### tunnel
 
-```mariner-picture
+```mariner zoom=2
 tunnel tunnel "tunnel"
 ```
 
@@ -273,108 +273,108 @@ Plain shapes are geometry with no meaning. They are useful for a diagram that is
 
 ### square
 
-```mariner-picture
+```mariner zoom=2
 square square "square"
 ```
 
 ### rectangle
 
-```mariner-picture
+```mariner zoom=2
 rectangle rectangle "rectangle"
 ```
 
 ### sphere
 
-```mariner-picture
+```mariner zoom=2
 sphere sphere "sphere"
 ```
 
 ### triangle
 
-```mariner-picture
+```mariner zoom=2
 triangle triangle "triangle"
 ```
 
 ### diamond
 
-```mariner-picture
+```mariner zoom=2
 diamond diamond "diamond"
 ```
 
 ### torus
 
-```mariner-picture
+```mariner zoom=2
 torus torus "torus"
 ```
 
 ### cylinder
 
-```mariner-picture
+```mariner zoom=2
 cylinder cylinder "cylinder"
 ```
 
 ### tube
 
-```mariner-picture
+```mariner zoom=2
 tube tube "tube"
 ```
 
 ### cone
 
-```mariner-picture
+```mariner zoom=2
 cone cone "cone"
 ```
 
 ### pyramid
 
-```mariner-picture
+```mariner zoom=2
 pyramid pyramid "pyramid"
 ```
 
 ### wedge
 
-```mariner-picture
+```mariner zoom=2
 wedge wedge "wedge"
 ```
 
 
 ## Platforms
 
-Platforms hold other nodes. See [Platforms](/reference/diagrams/platforms) for how nesting works.
+Platforms hold other nodes. See [Platforms](/syntax/platforms) for how nesting works.
 
 ### zone
 
-```mariner-picture
+```mariner zoom=2
 zone zone "zone"
 ```
 
 ### region
 
-```mariner-picture
+```mariner zoom=2
 region region "region"
 ```
 
 ### vpc
 
-```mariner-picture
+```mariner zoom=2
 vpc vpc "vpc"
 ```
 
 ### subnet
 
-```mariner-picture
+```mariner zoom=2
 subnet subnet "subnet"
 ```
 
 ### rack
 
-```mariner-picture
+```mariner zoom=2
 rack rack "rack"
 ```
 
 ### cluster
 
-```mariner-picture
+```mariner zoom=2
 cluster cluster "cluster"
 ```
 

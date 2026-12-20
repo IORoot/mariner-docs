@@ -12,4 +12,4 @@ Said of a Metric whose value is older than the stale timeout: what it says can n
 
 ## Poller {#poller}
 
-The service that fetches machine metrics and sends them to Mariner as Metrics. Mariner itself fetches nothing.
+The service that fetches machine metrics and sends them to Mariner as Metrics. Mariner itself fetches nothing. How it works and how to run it is in [Poller](/live-data/poller).

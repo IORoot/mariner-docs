@@ -1,0 +1,47 @@
+/* The icon sits to the left of each sidebar section's title, on the same line. */
+.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.VPSidebar .nav-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.VPSidebar .nav-icon svg {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Each diagram's picture fills the width of its column. */
+.mariner-picture {
+  width: 100%;
+  height: auto;
+}
+
+/* A live diagram shows its picture until it is drawn in its place. Its source is read from the page, not shown. */
+.mariner-live {
+  position: relative;
+}
+
+.mariner-live pre.mariner {
+  display: none;
+}
+
+.mariner-live.is-live > .mariner-picture,
+.mariner-live.is-live > a.mariner-full {
+  display: none;
+}
+
+.mariner-live .mariner {
+  width: 100%;
+}

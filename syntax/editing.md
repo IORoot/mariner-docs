@@ -15,13 +15,13 @@ const next = editSource(source, map, { type: "label", id: "web", label: "Front e
 
 Before and after the change:
 
-```mariner-picture
+```mariner zoom=2
 server web "Web"
 database db "Orders"
 web --> db
 ```
 
-```mariner-picture
+```mariner zoom=2
 server web "Front end"
 database db "Orders"
 web --> db
@@ -36,10 +36,10 @@ Each edit is an object with a `type`. The kinds fall into three groups:
 | Structure  | `add`, `link`, `reshape`, `restyle`                                                          | new nodes and links, and a link's route and look |
 | Properties | `rename`, `entity-type`, `label`, `color`, `look`, `icon`, `opacity`, `reset-style`, `flag`  | a node's id, type, label, colours, icons and flags |
 
-`add` takes an entity type and, optionally, a `parent` platform and an `at` point. `link` takes an operator and the two ends. `flag` sets `collapsed` or `crisp` on or off, as in [Platforms](/reference/diagrams/platforms#collapsed) and [Icons](/reference/diagrams/icons#crisp).
+`add` takes an entity type and, optionally, a `parent` platform and an `at` point. `link` takes an operator and the two ends. `flag` sets `collapsed` or `crisp` on or off, as in [Platforms](/syntax/platforms#collapsed) and [Icons](/syntax/icons#crisp).
 
 ## Placement edits
 
-`move`, `resize`, `scale` and `rotate` change where a node is and how it is sized or turned. The placement they write follows the rules in [Placement](/reference/diagrams/placement).
+`move`, `resize`, `scale` and `rotate` change where a node is and how it is sized or turned. The placement they write follows the rules in [Placement](/syntax/placement).
 
 The ideas are in [Edit](/learn/looking-and-changing#edit) and [Re-layout](/learn/looking-and-changing#re-layout) in Learn.

@@ -6,7 +6,7 @@
     "build": "tsc --noEmit -p . && vite build"
   },
   "dependencies": {
-    "mariner": "link:../../../inframapper/packages/mariner"
+    "mariner": "link:../../../mariner/packages/mariner"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

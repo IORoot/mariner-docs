@@ -7,8 +7,8 @@ import { unified } from "unified";
 export const SITE = new URL("..", import.meta.url).pathname;
 /** This repo: the docs site, with its quick starts and checks. */
 export const REPO = SITE;
-/** The mariner.js checkout the docs describe. Set MARINER_REPO if it is not at ../inframapper. */
-export const MARINER = resolve(SITE, process.env.MARINER_REPO ?? "../inframapper");
+/** The mariner.js checkout the docs describe. Set MARINER_REPO if it is not at ../mariner. */
+export const MARINER = resolve(SITE, process.env.MARINER_REPO ?? "../mariner");
 export const DIST = join(SITE, ".vitepress", "dist");
 
 /** Every file under `dir` with one of `extensions`, skipping build output and dependencies. */

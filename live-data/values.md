@@ -2,7 +2,7 @@
 
 A diagram can show values that change while it is on screen: a server's CPU, or a link's bandwidth. The diagram text does not hold the values. They arrive as batches, and the diagram keeps only the latest value of each metric. The source is never changed by them.
 
-A picture is drawn with no values, so the examples on this page show source and code rather than pictures. To see values, run the update server and connect a page to it, as in [Send live values to a diagram](/guides/send-live-values).
+A diagram is drawn without values, so to see them, run the update server and connect a page to it, as in [Send live values to a diagram](/live-data/send-values).
 
 ## A batch
 A batch is keyed by the id of a node or link. Each id holds its metrics by name. A metric is a value on its own, or an object with a `value` and a `unit`:
@@ -31,7 +31,7 @@ const down: LiveBatch = { web: { up: false } };
 A value with the unit `%` is drawn in a colour band. The defaults are green from 0, amber from 70 and red from 90. A node or link can have its own bands, set on screen, and these are view state rather than part of the diagram.
 
 ## Bandwidth
-A link takes its bandwidth from the `bw-up` and `bw-down` metrics, in whatever unit the batch gives. A link's [traffic](/reference/diagrams/traffic) is set in the source, separately from its values:
+A link takes its bandwidth from the `bw-up` and `bw-down` metrics, in whatever unit the batch gives. A link's [traffic](/syntax/traffic) is set in the source, separately from its values:
 
 ```mariner
 server web "Web"
@@ -46,7 +46,7 @@ A value that stops arriving becomes stale after the stale timeout, and is drawn 
 %%{ stale-after: 600 }%%
 ```
 
-See [Stale](/reference/diagrams/header#stale-after) for the setting itself, and [Stale](/learn/live-data#stale) in Learn for the idea.
+See [Stale](/learn/live-data#stale) in Learn for the idea, and [the header setting](/syntax/header#stale-after) for how to change it.
 
 ## What is kept
 

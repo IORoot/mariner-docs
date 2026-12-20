@@ -73,8 +73,11 @@ const environmentInSource = (): Set<string> => {
   return names;
 };
 
+/** Where each MARINER_ variable is documented: with the feature it configures. */
+const ENVIRONMENT_PAGES = ["live-data/update-server.md", "agents/mcp-settings.md"];
+
 const environmentProblems = (): string[] => {
-  const documented = new Set(anchorsOf("environment.md"));
+  const documented = new Set(ENVIRONMENT_PAGES.flatMap((page) => headingIds(read(join(SITE, page)))));
   const used = environmentInSource();
   return [
     ...[...used].filter((name) => !documented.has(name)).map((name) => `no entry for variable ${name}`),

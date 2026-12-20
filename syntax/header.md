@@ -2,7 +2,7 @@
 
 The header is an optional first line of a block that sets how the whole diagram is drawn. It is written as `%%{ key: value, key: value }%%`, and it must come before any statement.
 
-```mariner-picture
+```mariner zoom=2
 %%{ renderer: iso-pixel }%%
 server web "Web"
 database db "Orders"
@@ -10,12 +10,12 @@ web --> db
 ```
 
 ## Renderer
-`renderer` picks the look. The names are listed in [Renderers](/reference/diagrams/renderers). When there is no header, the diagram is drawn with `iso-lowpoly`.
+`renderer` picks the look. The names are listed in [Renderers](/renderers/). When there is no header, the diagram is drawn with `iso-lowpoly`.
 
 ## Camera
 `camera` sets where the view is and how it looks. It is four numbers, `panX,panY,zoom,yaw`. A `zoom` of 1 is the default, and `yaw` turns the view in degrees:
 
-```mariner-picture
+```mariner zoom=2
 %%{ camera: 2,1,1.5,45 }%%
 server a "A" [at: 0,0]
 server b "B" [at: 4,2]
@@ -29,7 +29,7 @@ a --> b
 
 `text-size`, `text-color`, `text-bg`, `text-font`, `text-padding`, `text-position` and `text-offset` set the labels of the whole diagram. Each one is the same as on a node, but applies to every node. See [Block language](/reference/block-language#text-size).
 
-```mariner-picture
+```mariner zoom=2
 %%{ renderer: tech, text-size: 14, text-font: mono }%%
 server web "Web"
 database db "Orders"

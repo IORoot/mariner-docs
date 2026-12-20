@@ -8,7 +8,7 @@ A block that does not parse is drawn as an error box, with the message and the l
 widget w "Widget"
 ```
 
-`Unknown entity type "widget"`: the first word must be one of the [entity types](/reference/diagrams/entity-types).
+`Unknown entity type "widget"`: the first word must be one of the [entity types](/syntax/entity-types).
 
 ## Duplicate id
 
@@ -17,7 +17,7 @@ server a "A"
 server a "Again"
 ```
 
-`Duplicate id "a"`: each id names one node. See [Id](/reference/diagrams/nodes#the-id).
+`Duplicate id "a"`: each id names one node. See [Id](/syntax/nodes#the-id).
 
 ## Unknown link target
 
@@ -26,7 +26,7 @@ server a "A"
 a --> zz
 ```
 
-`Unknown link target "zz"`: the id must be written before the link. See [Order](/reference/diagrams/syntax#order).
+`Unknown link target "zz"`: the id must be written before the link. See [Order](/syntax/statements#order).
 
 ## Missing bracket and label
 
@@ -49,7 +49,7 @@ server a "A"
 %%{ renderer: iso-pixel }%%
 ```
 
-`The header must come before any statement`: see [Header](/reference/diagrams/header).
+`The header must come before any statement`: see [Header](/syntax/header).
 
 ## Placement and platforms
 
@@ -64,7 +64,7 @@ server a "A"
 server b "B" [also-in: a]
 ```
 
-`"a" is not a platform`: `also-in` names platforms only. See [Also in](/reference/diagrams/platforms#also-in).
+`"a" is not a platform`: `also-in` names platforms only. See [Also in](/syntax/platforms#also-in).
 
 ## Missing id
 
@@ -80,6 +80,6 @@ server
 server a "A" [icon: star on banana]
 ```
 
-`"server" has no icon slot "banana": use front, top, left or right`: the face must be one the entity type has. See [Icons](/reference/diagrams/icons#faces).
+`"server" has no icon slot "banana": use front, top, left or right`: the face must be one the entity type has. See [Icons](/syntax/icons#faces).
 
-For the rules behind these, see [Syntax](/reference/diagrams/syntax) and [Block language](/reference/block-language).
+For the rules behind these, see [Statements](/syntax/statements) and [Block language](/reference/block-language).
