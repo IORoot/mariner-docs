@@ -45,3 +45,32 @@
 .mariner-live .mariner {
   width: 100%;
 }
+
+/* The playground is the one link in the top bar that opens an app rather than a page: it gets an icon and a
+   filled pill so it stands out from the sections beside it. Matched by its address, in the bar and the mobile menu. */
+.VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white) !important;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"]:hover {
+  background: var(--vp-c-brand-2);
+  color: var(--vp-c-white) !important;
+}
+
+.VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"]::before {
+  content: "";
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
