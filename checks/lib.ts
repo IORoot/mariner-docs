@@ -1,0 +1,57 @@
+/** Shared helpers for the docs checks: the site's files, its Markdown, and its built HTML. */
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+
+export const SITE = new URL("..", import.meta.url).pathname;
+/** This repo: the docs site, with its quick starts and checks. */
+export const REPO = SITE;
+/** The mariner.js checkout the docs describe. Set MARINER_REPO if it is not at ../inframapper. */
+export const MARINER = resolve(SITE, process.env.MARINER_REPO ?? "../inframapper");
+export const DIST = join(SITE, ".vitepress", "dist");
+
+/** Every file under `dir` with one of `extensions`, skipping build output and dependencies. */
+export const filesUnder = (dir: string, extensions: readonly string[]): string[] => {
+  const found: string[] = [];
+  for (const name of readdirSync(dir)) {
+    if (name === "node_modules" || name === "dist" || name === "cache" || name.startsWith(".check")) continue;
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) found.push(...filesUnder(path, extensions));
+    else if (extensions.some((ext) => name.endsWith(ext))) found.push(path);
+  }
+  return found.sort();
+};
+
+/** The site's Markdown pages, as paths relative to the site root. */
+export const markdownPages = (): string[] =>
+  filesUnder(SITE, [".md"])
+    .map((path) => relative(SITE, path))
+    .filter((page) => !page.startsWith("docs/"));
+
+/** A node of a Markdown syntax tree, as remark gives it. */
+export interface MdNode {
+  type: string;
+  lang?: string | null;
+  meta?: string | null;
+  value?: string;
+  url?: string;
+  depth?: number;
+  children?: MdNode[];
+}
+
+const processor = unified().use(remarkParse);
+
+export const parseMarkdown = (text: string): MdNode => processor.parse(text) as unknown as MdNode;
+
+/** Every node of a tree, depth first. */
+export const walk = (node: MdNode, visit: (node: MdNode) => void): void => {
+  visit(node);
+  for (const child of node.children ?? []) walk(child, visit);
+};
+
+/** The custom ids on headings: `## Name {#id}` gives `id`. */
+export const headingIds = (text: string): string[] =>
+  [...text.matchAll(/^#{1,6} .*\{#([^}\s]+)\}\s*$/gm)].map((match) => match[1]!);
+
+export const read = (path: string): string => readFileSync(path, "utf8");
