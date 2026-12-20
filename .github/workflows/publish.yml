@@ -49,7 +49,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           cd packages/playground
-          pnpm exec vite build --base /mariner-docs/playground/ --outDir "$GITHUB_WORKSPACE/mariner-docs/.vitepress/dist/playground" --emptyOutDir
+          pnpm exec vite build --base /mariner-docs/playground/ --outDir "$GITHUB_WORKSPACE/.vitepress/dist/playground" --emptyOutDir
 
       - uses: actions/upload-pages-artifact@v3
         with:
