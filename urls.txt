@@ -184,6 +184,8 @@
 /reference/mariner#LiveReply
 /reference/mariner#LiveValue
 /reference/mariner#Location
+/reference/mariner#MapLink
+/reference/mariner#MapNode
 /reference/mariner#MarinerMap
 /reference/mariner#NODE_SIDES
 /reference/mariner#NodeMove
@@ -217,6 +219,7 @@
 /reference/mariner#iconNames
 /reference/mariner#icons
 /reference/mariner#labels-and-attributes
+/reference/mariner#linkColours
 /reference/mariner#live-values
 /reference/mariner#mariner
 /reference/mariner#moveOffset
@@ -230,6 +233,7 @@
 /reference/mariner#registerRenderer
 /reference/mariner#render
 /reference/mariner#rendererNames
+/reference/mariner#richText
 /reference/mariner#run
 /reference/mariner#setIconUrlLoading
 /reference/mariner#source-and-map

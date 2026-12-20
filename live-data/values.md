@@ -8,7 +8,7 @@ A diagram is drawn without values, so to see them, run the update server and con
 A batch is keyed by the id of a node or link. Each id holds its metrics by name. A metric is a value on its own, or an object with a `value` and a `unit`:
 
 ```ts
-import type { LiveBatch } from "mariner";
+import type { LiveBatch } from "mariner-js";
 
 const batch: LiveBatch = {
   web: { up: true, cpu: { value: 42, unit: "%" } },
@@ -22,7 +22,7 @@ The metric names `up`, `bw-up` and `bw-down` have a meaning, as described below.
 A value of `up: false` marks the node as down. Its body, accent and light turn red until `up` is true again.
 
 ```ts
-import type { LiveBatch } from "mariner";
+import type { LiveBatch } from "mariner-js";
 
 const down: LiveBatch = { web: { up: false } };
 ```

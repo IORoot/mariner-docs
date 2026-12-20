@@ -3,14 +3,14 @@
  * so that a long page holds only the few scenes a reader can see. Until a diagram is drawn its picture
  * shows in its place, and that picture is all a reader without scripts gets.
  */
-import type { View } from "mariner";
+import type { View } from "mariner-js";
 import { centringPan } from "../centre.ts";
 import { sampleIcons } from "../icons.ts";
 
 /** The Mariner module, loaded the first time a diagram is needed, with the docs' icons registered. */
-let mariner: Promise<typeof import("mariner")> | undefined;
+let mariner: Promise<typeof import("mariner-js")> | undefined;
 const loadMariner = () => {
-  mariner ??= import("mariner").then((module) => {
+  mariner ??= import("mariner-js").then((module) => {
     module.registerIcons(sampleIcons);
     return module;
   });

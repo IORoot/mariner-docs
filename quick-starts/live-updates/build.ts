@@ -1,6 +1,6 @@
 import type { AddressInfo } from "node:net";
-import { TOKEN_HEADER } from "mariner";
-import { createUpdateServer } from "mariner/update-server";
+import { TOKEN_HEADER } from "mariner-js";
+import { createUpdateServer } from "mariner-js/update-server";
 
 // A real server passes `update` on to its diagram's view; this one accepts every update.
 const token = "example-token";

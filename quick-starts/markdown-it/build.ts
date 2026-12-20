@@ -1,5 +1,5 @@
 import MarkdownIt from "markdown-it";
-import { marinerMarkdownIt } from "mariner/markdown-it";
+import { marinerMarkdownIt } from "mariner-js/markdown-it";
 
 const md = new MarkdownIt().use(marinerMarkdownIt);
 

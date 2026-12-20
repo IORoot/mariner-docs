@@ -16,10 +16,10 @@ const { HEADER_SETTINGS, LINK_ATTRIBUTES, NODE_ATTRIBUTES } = (await import(
 
 /** Which Reference page documents which entry point. */
 const PAGE_FOR_ENTRY: Record<string, string> = {
-  mariner: "mariner.md",
-  "mariner/remark": "remark.md",
-  "mariner/markdown-it": "markdown-it.md",
-  "mariner/update-server": "update-server.md",
+  "mariner-js": "mariner.md",
+  "mariner-js/remark": "remark.md",
+  "mariner-js/markdown-it": "markdown-it.md",
+  "mariner-js/update-server": "update-server.md",
 };
 
 const anchorsOf = (page: string): string[] => headingIds(read(join(SITE, "reference", page)));

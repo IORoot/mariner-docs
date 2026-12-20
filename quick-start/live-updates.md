@@ -16,7 +16,7 @@ The build starts a server, posts one update, and fails if the server does not ac
 On the page, connect the diagram's view to the server's event stream. Each update the server accepts then reaches the view:
 
 ```ts fold=1-2
-import { connectUpdates, render } from "mariner";
+import { connectUpdates, render } from "mariner-js";
 declare const element: HTMLElement;
 const view = await render("server web \"Web\"", element);
 if (view) connectUpdates(view, "http://127.0.0.1:8787/events");

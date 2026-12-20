@@ -8,6 +8,6 @@ The plugin. Add it with `use`. A fence in the `mariner` language, or the old nam
 
 ```ts fold=1-2
 import MarkdownIt from "markdown-it";
-import { marinerMarkdownIt } from "mariner/markdown-it";
+import { marinerMarkdownIt } from "mariner-js/markdown-it";
 const md = new MarkdownIt().use(marinerMarkdownIt);
 ```

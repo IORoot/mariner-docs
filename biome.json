@@ -11,7 +11,8 @@
       "!**/dist",
       "!**/node_modules",
       "!**/diagrams",
-      "!**/.scratch"
+      "!**/.scratch",
+      "!**/.vitepress/cache"
     ]
   }
 }

@@ -3,14 +3,14 @@
  * no JavaScript API (spike S1). Type-only exports count, and so do re-exports.
  */
 import ts from "typescript5";
-import { MARINER } from "./lib.ts";
+import { REPO } from "./lib.ts";
 
-/** The entry points a user imports from: `mariner` and its three subpaths. */
+/** The entry points a user imports from: `mariner-js` and its three subpaths, as the published package's types give them. */
 export const ENTRY_POINTS = {
-  mariner: "packages/mariner/src/index.ts",
-  "mariner/markdown-it": "packages/mariner/src/markdown-it.ts",
-  "mariner/remark": "packages/mariner/src/remark.ts",
-  "mariner/update-server": "packages/mariner/src/update-server.ts",
+  "mariner-js": "node_modules/mariner-js/dist/index.d.mts",
+  "mariner-js/markdown-it": "node_modules/mariner-js/dist/markdown-it.d.mts",
+  "mariner-js/remark": "node_modules/mariner-js/dist/remark.d.mts",
+  "mariner-js/update-server": "node_modules/mariner-js/dist/update-server.d.mts",
 } as const;
 
 export interface PublicExport {
@@ -18,7 +18,7 @@ export interface PublicExport {
   readonly name: string;
 }
 
-const root = `${MARINER}/`;
+const root = REPO;
 
 /** Every public export of every entry point, sorted by entry and then by name. */
 export const publicExports = (): PublicExport[] => {

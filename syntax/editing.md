@@ -3,7 +3,7 @@
 A diagram can be changed on screen, and the change is written back into the text. [`editSource`](/reference/mariner#editSource) makes one change to the source and returns the new text. The rest of the text is kept as it was, so a change to one node does not reformat the others.
 
 ```ts
-import { editSource, parse } from "mariner";
+import { editSource, parse } from "mariner-js";
 
 const source = `server web "Web"
 database db "Orders"
