@@ -1,8 +1,7 @@
 name: Publish docs
 
-# Builds the docs site and publishes it to the Pages repository, IORoot/mariner-docs, which GitHub
-# Pages serves at https://ioroot.github.io/mariner-docs/. Pages there serves the branch root as is,
-# so this job replaces that repository's contents with the built site.
+# Builds the docs site and deploys it to GitHub Pages, at https://ioroot.github.io/mariner-docs/.
+# The repository's Pages source is set to GitHub Actions, so the built-in token deploys it.
 
 on:
   push:
@@ -11,58 +10,44 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: publish-docs
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     steps:
-      # The library comes from npm (mariner-js), so only this repo is checked out.
       - uses: actions/checkout@v4
-        with:
-          path: mariner-docs
 
-      # The docs are checked out under mariner-docs/, so pnpm's version is given here rather than read from package.json.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.31.0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: pnpm
 
-      - name: Install the docs
-        working-directory: mariner-docs
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
       # The pictures are committed, so the build draws nothing. The site is served from /mariner-docs/.
       - name: Build the site
-        working-directory: mariner-docs
         env:
           SITE_BASE: /mariner-docs/
         run: pnpm build
 
-      - name: Publish to the Pages repository
-        env:
-          PUBLISH_TOKEN: ${{ secrets.PAGES_PUBLISH_TOKEN }}
-        run: |
-          if [ -z "$PUBLISH_TOKEN" ]; then
-            echo "::error::The PAGES_PUBLISH_TOKEN secret is not set. Add a token with contents write access to IORoot/mariner-docs."
-            exit 1
-          fi
-          git clone --depth 1 "https://x-access-token:${PUBLISH_TOKEN}@github.com/IORoot/mariner-docs.git" pages
-          find pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -R mariner-docs/.vitepress/dist/. pages/
-          touch pages/.nojekyll
-          cd pages
-          git add -A
-          if git diff --cached --quiet; then
-            echo "The published site is already up to date."
-            exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Publish docs from ${GITHUB_SHA}"
-          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
