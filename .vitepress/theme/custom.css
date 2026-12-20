@@ -46,23 +46,18 @@
   width: 100%;
 }
 
-/* The playground is the one link in the top bar that opens an app rather than a page: it gets an icon and a
-   filled pill so it stands out from the sections beside it. Matched by its address, in the bar and the mobile menu. */
+/* The playground is the one link in the top bar that opens an app rather than a page: its text and icon take the
+   brand colour so it stands out from the sections beside it. Matched by its address, in the bar and the mobile menu. */
 .VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"] {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.3em 0.9em;
-  border-radius: 999px;
-  background: var(--vp-c-brand-1);
-  color: var(--vp-c-white) !important;
+  color: var(--vp-c-brand-1);
   font-weight: 600;
-  transition: background-color 0.2s;
 }
 
 .VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"]:hover {
-  background: var(--vp-c-brand-2);
-  color: var(--vp-c-white) !important;
+  color: var(--vp-c-brand-2);
 }
 
 .VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"]::before {
