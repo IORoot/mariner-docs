@@ -213,7 +213,9 @@ A link is written as `a --> b : label [attributes]`. The attributes take the sam
 
 ### id {#id}
 
-A link's name. It is written by hand and must be unique in the diagram, like a Node's id. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+A link's name. It must be unique in the diagram, like a Node's id. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+A link with no `id` gets one from its order in the text. The first link is `1`, and its [branches](/syntax/links#branches) are `1.1`, `1.2`, and so on. A branch of `1.1` is `1.1.1`. An id is kept when the diagram is edited, so live data stays on the link it was sent for. The playground writes `[id: N]` into a link written by hand the first time it edits it, so inserting another link cannot renumber it.
 
 ```mariner
 server a "A"
