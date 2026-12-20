@@ -1,0 +1,74 @@
+name: Publish docs
+
+# Builds the docs site and publishes it to the Pages repository, IORoot/mariner-docs, which GitHub
+# Pages serves at https://ioroot.github.io/mariner-docs/. Pages there serves the branch root as is,
+# so this job replaces that repository's contents with the built site.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-docs
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # The docs link the library by path (`link:../mariner/packages/mariner`), so it is checked out beside them.
+      - uses: actions/checkout@v4
+        with:
+          path: mariner-docs
+
+      - uses: actions/checkout@v4
+        with:
+          repository: IORoot/mariner.js
+          path: mariner
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the library
+        working-directory: mariner
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the docs
+        working-directory: mariner-docs
+        run: pnpm install --frozen-lockfile
+
+      # The pictures are committed, so the build draws nothing. The site is served from /mariner-docs/.
+      - name: Build the site
+        working-directory: mariner-docs
+        env:
+          SITE_BASE: /mariner-docs/
+        run: pnpm build
+
+      - name: Publish to the Pages repository
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PAGES_PUBLISH_TOKEN }}
+        run: |
+          if [ -z "$PUBLISH_TOKEN" ]; then
+            echo "::error::The PAGES_PUBLISH_TOKEN secret is not set. Add a token with contents write access to IORoot/mariner-docs."
+            exit 1
+          fi
+          git clone --depth 1 "https://x-access-token:${PUBLISH_TOKEN}@github.com/IORoot/mariner-docs.git" pages
+          find pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R mariner-docs/.vitepress/dist/. pages/
+          touch pages/.nojekyll
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The published site is already up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Publish docs from ${GITHUB_SHA}"
+          git push origin HEAD:main
