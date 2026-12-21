@@ -228,6 +228,7 @@
 /reference/mariner#navy
 /reference/mariner#parse
 /reference/mariner#pico8
+/reference/mariner#pinConnectionIds
 /reference/mariner#previousFor
 /reference/mariner#primitiveNames
 /reference/mariner#registerEntities
