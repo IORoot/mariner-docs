@@ -59,7 +59,8 @@ jobs:
       - name: Install the library and the poller
         run: |
           (cd mariner && pnpm install --frozen-lockfile)
-          (cd mariner-poller && pnpm install --frozen-lockfile)
+          # The docs repo has a pnpm workspace file, which would otherwise take the poller in as one of its own packages.
+          (cd mariner-poller && pnpm install --frozen-lockfile --ignore-workspace)
 
       - name: Check the docs against the source
         env:
