@@ -7,12 +7,13 @@
  *   pnpm docs:images        draws the missing pictures (needs Chrome; set CHROME to pick one)
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "vite";
 import { isLargeFence, pictureName } from "../.vitepress/diagrams.ts";
 import { markdownPages, parseMarkdown, read, SITE, walk, type MdNode } from "../checks/lib.ts";
+import { findChrome } from "./chrome.ts";
 import { galleryPictures } from "./gallery.ts";
 
 const PUBLIC = join(SITE, "public", "diagrams");
@@ -39,25 +40,6 @@ export const sources = (): Map<string, Request> => {
     });
   }
   return found;
-};
-
-const findChrome = (): string => {
-  if (process.env.CHROME) return process.env.CHROME;
-  const cache = join(homedir(), "Library/Caches/ms-playwright");
-  for (const build of existsSync(cache)
-    ? readdirSync(cache).filter((d) => d.startsWith("chromium_headless_shell-"))
-    : []) {
-    const folder = readdirSync(join(cache, build)).find((d) => d.startsWith("chrome-"));
-    if (folder) return join(cache, build, folder, "chrome-headless-shell");
-  }
-  for (const path of [
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-  ]) {
-    if (existsSync(path)) return path;
-  }
-  throw new Error("No Chrome found: set CHROME to its path");
 };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

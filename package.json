@@ -11,7 +11,8 @@
     "docs:build": "pnpm images && pnpm build && pnpm check && pnpm --filter \"./quick-starts/*\" build",
     "typecheck": "tsc -p tsconfig.json",
     "format": "biome format --write .",
-    "format:check": "biome format ."
+    "format:check": "biome format .",
+    "shot": "node images/shot.ts"
   },
   "dependencies": {
     "mariner-js": "^0.2.1",
