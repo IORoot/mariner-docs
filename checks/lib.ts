@@ -13,12 +13,16 @@ export const MARINER = resolve(SITE, process.env.MARINER_REPO ?? "../mariner");
 export const POLLER = resolve(SITE, process.env.MARINER_POLLER_REPO ?? "../mariner-poller");
 export const DIST = join(SITE, ".vitepress", "dist");
 
-/** Every file under `dir` with one of `extensions`, skipping build output and dependencies. */
+/** The other checkouts the checks read. In CI they sit inside the site's folder, and are not the docs. */
+const OTHER_REPOS = new Set([MARINER, POLLER].map((repo) => resolve(repo)));
+
+/** Every file under `dir` with one of `extensions`, skipping build output, dependencies and other checkouts. */
 export const filesUnder = (dir: string, extensions: readonly string[]): string[] => {
   const found: string[] = [];
   for (const name of readdirSync(dir)) {
     if (name === "node_modules" || name === "dist" || name === "cache" || name.startsWith(".check")) continue;
     const path = join(dir, name);
+    if (OTHER_REPOS.has(resolve(path))) continue;
     if (statSync(path).isDirectory()) found.push(...filesUnder(path, extensions));
     else if (extensions.some((ext) => name.endsWith(ext))) found.push(path);
   }

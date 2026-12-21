@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: raven-actions/actionlint@v2
 
+  # Typecheck and format need no other checkout. Biome would read the library's own biome.json if the library
+  # were checked out inside this folder, so the library is only checked out in the build job, after these run.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -38,35 +40,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Before the library and the poller are checked out: Biome would read their own configs and fail.
       - name: Typecheck
         run: pnpm typecheck
 
       - name: Format
         run: pnpm format:check
-
-      # The checks read the library's source and the poller's, so both are checked out beside the docs.
-      - uses: actions/checkout@v4
-        with:
-          repository: IORoot/mariner.js
-          path: mariner
-
-      - uses: actions/checkout@v4
-        with:
-          repository: IORoot/mariner-poller
-          path: mariner-poller
-
-      - name: Install the library and the poller
-        run: |
-          (cd mariner && pnpm install --frozen-lockfile)
-          # The docs repo has a pnpm workspace file, which would otherwise take the poller in as one of its own packages.
-          (cd mariner-poller && pnpm install --frozen-lockfile --ignore-workspace)
-
-      - name: Check the docs against the source
-        env:
-          MARINER_REPO: ${{ github.workspace }}/mariner
-          MARINER_POLLER_REPO: ${{ github.workspace }}/mariner-poller
-        run: pnpm check
 
   build:
     needs: [actionlint, check]
@@ -89,12 +67,32 @@ jobs:
           SITE_BASE: /mariner-docs/
         run: pnpm build
 
-      # The playground is built from the library's repository and served beside the docs, at /mariner-docs/playground/.
+      # The library and the poller are checked out beside the docs: the checks read their source, and the
+      # playground is built from the library.
       - uses: actions/checkout@v4
         with:
           repository: IORoot/mariner.js
           path: mariner
 
+      - uses: actions/checkout@v4
+        with:
+          repository: IORoot/mariner-poller
+          path: mariner-poller
+
+      - name: Install the library and the poller
+        run: |
+          (cd mariner && pnpm install --frozen-lockfile)
+          # The docs repo has a pnpm workspace file, which would otherwise take the poller in as one of its own packages.
+          (cd mariner-poller && pnpm install --frozen-lockfile --ignore-workspace)
+
+      # After the build, so that the links and redirects checks can read the built site.
+      - name: Check the docs against the source and the built site
+        env:
+          MARINER_REPO: ${{ github.workspace }}/mariner
+          MARINER_POLLER_REPO: ${{ github.workspace }}/mariner-poller
+        run: pnpm check
+
+      # The playground is served beside the docs, at /mariner-docs/playground/.
       - name: Build the playground
         working-directory: mariner
         run: |
