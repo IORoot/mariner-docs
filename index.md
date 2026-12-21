@@ -3,6 +3,10 @@ layout: home
 hero:
   name: mariner.js
   text: Isometric infrastructure diagrams from text
+  image:
+    light: /logo.svg
+    dark: /logo-dark.svg
+    alt: mariner.js
   actions:
     - theme: brand
       text: Quick start

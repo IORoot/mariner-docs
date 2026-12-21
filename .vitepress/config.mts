@@ -4,9 +4,11 @@ import { marinerSource } from "./mariner-grammar.ts";
 import { navIcons } from "./nav-icons.ts";
 
 // Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference: one section each.
+const base = process.env.SITE_BASE ?? "/";
+
 export default defineConfig({
   // The path the site is served from: `/` locally, `/<repo>/` on a project Pages site.
-  base: process.env.SITE_BASE ?? "/",
+  base,
   // The specs and plans under docs/ are for the work, not the site.
   srcExclude: ["docs/**"],
   // esbuild reads the root tsconfig, whose ES2024 target its version does not know.
@@ -15,10 +17,17 @@ export default defineConfig({
   description: "Isometric infrastructure diagrams from text",
   // Starts in dark mode; a reader can still switch to light, and the choice is kept.
   appearance: "dark",
+  head: [
+    ["link", { rel: "icon", href: `${base}favicon.svg`, type: "image/svg+xml" }],
+    ["link", { rel: "icon", href: `${base}favicon-32.png`, type: "image/png", sizes: "32x32" }],
+    ["link", { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }],
+    ["meta", { name: "theme-color", content: "#16303C" }],
+  ],
   // Dead links to pages fail the build. Anchors are checked by checks/links.ts,
   // because VitePress does not check them (spike S2).
   ignoreDeadLinks: false,
   themeConfig: {
+    logo: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "mariner.js" },
     nav: [
       { text: "Docs", link: "/syntax/" },
       // The playground is a separate app built into the site, not a docs page, so the link is the full address.
