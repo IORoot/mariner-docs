@@ -26,6 +26,10 @@ Said of a Platform shown closed, as a single block with a count of what it holds
 
 A joining of one Node to another, with a direction or none. The arrow a Link is written with is a [`LinkOperator`](/reference/mariner#LinkOperator).
 
+## Connection {#connection}
+
+The name shown in the Library panel and the toolbar for a Link the author draws.
+
 ## Loose end {#loose-end}
 
 The end of a Link that is left at a spot on the ground, joined to nothing.

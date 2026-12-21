@@ -57,6 +57,7 @@
 /learn/what-is-in-a-diagram
 /learn/what-is-in-a-diagram#branch
 /learn/what-is-in-a-diagram#collapsed
+/learn/what-is-in-a-diagram#connection
 /learn/what-is-in-a-diagram#home
 /learn/what-is-in-a-diagram#icon
 /learn/what-is-in-a-diagram#label
@@ -128,6 +129,8 @@
 /reference/block-language
 /reference/block-language#above
 /reference/block-language#also-in
+/reference/block-language#arrowSize
+/reference/block-language#arrowheads
 /reference/block-language#at
 /reference/block-language#below
 /reference/block-language#block-language
@@ -142,6 +145,7 @@
 /reference/block-language#icon
 /reference/block-language#id
 /reference/block-language#left-of
+/reference/block-language#line
 /reference/block-language#link-attributes
 /reference/block-language#node-attributes
 /reference/block-language#nudge
@@ -158,6 +162,7 @@
 /reference/block-language#text-padding
 /reference/block-language#text-position
 /reference/block-language#text-size
+/reference/block-language#thickness
 /reference/block-language#to
 /reference/block-language#traffic
 /reference/block-language#traffic-color

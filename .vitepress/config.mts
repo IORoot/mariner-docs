@@ -10,7 +10,7 @@ export default defineConfig({
   // The path the site is served from: `/` locally, `/<repo>/` on a project Pages site.
   base,
   // The specs and plans under docs/ are for the work, not the site.
-  srcExclude: ["docs/**"],
+  srcExclude: ["docs/**", "CLAUDE.md"],
   // esbuild reads the root tsconfig, whose ES2024 target its version does not know.
   vite: { esbuild: { tsconfigRaw: { compilerOptions: { target: "es2022" } } } },
   title: "mariner.js",

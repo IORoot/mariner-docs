@@ -61,7 +61,7 @@ database db "Orders"
 web --> db [via: 2,6 6,6]
 ```
 
-Each link can also take an `id`, a colour, traffic and text styles. Those are listed in [Block language](/reference/block-language).
+Each link can also take an `id`, a colour, [`arrowheads`](/reference/block-language#arrowheads), [`arrowSize`](/reference/block-language#arrowSize), [`line`](/reference/block-language#line), [`thickness`](/reference/block-language#thickness), traffic and text styles. Those are listed in [Block language](/reference/block-language).
 
 ## Loose ends
 

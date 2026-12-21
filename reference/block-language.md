@@ -253,6 +253,22 @@ server b "B"
 a --> b [traffic-opacity: 0.5]
 ```
 
+### arrowheads {#arrowheads}
+
+Which ends of the link carry an arrowhead: `none`, `start`, `end` or `both`, as in `arrowheads: both`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### arrowSize {#arrowSize}
+
+How large each arrowhead is, in units greater than 0 and up to 5, as in `arrowSize: 1.5`. The default is 1.5. The old words `small`, `medium` and `large` still parse. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### line {#line}
+
+How the link is drawn: `solid` or `dashed`, as in `line: dashed`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### thickness {#thickness}
+
+How thick the link is, in units greater than 0 and up to 5, as in `thickness: 0.4`. The default is 0.25. The old words `thin`, `normal` and `thick` still parse. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
 ### from {#from}
 
 Which side of the start Node the link leaves from: `top`, `bottom`, `left` or `right`, with an optional offset along that side, as `from: top 2`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
