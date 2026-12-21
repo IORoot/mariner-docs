@@ -29,6 +29,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Before the library and the poller are checked out: Biome would read their own configs and fail.
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Format
+        run: pnpm format:check
+
       # The checks read the library's source and the poller's, so both are checked out beside the docs.
       - uses: actions/checkout@v4
         with:
@@ -40,24 +56,10 @@ jobs:
           repository: IORoot/mariner-poller
           path: mariner-poller
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install the library, the poller and the docs
+      - name: Install the library and the poller
         run: |
           (cd mariner && pnpm install --frozen-lockfile)
           (cd mariner-poller && pnpm install --frozen-lockfile)
-          pnpm install --frozen-lockfile
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Format
-        run: pnpm format:check
 
       - name: Check the docs against the source
         env:
