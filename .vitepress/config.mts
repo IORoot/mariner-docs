@@ -20,14 +20,7 @@ export default defineConfig({
   ignoreDeadLinks: false,
   themeConfig: {
     nav: [
-      { text: "Quick start", link: "/quick-start/browser" },
-      { text: "Syntax", link: "/syntax/" },
-      { text: "Renderers", link: "/renderers/" },
-      { text: "Learn", link: "/learn/" },
-      { text: "Live data", link: "/live-data/" },
-      { text: "Guides", link: "/guides/run-the-playground" },
-      { text: "Agents", link: "/agents/" },
-      { text: "Reference", link: "/reference/mariner" },
+      { text: "Docs", link: "/syntax/" },
       // The playground is a separate app built into the site, not a docs page, so the link is the full address.
       { text: "Playground", link: "https://ioroot.github.io/mariner-docs/playground/" },
     ],
