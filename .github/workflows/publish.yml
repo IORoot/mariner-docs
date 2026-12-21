@@ -1,24 +1,72 @@
 name: Publish docs
 
-# Builds the docs site and deploys it to GitHub Pages, at https://ioroot.github.io/mariner-docs/.
+# Checks the docs, builds the site, and deploys it to GitHub Pages at https://ioroot.github.io/mariner-docs/.
 # The repository's Pages source is set to GitHub Actions, so the built-in token deploys it.
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  # The workflow file is checked too: a bad action input only fails when it runs.
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: raven-actions/actionlint@v2
+
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The checks read the library's source and the poller's, so both are checked out beside the docs.
+      - uses: actions/checkout@v4
+        with:
+          repository: IORoot/mariner.js
+          path: mariner
+
+      - uses: actions/checkout@v4
+        with:
+          repository: IORoot/mariner-poller
+          path: mariner-poller
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install the library, the poller and the docs
+        run: |
+          (cd mariner && pnpm install --frozen-lockfile)
+          (cd mariner-poller && pnpm install --frozen-lockfile)
+          pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Check the docs against the source
+        env:
+          MARINER_REPO: ${{ github.workspace }}/mariner
+          MARINER_POLLER_REPO: ${{ github.workspace }}/mariner-poller
+        run: pnpm check
+
   build:
+    needs: [actionlint, check]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,12 +99,17 @@ jobs:
           cd packages/playground
           pnpm exec vite build --base /mariner-docs/playground/ --outDir "$GITHUB_WORKSPACE/.vitepress/dist/playground" --emptyOutDir
 
+      # A missing page would otherwise only show up as a 404 on the live site.
+      - name: Check the site is complete
+        run: test -f .vitepress/dist/index.html && test -f .vitepress/dist/syntax/index.html && test -f .vitepress/dist/playground/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
