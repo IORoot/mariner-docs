@@ -81,12 +81,13 @@ Intervals are whole seconds. A reading may come a little early, so a timer that 
 
 ## Metrics
 
-Without `metrics`, an object target sends its CPU, its RAM and every disk. A link target with `interface` sends its bandwidth. With `metrics`, the target sends only what is listed. Each entry is either a built-in calculation or an exporter metric sent as it is:
+Without `metrics`, an object target sends its CPU, its RAM, its uptime and every disk. A link target with `interface` sends its bandwidth. With `metrics`, the target sends only what is listed. Each entry is either a built-in calculation or an exporter metric sent as it is:
 
 ```text
 metrics:
   - calculate: cpu                      # percentage busy
   - { calculate: ram, name: memory }    # percentage in use
+  - calculate: uptime                   # time since boot, as 3d 4h
   - calculate: disk                     # disk./ and disk.C:, for each drive
   - { calculate: disk, mount: "C:" }    # one drive only
   - { metric: node_load1, name: load }
@@ -97,7 +98,7 @@ Each entry takes one of these keys:
 
 | Key | Says |
 |---|---|
-| `calculate` | One of `cpu`, `ram`, `disk` or `bandwidth`. |
+| `calculate` | One of `cpu`, `ram`, `disk`, `uptime` or `bandwidth`. |
 | `metric` | An exporter metric's name, sent as it is. Needs a `name`. |
 | `labels` | Picks one sample of `metric` when it has several. |
 | `name` | The metric's name in Mariner. A calculation has a default. |
@@ -111,6 +112,7 @@ The names `up`, `bw-up`, `bw-down`, `↑` and `↓` are the poller's own, and no
 
 - **`cpu`** is the percentage of time the machine was busy since the last reading, over all its CPUs. It is named `cpu` unless given a name.
 - **`ram`** is the percentage of memory in use. On macOS, that is app memory, wired and compressed memory, the same as Activity Monitor counts. It is named `ram` unless given a name.
+- **`uptime`** is the time since the machine booted, in days and hours, such as `3d 4h`. It is named `uptime` unless given a name.
 - **`disk`** is the percentage used of each filesystem or drive, named `disk.<mount point>`, such as `disk./` or `disk.C:`. Network shares, macOS's system volumes, and Windows volumes without a drive letter are left out, unless `mount` names one. A `name` given together with `mount` is the whole name.
 - **`bandwidth`** is the percentage of the interface's speed used each way, sent as `bw-down` and `bw-up`, together with the speeds `↓` and `↑` in Mbit/s. It needs the target's `interface`, and a name cannot be given to it.
 

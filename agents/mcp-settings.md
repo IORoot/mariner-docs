@@ -8,7 +8,7 @@ The token a client must send. If unset, a token is made on first run and kept in
 
 ### MARINER_MCP_PORT {#MARINER_MCP_PORT}
 
-The port the MCP server listens on. Default `5180`. If it is taken, the server says so and names this variable.
+The port the MCP server listens on. Unset, it is the port chosen under [Settings](/learn/what-is-written#setting), MCP, in the playground, or `5180`. Set, it cannot be changed there. If the port is taken, the server says so.
 
 ### MARINER_MCP_HOST {#MARINER_MCP_HOST}
 

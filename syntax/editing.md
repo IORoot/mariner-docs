@@ -34,7 +34,7 @@ Each edit is an object with a `type`. The kinds fall into five groups:
 | ---------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
 | Placement  | `move`, `resize`, `scale`, `rotate`                                                                                | where a node is, and its size and turn                |
 | Structure  | `add`, `duplicate`, `link`, `reshape`, `restyle`, `delete`                                                         | new nodes and links, a link's route and look, removal |
-| Properties | `rename`, `entity-type`, `label`, `color`, `paint`, `look`, `icon`, `opacity`, `reset-style`, `flag`               | a node's id, type, label, colours, icons and flags    |
+| Properties | `rename`, `entity-type`, `label`, `color`, `paint`, `look`, `icon`, `opacity`, `reset-style`, `flag`               | a node's id, type, label, colours, icons and flags, and a link's id |
 | Labels     | `label-defaults`, `clear-label-styles`                                                                             | how every label looks                                 |
 | View       | `save-view`                                                                                                        | the camera and what is collapsed, written to the text |
 

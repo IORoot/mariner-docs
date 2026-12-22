@@ -49,7 +49,7 @@ A **Templates** group holds pictured starting points: Docker, a home network, a 
 
 Drag from an object to draw a connection from it. A connection need not join two objects: its ends can be points on the ground, as written in [loose ends](/syntax/links#loose-ends).
 
-Clicking empty ground starts a line only if **Draw on the background** is on in Settings, under Connections. It is off until you turn it on. With it on, one click starts the line and a second ends it. **Press-drag-release** lets you press, drag and let go instead. Holding Shift or Cmd on the background does not start a line, because those draw a selection box.
+Clicking empty ground starts a line only if **Draw on the background** is on in Settings, under Diagram. It is off until you turn it on. With it on, one click starts the line and a second ends it. **Press-drag-release** lets you press, drag and let go instead. Holding Shift or Cmd on the background does not start a line, because those draw a selection box.
 
 A press on the body of a line selects it. A straight connection with both ends on the ground moves as a whole when you drag its middle. Its ends, and the corners of any other connection, are dragged by their handles. If you delete an object, the connections that were on it stay, with their ends on the side the line met.
 
@@ -70,12 +70,20 @@ Cmd-C and Cmd-V copy and paste what is selected. A copy lands two units to the r
 
 ## The Infra tab
 
-The Infra tab lists every node as a tree, platforms holding what is on them, and then the connections. Each row shows the object's picture, type, id and label, and its live values if it has any. The search box filters by id, type or label. **Collapse all** closes the tree. A row can be selected, and its id and label can be edited in place.
+The Infra tab is two tables: the nodes, then the connections. Each row starts with a picture and the id. [Nodes](/learn/what-is-in-a-diagram#node) have columns for the label and for the platform they are **Inside**, and connections for the label, **From** and **To**. Every live value that has arrived has a column of its own, with its values coloured as on the diagram.
+
+- Click a header to sort by it: ascending, then descending, then back to the order of the text.
+- **Columns** switches any column but the id on or off. `bw-up` and `bw-down` start off.
+- Click an id or a label to edit it. Giving a connection a new id writes `[id: …]` into the text, and live values are then sent to the new id.
+- Click elsewhere on a row to select it, and double-click to go to it. The search box filters by id, type or label.
+
+The table scrolls both ways, with the header, picture and id staying in view. The browser remembers the columns and the sort.
 
 ## Settings
 
 - **Background** sets the colour behind the diagram or a ground texture: grass, fields, sand, forest, snow or tarmac. A grid of lines, dots, crosses or triangles can go on top. These are the [`Backdrop`](/reference/mariner#Backdrop) options.
-- **Connections** holds the drawing settings above.
+- **Diagram** also holds the connection drawing settings above.
+- **MCP**, only under [`pnpm dev`](/guides/run-the-playground), starts and stops the [MCP server](/agents/connect-over-mcp), changes its port, and shows, copies or replaces its token.
 - **All labels** sets the font, size, colours and position of every label at once, written into the header. Where the browser allows it, the font menu can list the fonts installed on your machine. It asks permission once, loads them when you ask, and bundles nothing. A font only shows where it is installed.
 - **[Colour themes](/learn/kinds-of-thing#colour-theme)** keep sets of colours to paint objects with, and **Reset all objects to default** takes every object's own colours away.
 - **[Re-layout](/learn/looking-and-changing#re-layout)** places the objects again, either now or automatically once you stop typing.

@@ -121,6 +121,7 @@
 /live-data/update-server#MARINER_TOKEN
 /live-data/update-server#connect-a-page
 /live-data/update-server#endpoints
+/live-data/update-server#in-the-local-playground
 /live-data/update-server#serve-other-machines
 /live-data/update-server#settings
 /live-data/update-server#update-server

@@ -44,4 +44,4 @@ The port serves only MCP, and refuses requests from web pages. To connect from a
 
 The tabs of the playground reach it through the playground's own server, which needs no token. Do not put a tunnel in front of the playground's own port, only the MCP port. A built playground has no MCP.
 
-Set [`MARINER_MCP_HOST`](/agents/mcp-settings#MARINER_MCP_HOST) to `127.0.0.1` to keep the server to this machine. [`MARINER_MCP_PORT`](/agents/mcp-settings#MARINER_MCP_PORT) changes the port.
+Set [`MARINER_MCP_HOST`](/agents/mcp-settings#MARINER_MCP_HOST) to `127.0.0.1` to keep the server to this machine. [`MARINER_MCP_PORT`](/agents/mcp-settings#MARINER_MCP_PORT) changes the port, and so does **MCP** in the playground's settings, which also starts and stops the server and shows, copies and replaces the token.
