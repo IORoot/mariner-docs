@@ -30,6 +30,10 @@ A joining of one Node to another, with a direction or none. The arrow a Link is 
 
 The name shown in the Library panel and the toolbar for a Link the author draws.
 
+## Head {#head}
+
+The shape drawn on an end of a Link: an arrow, a diamond, a circle, an entity relationship marker, or none. Each end has its own shape, colour and size, and the point of a Head is on the end of the line.
+
 ## Loose end {#loose-end}
 
 The end of a Link that is left at a spot on the ground, joined to nothing.

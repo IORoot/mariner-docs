@@ -283,6 +283,30 @@ Which ends of the link carry an arrowhead: `none`, `start`, `end` or `both`, as 
 
 How large each arrowhead is, in units greater than 0 and up to 5, as in `arrowSize: 1.5`. The default is 0.5. The old words `small`, `medium` and `large` still parse, as 1.05, 1.5 and 2.1 units. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
+### start-head {#start-head}
+
+The shape drawn at the start of the link, in place of the plain arrow: `none`, `arrow`, `open`, `triangle`, `diamond`, `diamond-open`, `circle`, `circle-open`, `square`, `square-open`, `cross`, `one`, `only-one`, `zero-or-one`, `many`, `one-or-many` or `zero-or-many`, as in `start-head: diamond-open`. `triangle` is the hollow one, used for inheritance. It wins over [`arrowheads`](#arrowheads) and over the shape the operator gives. See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
+### end-head {#end-head}
+
+The shape drawn at the far end of the link, with the same choices as [`start-head`](#start-head), as in `end-head: circle-open`. See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
+### start-head-color {#start-head-color}
+
+The colour of the head at the start, by name or as hex, as in `start-head-color: red`. Without it the head takes the colour of the line. See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
+### end-head-color {#end-head-color}
+
+The colour of the head at the far end, as [`start-head-color`](#start-head-color), as in `end-head-color: #3b6ea8`. See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
+### start-head-size {#start-head-size}
+
+How large the head at the start is, in units greater than 0 and up to 5, as in `start-head-size: 1`. It wins over [`arrowSize`](#arrowSize) for this end, so the two ends can differ. See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
+### end-head-size {#end-head-size}
+
+How large the head at the far end is, as [`start-head-size`](#start-head-size), as in `end-head-size: 0.8`. See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
 ### line {#line}
 
 How the link is drawn: `solid` or `dashed`, as in `line: dashed`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.

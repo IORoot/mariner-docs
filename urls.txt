@@ -1,5 +1,4 @@
 #a-network-from-text
-#moving-around-a-diagram
 /
 /404
 /README
@@ -58,6 +57,7 @@
 /learn/what-is-in-a-diagram
 /learn/what-is-in-a-diagram#collapsed
 /learn/what-is-in-a-diagram#connection
+/learn/what-is-in-a-diagram#head
 /learn/what-is-in-a-diagram#home
 /learn/what-is-in-a-diagram#icon
 /learn/what-is-in-a-diagram#label
@@ -137,6 +137,9 @@
 /reference/block-language#collapsed
 /reference/block-language#color
 /reference/block-language#crisp
+/reference/block-language#end-head
+/reference/block-language#end-head-color
+/reference/block-language#end-head-size
 /reference/block-language#from
 /reference/block-language#gap
 /reference/block-language#header
@@ -157,6 +160,9 @@
 /reference/block-language#rotate
 /reference/block-language#size
 /reference/block-language#stale-after
+/reference/block-language#start-head
+/reference/block-language#start-head-color
+/reference/block-language#start-head-size
 /reference/block-language#text-bg
 /reference/block-language#text-color
 /reference/block-language#text-font
