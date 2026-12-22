@@ -39,17 +39,23 @@ const options: RunOptions = {
 
 ### RenderOptions {#RenderOptions}
 
-The options of [`render`](#render). `renderer` names a registered renderer and wins over the Source's header. `meter` starts with the performance meter shown. `animate` and `labels` control motion and labels. `editable` lets the user change the diagram, and each change is reported through the view's `edit` event. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
+The options of [`render`](#render). `renderer` names a registered renderer and wins over the Source's header. `meter` starts with the performance meter shown. `animate` and `labels` control motion and labels. `editable` lets the user change the diagram, and each change is reported through the view's `edit` event. `background` is a [`Backdrop`](#Backdrop) drawn in place of the theme's, and a change to it applies at once. `staleAfter` is the number of milliseconds after a live value arrives before it is stale, whatever the header's `stale-after` says. `editable`, `labels` and `staleAfter` are read when the view is made, so changing one needs a new view. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
 
 ```ts
 import type { RenderOptions } from "mariner-js";
 
-const options: RenderOptions = { renderer: "iso-pixel", meter: false, editable: true };
+const options: RenderOptions = {
+  renderer: "iso-pixel",
+  meter: false,
+  editable: true,
+  staleAfter: 60_000,
+  background: { colour: "#101820", texture: "grass" },
+};
 ```
 
 ### View {#View}
 
-A drawn diagram. Its methods change what is shown without changing the Source: `setMap` replaces the diagram, `setCamera` moves the camera, `select` and `focus` pick a Node or Link, `setCollapsed` opens or closes Platforms, and `dispose` removes it. Several methods throw for an id that is not in the diagram, changing nothing; each one's comment in the source says so. See [View state](/learn/looking-and-changing#view-state) in Learn.
+A drawn diagram. Its methods change what is shown without changing the Source: `setMap` replaces the diagram, `setCamera` moves the camera, `select` and `focus` pick a Node or Link, `setCollapsed` opens or closes Platforms, and `dispose` removes it. `setMap` keeps the camera and what is collapsed, and replaces the options the view was drawn with if it is given new ones. Live values are set with `update(batch)`, which returns a reply naming any id that is in no Node or Link. `metrics(id)` lists every metric an object or link has had, with its latest value and colour. `setMetricShown` shows or hides one, `setThresholds` sets the colour bands of a percentage metric, and `removeMetric` deletes one. See [Send live values](/live-data/send-values). Several methods throw for an id that is not in the diagram, changing nothing; each one's comment in the source says so. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
 import type { View } from "mariner-js";
@@ -59,7 +65,7 @@ type Dispose = View["dispose"];
 
 ### ViewEvents {#ViewEvents}
 
-The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, and `edit`, which fires for each change the user makes in an editable view. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
+The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, go stale or change colour, after which `metrics` has the news. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
 import type { ViewEvents } from "mariner-js";
@@ -69,17 +75,17 @@ type EditPayload = ViewEvents["edit"];
 
 ### Backdrop {#Backdrop}
 
-What is drawn behind the diagram: a `colour` (a CSS hex value, in place of the theme's), and a `grid`. See [Theme](/learn/kinds-of-thing#theme) in Learn.
+What is drawn behind the diagram: a `colour` (a CSS hex value, in place of the theme's), a `grid`, and a ground `texture`: `grass`, `fields`, `sea`, `sand`, `forest`, `snow` or `tarmac`. A texture is drawn in place of the colour on the ground, the colour still shows at the horizon, and the grid draws on top. Textures are painted in code, and no image files are needed. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
 import type { Backdrop } from "mariner-js";
 
-const backdrop: Backdrop = { colour: "#101820" };
+const backdrop: Backdrop = { colour: "#101820", texture: "sand" };
 ```
 
 ### BackdropGrid {#BackdropGrid}
 
-A grid behind the diagram: `kind` is `"line"` or `"dot"`, `size` is the spacing in `unit`s, which are map `"units"` or screen `"px"`, and `colour` is its CSS hex value. See [Theme](/learn/kinds-of-thing#theme) in Learn.
+A grid behind the diagram: `kind` is `"line"`, `"dot"`, `"cross"` (a plus at each crossing) or `"triangle"` (three families of lines), `size` is the spacing in `unit`s, which are map `"units"` or screen `"px"`, and `colour` is its CSS hex value. See [Theme](/learn/kinds-of-thing#theme) in Learn.
 
 ```ts
 import type { BackdropGrid } from "mariner-js";
@@ -330,7 +336,7 @@ const pack: EntityPack = { types: {} };
 
 ### EntityType {#EntityType}
 
-An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, and the attributes it takes. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, whether it `flips` face-up in the Top view (it does unless this is `false`), and the attributes it takes. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
 import type { EntityType } from "mariner-js";
@@ -412,7 +418,7 @@ setIconUrlLoading(false);
 
 ### LabelLook {#LabelLook}
 
-How a label is set: its `size`, `color` and `background` (palette names, CSS colour names or hex values), its `font`, and its `offset`. The text may also say where clicking it leads. See [Look](/learn/what-is-written#look) in Learn.
+How a label is set: its `size`, `color` and `background` (palette names, CSS colour names or hex values), its `font` (a built-in name, or a font installed on the reader's machine), its `padding`, its `position` and its `offset`. The text may also say where clicking it leads. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
 import type { LabelLook } from "mariner-js";
@@ -422,7 +428,7 @@ const look: LabelLook = { size: 14, color: "#ffffff", font: "sans" };
 
 ### fontChoices {#fontChoices}
 
-The fonts to offer for a label: the built-in ones, and the label's own font if that is another. See [Look](/learn/what-is-written#look) in Learn.
+The fonts to offer for a label: the built-in ones, and the label's own font if that is another, without repeats. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
 import { fontChoices } from "mariner-js";

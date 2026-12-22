@@ -10,7 +10,7 @@ An attribute on a Node goes in square brackets after its statement, as in `serve
 
 ### at {#at}
 
-Puts a Node at an exact position on the ground plane, in units, as `at: x,y`. See [Placement](/learn/what-is-written#placement) in Learn.
+Puts a Node at an exact position on the ground plane, in whole units, as `at: x,y`. Either number may be negative. Inside a Platform, the position is measured from the Platform's corner. It cannot be written with a side such as `right-of`, or with `nudge`. See [Placement](/learn/what-is-written#placement) in Learn.
 
 ```mariner
 server web "Web" [at: 4,2]
@@ -18,7 +18,7 @@ server web "Web" [at: 4,2]
 
 ### nudge {#nudge}
 
-Moves a Node by a further offset from where its placement puts it, as `nudge: dx,dy`, in units. See [Placement](/learn/what-is-written#placement) in Learn.
+Moves a Node by a further offset from where its placement puts it, as `nudge: dx,dy`, in whole units. Either number may be negative. See [Placement](/learn/what-is-written#placement) in Learn.
 
 ```mariner
 server a "A"
@@ -63,7 +63,7 @@ server b "B" [below: a]
 
 ### gap {#gap}
 
-Sets the space, in units, between a Node and the one it is placed beside with [`right-of`](#right-of) and the others. The default is 4. See [Placement](/learn/what-is-written#placement) in Learn.
+Sets the space, in whole units, between a Node and the one it is placed beside with [`right-of`](#right-of) and the others. It needs one of them, it cannot be negative, and the default is 4. See [Placement](/learn/what-is-written#placement) in Learn.
 
 ```mariner
 server a "A"
@@ -72,7 +72,7 @@ server b "B" [right-of: a, gap: 6]
 
 ### z {#z}
 
-Sets a Node's height above the ground, in units. See [Placement](/learn/what-is-written#placement) in Learn.
+Sets a Node's height above the ground, in whole units. It cannot be negative. See [Placement](/learn/what-is-written#placement) in Learn.
 
 ```mariner
 server web "Web" [z: 2]
@@ -80,7 +80,7 @@ server web "Web" [z: 2]
 
 ### opacity {#opacity}
 
-How solid a Node is, from 0 (not at all) to 1 (fully). See [Node](/learn/what-is-in-a-diagram#node) in Learn.
+How solid a Node is, from 0 (not at all) to 1 (fully). `1.0` is refused: write `1`, or a decimal such as `0.5`. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```mariner
 server web "Web" [opacity: 0.5]
@@ -88,7 +88,7 @@ server web "Web" [opacity: 0.5]
 
 ### rotate {#rotate}
 
-Turns a Node by this many degrees. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
+Turns a Node by a quarter turn: `0`, `90`, `180` or `270` degrees. Any other number is an error. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```mariner
 server web "Web" [rotate: 90]
@@ -96,7 +96,7 @@ server web "Web" [rotate: 90]
 
 ### size {#size}
 
-Sets a Node's footprint as `width x depth`, in units. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
+Sets a Node's footprint as `width x depth`, in whole units, each above 0. A Platform without a `size` is as large as what it holds. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```mariner
 vpc net "Network" [size: 12x12]
@@ -104,7 +104,7 @@ vpc net "Network" [size: 12x12]
 
 ### also-in {#also-in}
 
-Puts a Node in another Platform as well, so that it stands in both. See [Home](/learn/what-is-in-a-diagram#home) in Learn.
+Puts a Node in other Platforms as well, so that it stands in all of them. Name each Platform by its id, separated by spaces, as `also-in: p q`. See [Home](/learn/what-is-in-a-diagram#home) in Learn.
 
 ```mariner
 region q "Q"
@@ -137,7 +137,7 @@ server web "Web" [color.light: blue]
 
 ### icon {#icon}
 
-Puts an icon on a Node, as `icon: <name> <position>`, where the position is a label position (`top`, `bottom`, `left`, `right` or `center`). Repeat the attribute for more icons. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
+Puts an icon on a Node, as `icon: <icon> on <face>`. The icon is a registered name, or the path or URL of an image, such as `https://cdn.simpleicons.org/github`. The face is `top`, `front`, `left` or `right`, or a named slot of the entity type, and an entity type that does not have it gives an error. Repeat the attribute for more icons. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
 
 ```mariner
 server web "Web" [icon: cloud on top]
@@ -169,7 +169,7 @@ server web "Web" [text-bg: #fff]
 
 ### text-font {#text-font}
 
-The font of a label: `pixel`, `sans`, `serif` or `mono`, or a font the page has loaded. See [Look](/learn/what-is-written#look) in Learn.
+The font of a label: `pixel`, `sans`, `serif` or `mono`, or the name of a font installed on the reader's machine, as `text-font: Helvetica Neue`. A name starts with a letter and holds letters, digits, spaces, `_` and `-`. Where the font is not there, the label is drawn in `sans`. See [Look](/learn/what-is-written#look) in Learn.
 
 ```mariner
 server web "Web" [text-font: mono]
@@ -177,7 +177,7 @@ server web "Web" [text-font: mono]
 
 ### text-padding {#text-padding}
 
-The space around the text inside its box. Takes one to four numbers, in the order CSS uses: `4`, `4,8` or `8,3,6,1`. See [Look](/learn/what-is-written#look) in Learn.
+The space around the text inside its box. Takes one to four whole numbers from 0 to 40, in CSS pixels and the order CSS uses: `4`, `4,8` or `8,3,6,1`. See [Look](/learn/what-is-written#look) in Learn.
 
 ```mariner
 server web "Web" [text-padding: 4,8]
@@ -193,7 +193,7 @@ server web "Web" [text-position: top]
 
 ### text-offset {#text-offset}
 
-Shifts a label by `x,y` in units. Right and down are positive. See [Look](/learn/what-is-written#look) in Learn.
+Shifts a label by `x,y`, in CSS pixels, which need not be whole. Right and down are positive. See [Look](/learn/what-is-written#look) in Learn.
 
 ```mariner
 server web "Web" [text-offset: 0,-12]
@@ -360,7 +360,7 @@ server web "Web"
 
 ### camera {#camera}
 
-The starting camera, as `panX,panY,zoom,yaw`. See [`Camera`](/reference/mariner#Camera). See [Camera](/learn/looking-and-changing#camera) in Learn.
+The starting camera, as `panX,panY,zoom,yaw`, with `pitch,roll` after them if the view is tipped or rolled. `zoom` must be above 0. A view can zoom in as far as 64. See [`Camera`](/reference/mariner#Camera). See [Camera](/learn/looking-and-changing#camera) in Learn.
 
 ```mariner
 %%{ camera: 1,2,3,45 }%%

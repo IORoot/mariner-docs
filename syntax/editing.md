@@ -28,15 +28,21 @@ web --> db
 ```
 
 ## Kinds of edit
-Each edit is an object with a `type`. The kinds fall into three groups:
+Each edit is an object with a `type`. The kinds fall into five groups:
 
-| Group      | Types                                                                                        | What it changes                                  |
-| ---------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Placement  | `move`, `resize`, `scale`, `rotate`                                                          | where a node is, and its size and turn           |
-| Structure  | `add`, `link`, `reshape`, `restyle`                                                          | new nodes and links, and a link's route and look |
-| Properties | `rename`, `entity-type`, `label`, `color`, `look`, `icon`, `opacity`, `reset-style`, `flag`  | a node's id, type, label, colours, icons and flags |
+| Group      | Types                                                                                                              | What it changes                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Placement  | `move`, `resize`, `scale`, `rotate`                                                                                | where a node is, and its size and turn                |
+| Structure  | `add`, `duplicate`, `link`, `reshape`, `restyle`, `delete`                                                         | new nodes and links, a link's route and look, removal |
+| Properties | `rename`, `entity-type`, `label`, `color`, `paint`, `look`, `icon`, `opacity`, `reset-style`, `flag`               | a node's id, type, label, colours, icons and flags    |
+| Labels     | `label-defaults`, `clear-label-styles`                                                                             | how every label looks                                 |
+| View       | `save-view`                                                                                                        | the camera and what is collapsed, written to the text |
 
-`add` takes an entity type and, optionally, a `parent` platform and an `at` point. `link` takes an operator and the two ends. `flag` sets `collapsed` or `crisp` on or off, as in [Platforms](/syntax/platforms#collapsed) and [Icons](/syntax/icons#crisp).
+`add` takes an entity type and, optionally, a `parent` platform and an `at` point. `duplicate` copies an object two units to its right, with the same text, look and colours, and gives the copy the next free id. `link` takes an operator and the two ends. `flag` sets `collapsed` or `crisp` on or off, as in [Platforms](/syntax/platforms#collapsed) and [Icons](/syntax/icons#crisp).
+
+`restyle` changes a link's operator, label and colour, and everything in [Links](/syntax/links) and [Traffic](/syntax/traffic) that is written in its brackets: the traffic, its colour, opacity and width, the outline's colour and opacity, `outline: none`, the arrowheads, the head shapes, colours and sizes, the line and the thickness. An empty value takes a setting away.
+
+`delete` removes a node with everything inside it, and every link to any of them. Its `also` lists more nodes and links to remove in the same change. `paint` sets the colours of several nodes at once, each taking those its type has a role for, and without colours it takes all of theirs away. `label-defaults` writes how every label looks into the header, and `clear-label-styles` takes each label's own look away so that all look alike. `save-view` writes the camera into the header and `collapsed` onto just the nodes it is given.
 
 ## Placement edits
 

@@ -25,7 +25,7 @@ zone lan "LAN" {
 ```
 
 ## Also in
-A node can belong to more than one platform. `also-in` names the other platforms, and the node is drawn on each of them. Only objects can use it, and it names platforms only:
+A node can belong to more than one platform. `also-in` names the other platforms, separated by spaces as `also-in: dmz lan`, and the node is drawn on each of them. Only objects can use it, and it names platforms only:
 
 ```mariner zoom=2
 zone lan "LAN" {
@@ -47,7 +47,7 @@ zone lan "LAN" [collapsed] {
 
 ## Size
 
-A platform takes the size its entity type gives it. A `size` attribute sets its width and depth in units, as `size: 12x12`. See [Block language](/reference/block-language#size).
+A platform is as large as what it holds, with room around it, and an empty one is 8 by 8 units. A `size` attribute sets its width and depth in whole units instead, as `size: 12x12`. See [Block language](/reference/block-language#size).
 
 ```mariner zoom=2
 zone lan "LAN" [size: 12x8] {

@@ -10,7 +10,7 @@ A label's words can run to several lines, written `\n`, and can use the HTML for
 server web "**Web**\n<span style='color:red'>primary</span>" [text-size: 14, text-color: #fff, text-bg: #2255cc, text-font: sans, text-padding: 6, href: https://example.com]
 ```
 
-Each `text-` attribute is listed in the [block language](/reference/block-language#text-size). A label's font is `pixel`, `sans`, `serif` or `mono`, or a font the page has loaded.
+Each `text-` attribute is listed in the [block language](/reference/block-language#text-size). A label's font is `pixel`, `sans`, `serif` or `mono`, or the name of a font installed on the reader's machine. Where it is not installed, the label is drawn in `sans`.
 
 Where the label sits on its object, and how far it moves, are set by `text-position` and `text-offset`:
 
@@ -38,6 +38,14 @@ server a "A" [opacity: 0.5]
 server b "B"
 a --> b [traffic: comet, traffic-color: red, traffic-opacity: 0.5]
 ```
+
+## The ground and the background
+
+What is behind the diagram is not written in the text. A page sets it with the `background` option of [`render`](/reference/mariner#RenderOptions), a [`Backdrop`](/reference/mariner#Backdrop): a colour, a ground texture such as `grass` or `sand`, and a grid of lines, dots, crosses or triangles. The playground sets it in [Settings](/learn/what-is-written#setting). See [Use the playground](/guides/use-the-playground#settings).
+
+## Links
+
+A link's look is set in its brackets: how thick it is, the shape, colour and size of each end, the outline round it and its traffic. See [links](/syntax/links) and [traffic](/syntax/traffic).
 
 ## Choose a renderer
 

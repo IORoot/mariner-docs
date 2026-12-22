@@ -1,6 +1,6 @@
 # Colours
 
-A node's colour is split into roles, one for each part of the entity type that can take a colour. Each role takes any colour. The roles are `body`, `accent` and `light`, and an entity type uses some or all of them.
+A node's colour is split into roles, one for each part of the entity type that can take a colour. Each role takes any colour. The roles are `body`, `accent` and `light`. Devices and objects use all three. A platform and a plain shape such as a sphere have only `body`.
 
 ```mariner animate zoom=2
 server web "Web"
@@ -13,11 +13,11 @@ Set a role with `color.<role>`, as `color.accent: red`:
 server web "Web" [color.body: #3b6ea8, color.accent: orange, color.light: #f5f5f5]
 ```
 
-Which roles a type uses is part of its entity type, so a role left out of a type has no effect on it. See [Colour role](/learn/kinds-of-thing#colour-role) in Learn.
+Which roles a type uses is part of its entity type, and a role it does not have is an error, as `Entity type "zone" has no colour role "accent"`. A role can be written once on a node. A bare `color: red` sets the first role, `body`. See [Colour role](/learn/kinds-of-thing#colour-role) in Learn.
 
 ## Named colours
 
-A name such as `red`, `blue` or `green` is a colour. Names are the simplest form,.
+A name such as `red`, `blue` or `green` is a colour. A name can be one of the palette's or any CSS colour name.
 
 ```mariner zoom=2
 server a "A" [color.body: red]
@@ -27,7 +27,7 @@ server c "C" [color.body: green]
 
 ## Hex colours
 
-A hex colour is `#rgb` or `#rrggbb`. To make a colour see-through, set the node's `opacity`, a number from 0 to 1, as in [Placement](/syntax/placement).
+A hex colour on a node is `#rgb` or `#rrggbb`. Links and text also take `#rgba` and `#rrggbbaa`. To make a colour see-through, set the node's `opacity`, a number from 0 to 1, as in [Placement](/syntax/placement).
 
 ```mariner zoom=2
 server a "A" [color.body: #c33]

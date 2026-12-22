@@ -127,6 +127,7 @@ export default defineConfig({
         text: `${navIcons.Guides}Guides`,
         collapsed: true,
         items: [
+          { text: "Use the playground", link: "/guides/use-the-playground" },
           { text: "Run the playground locally", link: "/guides/run-the-playground" },
           { text: "Set how a diagram looks", link: "/guides/set-how-a-diagram-looks" },
         ],

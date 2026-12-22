@@ -1,6 +1,6 @@
 # Renderers
 
-A renderer is the look a diagram is drawn in. It is chosen by the header line, `%%{ renderer: name }%%`, and when there is no header the diagram is drawn with `iso-lowpoly`. The idea is explained in [Renderer](/learn/from-text-to-picture#renderer) in Learn, and the names are listed by [`rendererNames`](/reference/mariner#rendererNames).
+A renderer is the look a diagram is drawn in. It is chosen by the header line, `%%{ renderer: name }%%`, and when there is no header the diagram is drawn with `standard`. The idea is explained in [Renderer](/learn/from-text-to-picture#renderer) in Learn, and the names are listed by [`rendererNames`](/reference/mariner#rendererNames).
 
 Each diagram below draws every object type in one renderer, so the looks can be compared at a glance. Each one is drawn when it scrolls into view. Its full-size picture is linked under it.
 

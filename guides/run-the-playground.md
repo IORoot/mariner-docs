@@ -17,7 +17,7 @@ database db "Postgres"
 web ==> db : SQL
 ```
 
-The picture updates as you type. Each change you make on screen is written back into the text, so the text is always the full record.
+The picture updates as you type. What is in the playground is described in [Use the playground](/guides/use-the-playground). Each change you make on screen is written back into the text, so the text is always the full record.
 
 To see every renderer draw the same diagram, use the renderer list in the playground. A diagram can also name one in its header; the [block language](/reference/block-language#renderer) lists the header settings.
 

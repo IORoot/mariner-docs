@@ -1,6 +1,6 @@
 # Icons
 
-An icon is a small picture placed on an object. It is drawn on one of the object's faces. The icons themselves come from the host, which registers them by name, so a diagram can only use icons the host has registered.
+An icon is a small picture placed on an object. It is drawn on one of the object's faces. An icon is either a name the host has registered, or the path or URL of an image.
 
 ```mariner animate zoom=2
 server web "Web" [icon: star on front]
@@ -31,6 +31,16 @@ Add `crisp` to an icon to draw it sharp:
 ```mariner zoom=2
 server web "Web" [icon: cloud on top, crisp]
 ```
+
+## Icons from a URL
+
+Where the icon is not a registered name, it is read as an image path or URL. The playground's icon picker offers the logos of [Simple Icons](https://simpleicons.org), and writes them as `https://cdn.simpleicons.org/<name>`, with an optional colour after it as `https://cdn.simpleicons.org/<name>/<hex>`, where the hex has no `#`:
+
+```text
+server web "Web" [icon: https://cdn.simpleicons.org/github on front]
+```
+
+The page loads the image when the diagram is drawn. A host can turn this off with [`setIconUrlLoading`](/reference/mariner#setIconUrlLoading).
 
 ## Registering icons
 
