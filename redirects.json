@@ -7,6 +7,8 @@
   "/guides/send-live-values#poll-from-a-config-file": "/live-data/poller",
   "/guides/send-live-values#send-live-values-to-a-diagram": "/live-data/send-values",
   "/guides/send-live-values#send-your-own-values": "/live-data/send-values",
+  "/learn/what-is-in-a-diagram#branch": "/syntax/links",
+  "/learn/what-is-in-a-diagram#merge": "/syntax/links",
   "/reference/diagrams": "/syntax",
   "/reference/diagrams#diagram-language": "/syntax",
   "/reference/diagrams/colours": "/syntax/colours",
@@ -177,5 +179,9 @@
   "/reference/environment#MARINER_PORT": "/live-data/update-server#MARINER_PORT",
   "/reference/environment#MARINER_TOKEN": "/live-data/update-server#MARINER_TOKEN",
   "/reference/environment#the-playground-s-mcp-server": "/agents/mcp-settings",
-  "/reference/environment#the-update-server": "/live-data/update-server"
+  "/reference/environment#the-update-server": "/live-data/update-server",
+  "/reference/mariner#pinConnectionIds": "/reference/block-language#id",
+  "/syntax/links#branches": "/syntax/links",
+  "/syntax/links#drawing-them-in-the-playground": "/syntax/links#routes",
+  "/syntax/links#merges": "/syntax/links"
 }

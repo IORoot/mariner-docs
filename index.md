@@ -44,3 +44,23 @@ sw --> db
 sw --> redis
 sw --> staff
 ```
+
+## Moving around a diagram
+
+Drag the diagram to see it from another side. These work on any diagram, and the playground adds more.
+
+<dl class="controls">
+<dt><kbd>Drag</kbd></dt><dd>Pan the view</dd>
+<dt><kbd>⌘ drag</kbd></dt><dd>Orbit: sideways spins the diagram, up and down tips it</dd>
+<dt><kbd>Right drag</kbd></dt><dd>Orbit, as ⌘ drag does</dd>
+<dt><kbd>Ctrl drag ↕</kbd></dt><dd>Roll the view up or down</dd>
+<dt><kbd>Scroll</kbd></dt><dd>Zoom in and out</dd>
+<dt><kbd>⌘ scroll</kbd></dt><dd>Zoom in and out</dd>
+<dt><kbd>Pinch</kbd></dt><dd>Zoom, on a trackpad or touch screen</dd>
+<dt><kbd>Two fingers</kbd></dt><dd>Pan, on a trackpad or touch screen</dd>
+<dt><kbd>Shift drag</kbd></dt><dd>Draw a box to select the objects in it (playground)</dd>
+<dt><kbd>Double-click</kbd></dt><dd>Focus on an object in the Library list (playground)</dd>
+</dl>
+
+Orbit, roll and zoom turn about the selected object, or about whatever is under the pointer when nothing is selected. The Reset view button, at the top right of a diagram, puts it back where it started.
+

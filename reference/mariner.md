@@ -276,15 +276,6 @@ const map = await parse(source);
 const next = editSource(source, map, { type: "move", id: "web", dx: 1, dy: 0 });
 ```
 
-### pinConnectionIds {#pinConnectionIds}
-
-Writes `[id: N]` on each link that has none, so the id a link has now is the one it keeps when another link is typed in above it later. Text that does not parse is returned as it is. See [id](/reference/block-language#id) in the block language, and [Link](/learn/what-is-in-a-diagram#link) in Learn.
-
-```ts
-import { pinConnectionIds } from "mariner-js";
-const pinned = pinConnectionIds("server a\nserver b\na --> b");
-```
-
 ### Edit {#Edit}
 
 One change to a diagram, of one of several kinds, such as `move`, `resize`, `scale` or `rotate` a Node. Passed to [`editSource`](#editSource). See [Edit](/learn/looking-and-changing#edit) in Learn.
@@ -518,6 +509,79 @@ import { richText } from "mariner-js";
 declare const document: Document;
 const fragment = richText(document, "**Web** server", false);
 ```
+
+## Link styles
+
+### Point {#Point}
+
+A position in units, as `{ x, y }`. See [Route](/learn/what-is-in-a-diagram#route) in Learn.
+
+```ts
+import type { Point } from "mariner-js";
+
+const corner: Point = { x: 2, y: 6 };
+```
+
+### roundPoint {#roundPoint}
+
+A [`Point`](#Point) with each coordinate rounded to the nearest whole unit. See [Route](/learn/what-is-in-a-diagram#route) in Learn.
+
+```ts
+import { roundPoint } from "mariner-js";
+roundPoint({ x: 2.4, y: 6.6 }); // { x: 2, y: 7 }
+```
+
+### ARROWHEADS {#ARROWHEADS}
+
+The values `arrowheads` takes: `none`, `start`, `end` and `both`. See [arrowheads](/reference/block-language#arrowheads) in the block language. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+```ts
+import { ARROWHEADS } from "mariner-js";
+```
+
+### ArrowHeads {#ArrowHeads}
+
+The type of one of [`ARROWHEADS`](#ARROWHEADS). See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### ARROW_SIZE_WORDS {#ARROW_SIZE_WORDS}
+
+The old words for [`arrowSize`](/reference/block-language#arrowSize), and the units each one stands for: `small` is 1.05, `medium` 1.5 and `large` 2.1. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### ArrowSize {#ArrowSize}
+
+A number of units for an arrowhead, greater than 0 and up to 5. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### DEFAULT_ARROW_SIZE {#DEFAULT_ARROW_SIZE}
+
+The size of an arrowhead on a link that does not set [`arrowSize`](/reference/block-language#arrowSize): 0.5 units. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### LINE_STYLES {#LINE_STYLES}
+
+The values `line` takes: `solid` and `dashed`. See [line](/reference/block-language#line) in the block language. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+```ts
+import { LINE_STYLES } from "mariner-js";
+```
+
+### LineStyle {#LineStyle}
+
+The type of one of [`LINE_STYLES`](#LINE_STYLES). See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### Thickness {#Thickness}
+
+A number of units for how thick a link is, greater than 0 and up to 5. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### THICKNESS_WORDS {#THICKNESS_WORDS}
+
+The old words for [`thickness`](/reference/block-language#thickness), and the units each one stands for: `thin` is 0.12, `normal` 0.25 and `thick` 0.5. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### DEFAULT_THICKNESS {#DEFAULT_THICKNESS}
+
+The thickness of a link that does not set [`thickness`](/reference/block-language#thickness): 0.1 units. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### TrafficWidth {#TrafficWidth}
+
+A number of units for how wide the traffic on a link is, greater than 0 and up to 5. See [`traffic-width`](/reference/block-language#traffic-width). See [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn.
 
 ## Colours
 

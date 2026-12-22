@@ -40,14 +40,6 @@ A Link's shape can be set by hand with the [`via`](/reference/block-language#via
 
 :::
 
-## Branch {#branch}
-
-A Link that starts from a point along another Link, so one line splits into several. The point is a number of grid steps from the start of the parent's route, and a Branch's id is the parent's id with the next index. See [Branches](/syntax/links#branches).
-
-## Merge {#merge}
-
-A Link that ends on a point along another Link, or on a Node that several Links already end on. See [Merges](/syntax/links#merges).
-
 ## Route {#route}
 
 The square-cornered path a Link takes. It is found automatically until someone shapes it by hand.

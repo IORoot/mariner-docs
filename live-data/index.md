@@ -6,7 +6,7 @@ A diagram can show values that change while it is on screen: a server's CPU, or 
 2. The [update server](/live-data/update-server) takes the values over HTTP, checks the token, and streams each accepted update to the pages that connect.
 3. The page shows the diagram, and applies each update it receives. [Values in a diagram](/live-data/values) says what the diagram does with them.
 
-Each [Link](/learn/what-is-in-a-diagram#link) has its own values, keyed by its id. A [branch](/syntax/links#branches) has an id of its own, so a leg can carry its own bandwidth and is not derived from its parent.
+Each [Link](/learn/what-is-in-a-diagram#link) has its own values, keyed by its id.
 
 The ideas are in [Live data](/learn/live-data) in Learn: a [metric](/learn/live-data#metric), and when a value is [stale](/learn/live-data#stale).
 

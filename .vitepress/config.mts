@@ -1,7 +1,15 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vitepress";
 import { marinerMarkdown } from "./mariner-markdown.ts";
 import { marinerSource } from "./mariner-grammar.ts";
 import { navIcons } from "./nav-icons.ts";
+
+// The library version shown in the header and on the home page, read from the installed package.
+const marinerVersion = (
+  JSON.parse(readFileSync(new URL("../node_modules/mariner-js/package.json", import.meta.url), "utf8")) as {
+    version: string;
+  }
+).version;
 
 // Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference: one section each.
 const base = process.env.SITE_BASE ?? "/";
@@ -12,7 +20,10 @@ export default defineConfig({
   // The specs and plans under docs/ are for the work, not the site.
   srcExclude: ["docs/**", "CLAUDE.md"],
   // esbuild reads the root tsconfig, whose ES2024 target its version does not know.
-  vite: { esbuild: { tsconfigRaw: { compilerOptions: { target: "es2022" } } } },
+  vite: {
+    esbuild: { tsconfigRaw: { compilerOptions: { target: "es2022" } } },
+    define: { __MARINER_VERSION__: JSON.stringify(marinerVersion) },
+  },
   title: "mariner.js",
   description: "Isometric infrastructure diagrams from text",
   // Starts in dark mode; a reader can still switch to light, and the choice is kept.

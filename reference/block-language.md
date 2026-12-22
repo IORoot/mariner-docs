@@ -215,7 +215,7 @@ A link is written as `a --> b : label [attributes]`. The attributes take the sam
 
 A link's name. It must be unique in the diagram, like a Node's id. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
-A link with no `id` gets one from its order in the text. The first link is `1`, and its [branches](/syntax/links#branches) are `1.1`, `1.2`, and so on. A branch of `1.1` is `1.1.1`. An id is kept when the diagram is edited, so live data stays on the link it was sent for. The playground writes `[id: N]` into a link written by hand the first time it edits it, so inserting another link cannot renumber it.
+A link with no `id` gets one from its ends: `a>b` for a link from `a` to `b`. A second link between the same two gets `a>b#2`, a third `a>b#3`, and so on. A link that starts and ends on the ground gets a generated id. Give a link an `id` of its own when live data is sent for it, since the default changes if the link's ends change.
 
 ```mariner
 server a "A"
@@ -253,13 +253,35 @@ server b "B"
 a --> b [traffic-opacity: 0.5]
 ```
 
+### outline {#outline}
+
+`none` takes away the outline the renderer draws round the link, where it draws one, as in `outline: none`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### outline-color {#outline-color}
+
+The colour of the outline round the link, as in `outline-color: red`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### outline-opacity {#outline-opacity}
+
+How solid the outline round the link is, from 0 to 1, as in `outline-opacity: 0.5`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### traffic-width {#traffic-width}
+
+How wide what moves along the link is, in units greater than 0 and up to 5, as in `traffic-width: 2`. Without it, the traffic is drawn at the pattern's own width. See [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn.
+
+```mariner
+server a "A"
+server b "B"
+a --> b [traffic-width: 2]
+```
+
 ### arrowheads {#arrowheads}
 
 Which ends of the link carry an arrowhead: `none`, `start`, `end` or `both`, as in `arrowheads: both`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
 ### arrowSize {#arrowSize}
 
-How large each arrowhead is, in units greater than 0 and up to 5, as in `arrowSize: 1.5`. The default is 1.5. The old words `small`, `medium` and `large` still parse. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+How large each arrowhead is, in units greater than 0 and up to 5, as in `arrowSize: 1.5`. The default is 0.5. The old words `small`, `medium` and `large` still parse, as 1.05, 1.5 and 2.1 units. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
 ### line {#line}
 
@@ -267,7 +289,7 @@ How the link is drawn: `solid` or `dashed`, as in `line: dashed`. See [Link](/le
 
 ### thickness {#thickness}
 
-How thick the link is, in units greater than 0 and up to 5, as in `thickness: 0.4`. The default is 0.25. The old words `thin`, `normal` and `thick` still parse. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+How thick the link is, in units greater than 0 and up to 5, as in `thickness: 0.4`. The default is 0.1. The old words `thin`, `normal` and `thick` still parse, as 0.12, 0.25 and 0.5 units. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
 ### from {#from}
 

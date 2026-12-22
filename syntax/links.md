@@ -74,42 +74,6 @@ web --> 6,4
 
 The idea is explained in [Loose end](/learn/what-is-in-a-diagram#loose-end) in Learn.
 
-## Branches {#branches}
-
-A link can start from a point along another link, so one line splits into several. Write the start as the id of the link and `@` with a number of units: `1@3` starts three grid steps along link `1`, counting every step on its route, vertical ones included. The link it starts from is a [Branch](/learn/what-is-in-a-diagram#branch), and its id is the parent's id with the next index, so the first branch of `1` is `1.1`:
-
-```mariner zoom=2
-server router "Router"
-server web "Web"
-server api "API"
-server db "DB"
-router --> web
-1@3 --> api
-1 --> db
-```
-
-Without a position, a branch starts at the end of its parent. A position past the end of its parent is an error, and so is a link that refers to a link written later in the text.
-
-## Merges {#merges}
-
-Several links can end at the same node, and a link can end on a point along another link. Write that end as `id@units`, the same way a branch starts:
-
-```mariner zoom=2
-server a "A"
-server b "B"
-server c "C"
-server d "D"
-a --> c
-b --> c
-d --> 1@5
-```
-
-The second and third links above end at `c` and at a point on `a --> c`. Merges, like branches, may only refer to links written earlier.
-
-## Drawing them in the playground
-
-In the playground, select a link and a **Branch** button appears under the properties panel. Press it, then click a line to start a branch at the unit under the pointer, or click a node. Click again to end it on a node or on a unit of another line. The editor writes the `@units` text for you. Press Escape to leave Branch mode. Moving a link moves its branches with it.
-
 ## Routes
 
 A link is drawn along a route between the two ends. The renderer chooses the route, and `via` adds points it must pass through. The [Route](/learn/what-is-in-a-diagram#route) concept is in Learn.

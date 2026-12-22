@@ -6,7 +6,7 @@
     "build": "tsc --noEmit -p . && node build.ts"
   },
   "dependencies": {
-    "mariner-js": "^0.2.1"
+    "mariner-js": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
