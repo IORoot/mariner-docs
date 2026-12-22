@@ -77,7 +77,7 @@ The Infra tab is two tables: the nodes, then the connections. Each row starts wi
 - Click an id or a label to edit it. Giving a connection a new id writes `[id: …]` into the text, and live values are then sent to the new id.
 - Click elsewhere on a row to select it, and double-click to go to it. The search box filters by id, type or label.
 
-The table scrolls both ways, with the header, picture and id staying in view. The browser remembers the columns and the sort.
+The table scrolls both ways. The header stays in view, and so do the picture and id when the sidebar is wide enough to show other columns beside them. The browser remembers the columns and the sort.
 
 ## Settings
 
