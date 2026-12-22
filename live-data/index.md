@@ -12,18 +12,22 @@ The ideas are in [Live data](/learn/live-data) in Learn: a [metric](/learn/live-
 
 ## Try it
 
-From the repo root, run each of these in its own terminal:
+Start the playground from the library's repo:
 
 ```sh
-MARINER_TOKEN=dev-token pnpm update-server
-pnpm fake-exporter
-pnpm poller examples/live/poller.yaml
 pnpm dev
 ```
 
-The first is the [update server](/live-data/update-server). The second stands in for a machine's exporter. The third is the [poller](/live-data/poller), which reads the exporter and sends its values to the update server. The fourth is the playground.
+Open `http://localhost:5173`, and in **[Settings](/learn/what-is-written#setting)**, under **Live data**, switch on **Update server**. Then run each of these in its own terminal, from the [poller](/live-data/poller)'s repo, `mariner-poller`:
 
-Open `http://localhost:5173/?updates=http://127.0.0.1:8787/events` and put this in the editor:
+```sh
+pnpm fake-exporter
+pnpm poller examples/poller.yaml
+```
+
+The first stands in for a machine's exporter. The second reads it and sends its values to the [update server](/live-data/update-server), which the playground is now running.
+
+Put this in the editor:
 
 ```mariner
 server web "**Web** server"
@@ -31,7 +35,7 @@ database db
 web ==> db [id: wan1]
 ```
 
-Green dots appear within a few seconds. Select the server or the link to list its metrics, and tick one to show it.
+Green dots appear within a few seconds. Select the server or the link to list its metrics, and tick one to show it. The playground remembers the ticks, so they come back after a reload.
 
 ## Next
 
