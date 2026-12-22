@@ -2,7 +2,7 @@
 
 A node's colour is split into roles, one for each part of the entity type that can take a colour. Each role takes any colour. The roles are `body`, `accent` and `light`, and an entity type uses some or all of them.
 
-```mariner zoom=2
+```mariner animate zoom=2
 server web "Web"
 ```
 

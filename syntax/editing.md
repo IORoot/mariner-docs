@@ -15,7 +15,7 @@ const next = editSource(source, map, { type: "label", id: "web", label: "Front e
 
 Before and after the change:
 
-```mariner zoom=2
+```mariner animate zoom=2
 server web "Web"
 database db "Orders"
 web --> db

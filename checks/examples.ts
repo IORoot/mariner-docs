@@ -17,6 +17,12 @@ const NOT_CODE = new Set(["sh", "text", "output"]);
 /** `mariner` is a live diagram; `mariner-picture` is only a picture and its source. */
 const isMariner = (lang: string): boolean => lang === "mariner" || lang === "mariner-picture";
 
+/** Only a live diagram can be typed out: a picture-only fence has no view to draw into. */
+const animateProblems = (block: Block): string[] =>
+  block.animate && block.lang !== "mariner"
+    ? [`${block.page}:${block.line}: "animate" needs a \`mariner\` fence, not \`${block.lang}\``]
+    : [];
+
 /** Every diagram has a picture, drawn by `pnpm docs:images` and committed. */
 const pictureProblems = (block: Block): string[] =>
   existsSync(join(SITE, "public", "diagrams", pictureName(block.value.trim(), block.large)))
@@ -30,6 +36,8 @@ interface Block {
   readonly value: string;
   /** Whether the fence asks for the large picture. */
   readonly large: boolean;
+  /** Whether the fence asks to be typed out. */
+  readonly animate: boolean;
 }
 
 const blocks = (): Block[] => {
@@ -43,6 +51,7 @@ const blocks = (): Block[] => {
           lang: node.lang,
           value: node.value ?? "",
           large: isLargeFence(node.meta),
+          animate: /(^|\s)animate(\s|$)/.test(node.meta ?? ""),
         });
       }
     });
@@ -122,6 +131,7 @@ export const checkExamples = async (): Promise<string[]> => {
   for (const block of all.filter((b) => isMariner(b.lang))) {
     problems.push(...(await marinerProblems(block)));
     problems.push(...pictureProblems(block));
+    problems.push(...animateProblems(block));
   }
   for (const block of all.filter((b) => b.lang === "yaml")) problems.push(...(await yamlProblems(block)));
   const tsBlocks = all.filter((b) => b.lang === "ts");

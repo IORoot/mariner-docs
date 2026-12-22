@@ -2,7 +2,7 @@
 
 A link joins two nodes. It is written as the id it starts from, an operator, and the id it ends at, with an optional label after a colon:
 
-```mariner zoom=2
+```mariner animate zoom=2
 server web "Web"
 database db "Orders"
 web --> db : SQL

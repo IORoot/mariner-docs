@@ -6,6 +6,7 @@
 import type { View } from "mariner-js";
 import { centringPan } from "../centre.ts";
 import { sampleIcons } from "../icons.ts";
+import { startTyping, type Typing } from "./typing.ts";
 
 /** The Mariner module, loaded the first time a diagram is needed, with the docs' icons registered. */
 let mariner: Promise<typeof import("mariner-js")> | undefined;
@@ -24,6 +25,8 @@ interface Slot {
   /** The element the diagram is drawn in, while it is on the page. */
   element?: HTMLElement | undefined;
   view?: View | undefined;
+  /** The typing animation, for a diagram that has one, while it runs. */
+  typing?: Typing | undefined;
   /** Whether it is in view now, so that a draw which finishes late knows to stand down. */
   visible: boolean;
 }
@@ -53,15 +56,31 @@ const draw = async (holder: HTMLElement): Promise<void> => {
     const zoom = slot.pre.dataset.zoom ? camera.zoom * Number(slot.pre.dataset.zoom) : camera.zoom;
     view.setCamera({ ...camera, zoom, panX: camera.panX + pan.panX, panY: camera.panY + pan.panY });
   }
-  if (view && slot.visible && slot.element === element) slot.view = view;
-  else view?.dispose();
+  // An animated diagram stays drawn when it scrolls away, so that its animation keeps its place.
+  const animated = slot.pre.dataset.animate !== undefined;
+  if (view && slot.element === element && (animated || slot.visible)) {
+    slot.view = view;
+    if (animated && !reducedMotion()) slot.typing = startTyping(holder, view, parse, slot.visible);
+  } else view?.dispose();
 };
 
-/** Takes a diagram away, and puts its picture back in its place. */
-const take = (holder: HTMLElement): void => {
+/** Whether the reader has asked for less motion: then an animated diagram is shown finished and still. */
+const reducedMotion = (): boolean => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Takes a diagram away, and puts its picture back in its place. An animated diagram is only taken when
+ * the page goes (`leaving`), not when it scrolls out of view: it stands still there instead.
+ */
+const take = (holder: HTMLElement, leaving = false): void => {
   const slot = slots.get(holder);
   if (!slot) return;
   slot.visible = false;
+  if (slot.pre.dataset.animate !== undefined && !leaving) {
+    slot.typing?.setVisible(false);
+    return;
+  }
+  slot.typing?.stop();
+  slot.typing = undefined;
   slot.view?.dispose();
   slot.view = undefined;
   if (slot.element?.isConnected) slot.element.replaceWith(slot.pre);
@@ -71,7 +90,7 @@ const take = (holder: HTMLElement): void => {
 
 /** Starts the observer, once, for the diagrams on the page that is shown now. */
 export const drawLive = (): void => {
-  for (const holder of slots.keys()) take(holder);
+  for (const holder of slots.keys()) take(holder, true);
   slots.clear();
   observer ??= new IntersectionObserver(
     (entries) => {
@@ -80,6 +99,7 @@ export const drawLive = (): void => {
         const slot = slots.get(holder);
         if (!slot) continue;
         slot.visible = entry.isIntersecting;
+        slot.typing?.setVisible(entry.isIntersecting);
         if (entry.isIntersecting) void draw(holder);
         else take(holder);
       }

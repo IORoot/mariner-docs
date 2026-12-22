@@ -31,7 +31,9 @@ export const marinerMarkdown = (md: any): void => {
       // `zoom=1.5` in the fence's info moves the camera in on the diagram, a factor on its fitted zoom.
       const zoom = /(?:^|\s)zoom=([\d.]+)/.exec(String(token.info))?.[1];
       const zoomAttribute = zoom ? ` data-zoom="${zoom}"` : "";
-      return `<div class="mariner-example" v-pre>\n<div class="mariner-live">${picturePart}<pre class="mariner"${heightAttribute}${zoomAttribute}>${escape(source)}</pre></div>\n${code}</div>\n`;
+      // `animate` types the source out in the code panel and draws the diagram as it goes.
+      const animateAttribute = /(?:^|\s)animate(?:\s|$)/.test(String(token.info)) ? " data-animate" : "";
+      return `<div class="mariner-example" v-pre>\n<div class="mariner-live">${picturePart}<pre class="mariner"${heightAttribute}${zoomAttribute}${animateAttribute}>${escape(source)}</pre></div>\n${code}</div>\n`;
     }
     return `<div class="mariner-example" v-pre>\n${picturePart}\n${code}</div>\n`;
   };

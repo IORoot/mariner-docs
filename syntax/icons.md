@@ -2,7 +2,7 @@
 
 An icon is a small picture placed on an object. It is drawn on one of the object's faces. The icons themselves come from the host, which registers them by name, so a diagram can only use icons the host has registered.
 
-```mariner zoom=2
+```mariner animate zoom=2
 server web "Web" [icon: star on front]
 ```
 

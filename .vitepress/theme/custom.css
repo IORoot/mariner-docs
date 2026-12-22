@@ -211,31 +211,73 @@
   line-height: 1.6;
 }
 
-/* The camera controls on the home page, set out as the playground's Keyboard list is. */
-dl.controls {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 6px 14px;
-  margin: 16px 0;
-  font-size: 13px;
+/* The keys in the home page's control hint, drawn as the playground draws its shortcuts. */
+.control-hint {
+  font-size: 14px;
 }
 
-dl.controls dt {
-  margin: 0;
-}
-
-dl.controls dd {
-  margin: 0;
-  color: var(--vp-c-text-2);
-}
-
-dl.controls kbd {
-  padding: 1px 6px;
+.control-hint kbd {
+  display: inline-block;
+  padding: 0 8px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 4px;
+  border-radius: 999px;
   background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
+  line-height: 20px;
   white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* An animated example: the caret that follows the typing, and the button that pauses it. */
+.mariner-example .language-mariner-source {
+  position: relative;
+}
+
+.mariner-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 1px;
+  background: var(--vp-c-brand-1);
+  vertical-align: text-bottom;
+  animation: mariner-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes mariner-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.mariner-pause {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.mariner-pause:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.mariner-pause svg {
+  width: 16px;
+  height: 16px;
 }

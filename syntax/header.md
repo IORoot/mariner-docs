@@ -2,7 +2,7 @@
 
 The header is an optional first line of a block that sets how the whole diagram is drawn. It is written as `%%{ key: value, key: value }%%`, and it must come before any statement.
 
-```mariner zoom=2
+```mariner animate zoom=2
 %%{ renderer: iso-pixel }%%
 server web "Web"
 database db "Orders"

@@ -21,6 +21,8 @@ export default defineConfig({
   srcExclude: ["docs/**", "CLAUDE.md"],
   // esbuild reads the root tsconfig, whose ES2024 target its version does not know.
   vite: {
+    // The port `pnpm dev` serves on.
+    server: { port: 5177 },
     esbuild: { tsconfigRaw: { compilerOptions: { target: "es2022" } } },
     define: { __MARINER_VERSION__: JSON.stringify(marinerVersion) },
   },

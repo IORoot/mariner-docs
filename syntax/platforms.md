@@ -6,7 +6,7 @@ A platform is a node that holds other nodes. A zone, a rack or a subnet is a pla
 
 Write the platform's statement, end the line with `{`, write the nodes, and close with `}`:
 
-```mariner zoom=2
+```mariner animate zoom=2
 zone lan "LAN" {
   server web "Web"
   database db "Orders"
