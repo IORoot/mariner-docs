@@ -65,7 +65,7 @@ type Dispose = View["dispose"];
 
 ### ViewEvents {#ViewEvents}
 
-The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, go stale or change colour, after which `metrics` has the news. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
+The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, are shown or hidden, go stale or change colour, after which `metrics` has the news. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
 import type { ViewEvents } from "mariner-js";

@@ -8,6 +8,10 @@ MARINER_TOKEN=dev-token pnpm update-server diagram.mariner
 
 The diagram's file is optional. Given it, the server names each id an update sends that the diagram does not have, and it picks up edits to the file as they are saved.
 
+## In the local playground
+
+Under `pnpm dev` there is no need to start it by hand: **[Settings](/learn/what-is-written#setting) → Live data → Update server** runs it inside the dev server, and the open diagram receives what arrives. The port and token, `8787` and `dev-token` unless changed, can be edited while it is off. They are kept, with the switch, in `~/.config/mariner/live.json`, so a server left on starts with the next `pnpm dev`. It listens on `127.0.0.1` only, and takes none of the settings below. A built or hosted playground has no such switch.
+
 ## Settings
 
 The server reads these from the environment.
@@ -36,7 +40,7 @@ The page origins that may read the update stream, separated by commas. Default `
 
 ## Connect a page
 
-The playground connects to a server when its address is given as `updates`, as the [try it](/live-data/#try-it) steps show. A page of your own connects with [`connectUpdates`](/reference/mariner#connectUpdates), with the server's `/events` URL. The [live updates quick start](/quick-start/live-updates) builds one.
+The playground connects by itself to the server its settings switch on. It connects to one started by hand when its address is given as `?updates=http://127.0.0.1:8787/events`. A page of your own connects with [`connectUpdates`](/reference/mariner#connectUpdates), with the server's `/events` URL. The [live updates quick start](/quick-start/live-updates) builds one.
 
 ## Serve other machines
 

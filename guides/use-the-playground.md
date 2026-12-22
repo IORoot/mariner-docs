@@ -79,6 +79,7 @@ The Infra tab lists every node as a tree, platforms holding what is on them, and
 - **All labels** sets the font, size, colours and position of every label at once, written into the header. Where the browser allows it, the font menu can list the fonts installed on your machine. It asks permission once, loads them when you ask, and bundles nothing. A font only shows where it is installed.
 - **[Colour themes](/learn/kinds-of-thing#colour-theme)** keep sets of colours to paint objects with, and **Reset all objects to default** takes every object's own colours away.
 - **[Re-layout](/learn/looking-and-changing#re-layout)** places the objects again, either now or automatically once you stop typing.
+- **Live data**, only under [`pnpm dev`](/guides/run-the-playground), switches the [update server](/live-data/update-server) on and off, and says when values last arrived. Which values are ticked on each object and connection is remembered by the browser.
 
 Each section remembers whether it was open.
 

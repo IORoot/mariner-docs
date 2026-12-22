@@ -15,10 +15,10 @@ Each target is scraped on its own [interval](#intervals). A target whose scrape 
 ## Run it
 
 ```sh
-pnpm poller examples/live/poller.yaml
+pnpm poller examples/poller.yaml
 ```
 
-The config file is read when the poller starts, and again each time it changes. A changed file that is wrong is reported with the line at fault, and the poller keeps running on the last good config. Problems are written to standard error. The poller does not stop for them.
+Run it from the `mariner-poller` repo. The config file is read when the poller starts, and again each time it changes. A changed file that is wrong is reported with the line at fault, and the poller keeps running on the last good config. Problems are written to standard error. The poller does not stop for them.
 
 ## Connect it
 
@@ -30,7 +30,7 @@ The poller needs three things to match:
 
 ## The config file
 
-The file is YAML. `examples/live/poller.yaml` is a full example.
+The file is YAML. `examples/poller.yaml` is a full example.
 
 ```yaml
 endpoint: http://127.0.0.1:8787/update
@@ -72,7 +72,7 @@ Each target has these keys:
 |---|---|
 | `id` | The id of the node or link the values are sent under. Required. Each target's id must be unique. |
 | `host`, `port` | Where the machine's exporter listens. Required. |
-| `interface` | Makes the target a link target. It sends `bw-up` and `bw-down` for this network device, and nothing else. |
+| `interface` | Makes the target a link target. It sends `bw-up`, `bw-down`, `↑` and `↓` for this network device, and nothing else. |
 | `speed` | The interface's speed in Mbit/s, for an exporter that does not report one. It is needed for the [bandwidth](#links) of a link target. |
 | `interval` | Seconds between scrapes of this target. |
 | `metrics` | What to send. The entries are listed [below](#metrics). |
@@ -105,14 +105,14 @@ Each entry takes one of these keys:
 | `mount` | For `disk`: one mount point or drive, such as `/` or `C:`. |
 | `interval` | Seconds between readings of this metric, in place of the target's. |
 
-The names `up`, `bw-up` and `bw-down` are the poller's own, and no entry can take them.
+The names `up`, `bw-up`, `bw-down`, `↑` and `↓` are the poller's own, and no entry can take them.
 
 ### The calculations
 
 - **`cpu`** is the percentage of time the machine was busy since the last reading, over all its CPUs. It is named `cpu` unless given a name.
 - **`ram`** is the percentage of memory in use. On macOS, that is app memory, wired and compressed memory, the same as Activity Monitor counts. It is named `ram` unless given a name.
 - **`disk`** is the percentage used of each filesystem or drive, named `disk.<mount point>`, such as `disk./` or `disk.C:`. Network shares, macOS's system volumes, and Windows volumes without a drive letter are left out, unless `mount` names one. A `name` given together with `mount` is the whole name.
-- **`bandwidth`** is the percentage of the interface's speed used each way, sent as `bw-down` and `bw-up`. It needs the target's `interface`, and a name cannot be given to it.
+- **`bandwidth`** is the percentage of the interface's speed used each way, sent as `bw-down` and `bw-up`, together with the speeds `↓` and `↑` in Mbit/s. It needs the target's `interface`, and a name cannot be given to it.
 
 ### Exporters
 
@@ -123,12 +123,12 @@ The calculations read [`node_exporter`](https://github.com/prometheus/node_expor
 ```sh
 brew install node_exporter
 node_exporter --web.listen-address=127.0.0.1:9101
-pnpm poller examples/live/poller-mac.yaml
+pnpm poller examples/poller-mac.yaml
 ```
 
 ## Links
 
-A link target gives a link its bandwidth. The poller reads the interface's byte counters, and works out the percentage of its speed used each way between two readings. The speed comes from the exporter. macOS reports none, so give it as `speed`, in Mbit/s:
+A link target gives a link its bandwidth. The poller reads the interface's byte counters, and works out two things each way between two readings: the data moved, as `↑` (sent) and `↓` (received) in Mbit/s, and the percentage of the interface's speed that is, as `bw-up` and `bw-down`. The percentages set the line's thickness and colour. Tick `↑` and `↓` to read the speeds on the link. The speed comes from the exporter. macOS reports none, so give it as `speed`, in Mbit/s:
 
 ```text
   - id: wan1
@@ -138,7 +138,7 @@ A link target gives a link its bandwidth. The poller reads the interface's byte 
     speed: 1000
 ```
 
-If the exporter reports no speed and `speed` is not given, the poller reports it and sends the target its `up` value without any bandwidth.
+If the exporter reports no speed and `speed` is not given, the poller reports it and sends `↑` and `↓` without the percentages.
 
 ## Up and down
 
