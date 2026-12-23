@@ -120,7 +120,7 @@ The names `up`, `bw-up`, `bw-down`, `↑` and `↓` are the poller's own, and no
 
 The calculations read [`node_exporter`](https://github.com/prometheus/node_exporter) on Linux and macOS, and `windows_exporter` on Windows, with its `cpu`, `memory`, `logical_disk` and `net` collectors. Any metric the exporter reports can be sent with a `metric` entry.
 
-`node_exporter` listens on port 9100 by default. On a Mac, run it on another port and point the poller at it:
+How `node_exporter` works with the poller is in [node_exporter](/live-data/node-exporter). `node_exporter` listens on port 9100 by default. On a Mac, run it on another port and point the poller at it:
 
 ```sh
 brew install node_exporter

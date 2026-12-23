@@ -95,6 +95,14 @@
 /live-data#live-data
 /live-data#next
 /live-data#try-it
+/live-data/node-exporter
+/live-data/node-exporter#how-the-parts-fit-together
+/live-data/node-exporter#install-and-run-it
+/live-data/node-exporter#keep-it-private
+/live-data/node-exporter#node-exporter
+/live-data/node-exporter#what-node-exporter-publishes
+/live-data/node-exporter#what-the-poller-reads
+/live-data/node-exporter#windows
 /live-data/poller
 /live-data/poller#connect-it
 /live-data/poller#exporters

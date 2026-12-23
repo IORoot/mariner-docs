@@ -41,5 +41,6 @@ Green dots appear within a few seconds. Select the server or the link to list it
 
 - [Send values](/live-data/send-values) to a diagram without a poller.
 - [The poller](/live-data/poller): how it reads a machine, its config file, and what its messages mean.
+- [node_exporter](/live-data/node-exporter): the program on each machine that the poller reads, and how the parts fit together.
 - [The update server](/live-data/update-server): its settings, its endpoints, and how a page connects to it.
 - [Values in a diagram](/live-data/values): batches, up and down, percentages, bandwidth and stale values.

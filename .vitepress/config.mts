@@ -119,6 +119,7 @@ export default defineConfig({
           { text: "Overview", link: "/live-data/" },
           { text: "Send values", link: "/live-data/send-values" },
           { text: "Poller", link: "/live-data/poller" },
+          { text: "node_exporter", link: "/live-data/node-exporter" },
           { text: "Update server", link: "/live-data/update-server" },
           { text: "Values in a diagram", link: "/live-data/values" },
         ],
