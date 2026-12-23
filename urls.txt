@@ -223,8 +223,11 @@
 /reference/mariner#EntityPack
 /reference/mariner#EntityType
 /reference/mariner#FONTS
+/reference/mariner#HEAD_SHAPES
+/reference/mariner#HeadShape
 /reference/mariner#LINE_STYLES
 /reference/mariner#LabelLook
+/reference/mariner#LibrarySection
 /reference/mariner#LineStyle
 /reference/mariner#LinkOperator
 /reference/mariner#LiveBatch
@@ -242,6 +245,7 @@
 /reference/mariner#Point
 /reference/mariner#RenderOptions
 /reference/mariner#RunOptions
+/reference/mariner#SectionName
 /reference/mariner#SharedLookKey
 /reference/mariner#THICKNESS_WORDS
 /reference/mariner#TOKEN_HEADER
@@ -255,6 +259,7 @@
 /reference/mariner#ViewEvents
 /reference/mariner#VoxelSkin
 /reference/mariner#camera
+/reference/mariner#canListFonts
 /reference/mariner#colours
 /reference/mariner#connectUpdates
 /reference/mariner#createColourPicker
@@ -266,14 +271,18 @@
 /reference/mariner#entityTypeNames
 /reference/mariner#extendTheme
 /reference/mariner#fontChoices
+/reference/mariner#fontMenu
 /reference/mariner#gameboy
 /reference/mariner#getEntityType
 /reference/mariner#iconNames
 /reference/mariner#icons
+/reference/mariner#installedFonts
 /reference/mariner#labels-and-attributes
+/reference/mariner#librarySections
 /reference/mariner#link-styles
 /reference/mariner#linkColours
 /reference/mariner#live-values
+/reference/mariner#loadInstalledFonts
 /reference/mariner#mariner
 /reference/mariner#moveOffset
 /reference/mariner#navy

@@ -383,6 +383,36 @@ import { primitiveNames } from "mariner-js";
 const names: readonly string[] = primitiveNames;
 ```
 
+### librarySections {#librarySections}
+
+Every section of the entity library, in order, with the types registered so far. Each type is in exactly one. See [Entity types](/learn/kinds-of-thing#entity-type) in Learn.
+
+```ts
+import { librarySections } from "mariner-js";
+
+const names = librarySections().map((section) => section.name);
+```
+
+### LibrarySection {#LibrarySection}
+
+One section of the entity library: its `name` and the `types` in it, which may be none. [`librarySections`](#librarySections) returns them. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+
+```ts
+import type { LibrarySection } from "mariner-js";
+
+const count = (section: LibrarySection): number => section.types.length;
+```
+
+### SectionName {#SectionName}
+
+The name of a section of the entity library, such as `Standard`, `AWS` or `Templates`. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+
+```ts
+import type { SectionName } from "mariner-js";
+
+const section: SectionName = "AWS";
+```
+
 ## Icons
 
 ### registerIcons {#registerIcons}
@@ -444,6 +474,47 @@ The built-in label fonts: `pixel`, `sans`, `serif` and `mono`. See [Look](/learn
 import { FONTS } from "mariner-js";
 
 const fonts: readonly string[] = FONTS;
+```
+
+### canListFonts {#canListFonts}
+
+Whether this browser can list the fonts installed on the machine. See [Look](/learn/what-is-written#look) in Learn.
+
+```ts
+import { canListFonts } from "mariner-js";
+
+const offer: boolean = canListFonts();
+```
+
+### loadInstalledFonts {#loadInstalledFonts}
+
+Asks the browser for the installed fonts, which may ask the reader to allow it. Where it cannot, or is refused, no fonts are added. See [Look](/learn/what-is-written#look) in Learn.
+
+```ts
+import { loadInstalledFonts } from "mariner-js";
+
+await loadInstalledFonts();
+```
+
+### installedFonts {#installedFonts}
+
+The installed font families loaded so far, sorted: none until [`loadInstalledFonts`](#loadInstalledFonts) has run. See [Look](/learn/what-is-written#look) in Learn.
+
+```ts
+import { installedFonts } from "mariner-js";
+
+const families: readonly string[] = installedFonts();
+```
+
+### fontMenu {#fontMenu}
+
+Fills a `<select>` with a label's fonts: the first choice you name, the built-in ones, then the installed ones or a way to load them. The last argument is called with the font picked, or `""` for the first choice. See [Look](/learn/what-is-written#look) in Learn.
+
+```ts
+import { fontMenu } from "mariner-js";
+declare const select: HTMLSelectElement;
+
+fontMenu(select, { font: "sans" }, "Default", (font) => console.log(font));
 ```
 
 ### moveOffset {#moveOffset}
@@ -560,6 +631,26 @@ A number of units for an arrowhead, greater than 0 and up to 5. See [Link](/lear
 ### DEFAULT_ARROW_SIZE {#DEFAULT_ARROW_SIZE}
 
 The size of an arrowhead on a link that does not set [`arrowSize`](/reference/block-language#arrowSize): 0.5 units. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+
+### HEAD_SHAPES {#HEAD_SHAPES}
+
+Every shape an end of a [link](/learn/what-is-in-a-diagram#link) can be drawn as, written `start-head` and `end-head`. See [`start-head`](/reference/block-language#start-head).
+
+```ts
+import { HEAD_SHAPES } from "mariner-js";
+
+const shapes: readonly string[] = HEAD_SHAPES;
+```
+
+### HeadShape {#HeadShape}
+
+One of [`HEAD_SHAPES`](#HEAD_SHAPES). See [Head](/learn/what-is-in-a-diagram#head) in Learn.
+
+```ts
+import type { HeadShape } from "mariner-js";
+
+const head: HeadShape = "diamond-open";
+```
 
 ### LINE_STYLES {#LINE_STYLES}
 

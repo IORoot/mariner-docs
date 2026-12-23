@@ -111,22 +111,27 @@ Each end of a link has a [Head](/learn/what-is-in-a-diagram#head): an arrow, a d
 
 `triangle` is the hollow one, used for inheritance. `start-head-color` and `end-head-color` give a head its own colour, and without one it takes the colour of the line. `start-head-size` and `end-head-size` give a head its own size, in units, and win over `arrowSize`. The point of a head sits exactly on the end of the line, and the line stops at its base.
 
-```text
+```mariner
+server a
+server b
 a --> b [start-head: diamond-open, end-head: arrow, end-head-color: red]
 ```
 
-Heads need mariner-js 0.3.1 or later. Each attribute is listed in [Block language](/reference/block-language#start-head).
+Each attribute is listed in [Block language](/reference/block-language#start-head).
 
 ### Relationship operators
 
 The operators of Mermaid's entity relationship diagrams are read too. A left marker, a line and a right marker make one operator. The left markers are `|o`, `||`, `}o` and `}|`, and the right markers are `o|`, `||`, `o{` and `|{`. The line is `--` for solid or `..` for dashed. The markers are the heads `zero-or-one`, `only-one`, `zero-or-many` and `one-or-many`:
 
-```text
+```mariner
+database customer
+database order
+database shipment
 customer ||--o{ order : places
 order }o..o| shipment
 ```
 
-A `start-head` or `end-head` on the same link wins over the operator's marker. Relationship operators need mariner-js 0.3.1 or later.
+A `start-head` or `end-head` on the same link wins over the operator's marker.
 
 ## Routes
 
