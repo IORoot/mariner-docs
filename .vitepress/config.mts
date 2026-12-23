@@ -11,7 +11,8 @@ const marinerVersion = (
   }
 ).version;
 
-// Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference: one section each.
+// Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference: one section each,
+// then the other projects.
 const base = process.env.SITE_BASE ?? "/";
 
 export default defineConfig({
@@ -152,6 +153,16 @@ export default defineConfig({
           { text: "mariner-js/update-server", link: "/reference/update-server" },
           { text: "Block language", link: "/reference/block-language" },
           { text: "Environment variables", link: "/reference/environment" },
+        ],
+      },
+      {
+        text: `${navIcons["Other projects"]}Other projects`,
+        collapsed: true,
+        items: [
+          { text: "Mariner for Grafana", link: "https://ioroot.github.io/mariner-grafana/" },
+          { text: "Mariner poller", link: "https://github.com/IORoot/mariner-poller" },
+          { text: "Mariner importer", link: "https://ioroot.github.io/mariner-importer/" },
+          { text: "Mariner viewer", link: "https://github.com/IORoot/mariner-viewer" },
         ],
       },
     ],

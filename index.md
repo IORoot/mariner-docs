@@ -47,3 +47,9 @@ sw --> redis
 sw --> staff
 ```
 
+## Other projects
+
+- [Mariner for Grafana](https://ioroot.github.io/mariner-grafana/): a Grafana panel that shows live metrics on a map of your infrastructure.
+- [Mariner poller](https://github.com/IORoot/mariner-poller): reads `node_exporter` and `windows_exporter` on each machine and sends the values to a diagram.
+- [Mariner importer](https://ioroot.github.io/mariner-importer/): turns infrastructure code, such as Terraform, Docker Compose and Kubernetes manifests, into diagrams.
+- [Mariner viewer](https://github.com/IORoot/mariner-viewer): a single script that shows a diagram file on a web page, read-only.
