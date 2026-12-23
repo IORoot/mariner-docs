@@ -18,6 +18,10 @@ A Node that others stand on, because its type says so or because it holds other 
 
 The Platform an Object belongs to most, when it stands on several. Its other Platforms share it.
 
+## Emblem {#emblem}
+
+The small model on a Platform that says what holds the rest, such as MySQL's dolphin on a MySQL with databases in it. Only a kind of Node that is made to hold others has one.
+
 ## Collapsed {#collapsed}
 
 Said of a Platform shown closed, as a single block with a count of what it holds. A [`View`](/reference/mariner#View) opens or closes Collapsed Platforms by their ids.

@@ -75,6 +75,7 @@
 /learn/what-is-in-a-diagram
 /learn/what-is-in-a-diagram#collapsed
 /learn/what-is-in-a-diagram#connection
+/learn/what-is-in-a-diagram#emblem
 /learn/what-is-in-a-diagram#head
 /learn/what-is-in-a-diagram#home
 /learn/what-is-in-a-diagram#icon
@@ -179,6 +180,7 @@
 /reference/block-language#node-attributes
 /reference/block-language#nudge
 /reference/block-language#opacity
+/reference/block-language#opens
 /reference/block-language#outline
 /reference/block-language#outline-color
 /reference/block-language#outline-opacity
