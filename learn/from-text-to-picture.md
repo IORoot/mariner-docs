@@ -1,6 +1,6 @@
 # From text to picture
 
-Four ideas take the text of a diagram to the picture on the screen.
+Five ideas take the text of a diagram to the picture on the screen, and keep that text for later.
 
 ## Source {#source}
 
@@ -17,3 +17,7 @@ One way of drawing a Map, with its own colours and its own look. A different loo
 ## Unit {#unit}
 
 The measure of every position and size in a Map. A Unit is always a whole number, so a position never falls between two places.
+
+## Saved diagram {#saved-diagram}
+
+A diagram the playground keeps in the browser: its Source, a name, the Renderer picked for it, a picture, and when it was made and last edited. The name and Renderer sit beside the Source, not in it. See [Use the playground](/guides/use-the-playground#opening-mariner).

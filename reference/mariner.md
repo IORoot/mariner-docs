@@ -752,12 +752,22 @@ const cpu: LiveValue = { value: 42, unit: "%" };
 
 ### LiveMetric {#LiveMetric}
 
-A metric an Object or Link has had, as the list for it shows it: its `name`, `unit`, whether it is `shown`, when it last arrived (`at`), whether it is `stale`, and for a percentage the colour bands it is drawn with. See [Metric](/learn/live-data#metric) in Learn.
+A metric an Object or Link has had, as the list for it shows it: its `name`, `unit`, whether it is `shown`, when it last arrived (`at`), when its value or unit last changed (`changedAt`), whether it is `stale`, and for a percentage the colour bands it is drawn with. A reading that repeats the value and unit leaves `changedAt` as it was. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts
 import type { LiveMetric } from "mariner-js";
 
 type Shown = LiveMetric["shown"];
+```
+
+### ago {#ago}
+
+How long ago a time was, in the largest unit that fits: `just now` under 5 seconds, then seconds, minutes, hours and days, as in `12 s ago`. The metrics list uses it for when a reading was last checked and last updated. See [Metric](/learn/live-data#metric) in Learn.
+
+```ts
+import { ago } from "mariner-js";
+
+const checked = ago(Date.now() - 12_000);
 ```
 
 ### LiveReply {#LiveReply}

@@ -2,6 +2,12 @@
 
 The [playground](https://ioroot.github.io/mariner-docs/playground/) draws a diagram from text, and lets you change it on screen. Every change made on screen is written back into the text, so the text is always the whole record. This guide walks through what is in it. To run it yourself, see [Run the playground locally](/guides/run-the-playground).
 
+## Opening Mariner
+
+The first time you open the playground, and whenever you come back later, a welcome modal covers most of the screen. At the top a diagram types itself and grows. Under that are a **New** tile, your twenty most recently edited diagrams, and the templates. A click on a tile opens that diagram. **Diagrams** in the header opens the same modal again. The X, Escape, or a click outside closes it and leaves the diagram behind it as it was. A reload of the same tab, and a share link, skip the modal.
+
+A diagram is saved in this browser as you edit it. A new diagram, a template and a share link are saved on the first change. Undo and History start again when you switch diagrams.
+
 ## The sidebar
 
 The sidebar has five tabs, and a button at its edge folds it away.
@@ -12,9 +18,9 @@ The sidebar has five tabs, and a button at its edge folds it away.
 | Library  | Things to drop onto the diagram: entity types, shapes, connections and templates.                            |
 | Infra    | Everything in the diagram as a list, with a search box.                                                      |
 | History  | The changes made, so that one can be undone.                                                                 |
-| [Settings](/learn/what-is-written#setting) | The background, how connections are drawn, how every label looks, the colour themes and when to re-layout.   |
+| [Settings](/learn/what-is-written#setting) | [Saved diagrams](/learn/from-text-to-picture#saved-diagram), the background, how connections are drawn, how every label looks, the colour themes and when to re-layout.   |
 
-Above the diagram are **Undo** and **Redo**, **Export PNG**, the **Iso** and **Top** views with **Flip** and **Rotate 90°**, **Save view**, **Reset view** and **Clear**. Cmd-Z (Ctrl-Z elsewhere) undoes, and Cmd-Y or Cmd-Shift-Z redoes. **Reset** puts the diagram back to the renderer its text asks for.
+The toolbar holds the renderer list, the **Iso** and **Top** views with **Flip** and **Rotate 90°**, undo and redo, **Pin view**, **Re-centre view** and **Clear**. Cmd-Z (Ctrl-Z elsewhere) undoes, and Cmd-Y or Cmd-Shift-Z redoes. Choosing **from text** in the renderer list draws the diagram with the renderer its text asks for.
 
 ## Moving around
 
@@ -33,7 +39,7 @@ Orbit, roll and zoom turn about the selected object, or about whatever is under 
 
 **Top** looks straight down on the diagram. **Flip** appears only there, and it tips every object so that its front, with its icon, faces up, which makes the icons readable on a plan. Flip is a way of looking, so it is never written into the text, and it ends when the camera leaves the top view. [Objects](/learn/what-is-in-a-diagram#object) cannot be moved while they are flipped, and platforms never flip. A few entity types do not read when tipped, such as the cylinder, the tube, the wedge and the pyramid, and they stay upright. Their `flips` setting is `false`: see [`EntityType`](/reference/mariner#EntityType).
 
-**Save view** writes the camera into the header, and `collapsed` onto the platforms that are closed, so that the diagram opens the same way next time.
+**Pin view** writes the camera into the header, and `collapsed` onto the platforms that are closed, so that the diagram opens the same way next time. **Re-centre view** puts the starting angle and zoom back.
 
 ## The Library
 
@@ -41,15 +47,15 @@ The Library tab holds tiles for each entity type, grouped by kind. Drag one onto
 
 Under Shapes there is a **[Connections](/learn/what-is-in-a-diagram#connection)** group of six lines: a plain arrow, a dotted arrow, a heavy arrow, a two-way arrow, a line with no arrow, and a red arrow. Dropping one writes a line 8 units long, centred under the drop.
 
-A **Templates** group holds pictured starting points: Docker, a home network, a homelab, Kubernetes, and a small web business, a medium business and a large business. Loading one replaces the text. If you have edited the text it asks first, it is one step to undo, and it keeps the renderer you chose.
+A **Templates** group holds pictured starting points: Docker, a home network, a homelab, Kubernetes, and a small web business, a medium business and a large business. Loading one starts a new diagram from that template, and leaves the diagram you had open as it was.
 
-**Clear** takes every object and connection away and keeps the header. It is one step to undo.
+**Clear** takes every object and connection away and keeps the header. It asks first, and it is one step to undo.
 
 ## Drawing connections
 
 Drag from an object to draw a connection from it. A connection need not join two objects: its ends can be points on the ground, as written in [loose ends](/syntax/links#loose-ends).
 
-Clicking empty ground starts a line only if **Draw on the background** is on in Settings, under Diagram. It is off until you turn it on. With it on, one click starts the line and a second ends it. **Press-drag-release** lets you press, drag and let go instead. Holding Shift or Cmd on the background does not start a line, because those draw a selection box.
+Clicking empty ground starts a line only if **Draw on the background** is on in Settings, under Config. It is off until you turn it on. With it on, one click starts the line and a second ends it. **Press-drag-release** lets you press, drag and let go instead. Holding Shift or Cmd on the background does not start a line, because those draw a selection box.
 
 A press on the body of a line selects it. A straight connection with both ends on the ground moves as a whole when you drag its middle. Its ends, and the corners of any other connection, are dragged by their handles. If you delete an object, the connections that were on it stay, with their ends on the side the line met.
 
@@ -70,7 +76,7 @@ Cmd-C and Cmd-V copy and paste what is selected. A copy lands two units to the r
 
 ## The Infra tab
 
-The Infra tab is two tables: the nodes, then the connections. Each row starts with a picture and the id. [Nodes](/learn/what-is-in-a-diagram#node) have columns for the label and for the platform they are **Inside**, and connections for the label, **From** and **To**. Every live value that has arrived has a column of its own, with its values coloured as on the diagram.
+The Infra tab is two tables: the nodes, then the connections. Each row starts with a picture and the id. [Nodes](/learn/what-is-in-a-diagram#node) have columns for the label and for the platform they are **Inside**, and connections for the label, **From** and **To**. Once a row has live values, **Checked** and **Updated** say how long ago any of its readings last arrived and last changed. Every live value that has arrived has a column of its own, with its values coloured as on the diagram.
 
 - Click a header to sort by it: ascending, then descending, then back to the order of the text.
 - **Columns** switches any column but the id on or off. `bw-up` and `bw-down` start off.
@@ -81,12 +87,12 @@ The table scrolls both ways. The header stays in view, and so do the picture and
 
 ## Settings
 
+- **Diagrams** lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete. **Import** takes `.mariner` files, and Markdown files whose `mariner` blocks each become a diagram. **Export** saves the open diagram as a `.mariner` file. **Export all** saves every diagram as one Markdown file, which Import can restore. **Export PNG** saves a picture of the diagram as it is on screen.
+- **Config** holds the performance panel, animation, [re-layout](/learn/looking-and-changing#re-layout) and the connection drawing settings above.
 - **Background** sets the colour behind the diagram or a ground texture: grass, fields, sand, forest, snow or tarmac. A grid of lines, dots, crosses or triangles can go on top. These are the [`Backdrop`](/reference/mariner#Backdrop) options.
-- **Diagram** also holds the connection drawing settings above.
 - **MCP**, only under [`pnpm dev`](/guides/run-the-playground), starts and stops the [MCP server](/agents/connect-over-mcp), changes its port, and shows, copies or replaces its token.
 - **All labels** sets the font, size, colours and position of every label at once, written into the header. Where the browser allows it, the font menu can list the fonts installed on your machine. It asks permission once, loads them when you ask, and bundles nothing. A font only shows where it is installed.
 - **[Colour themes](/learn/kinds-of-thing#colour-theme)** keep sets of colours to paint objects with, and **Reset all objects to default** takes every object's own colours away.
-- **[Re-layout](/learn/looking-and-changing#re-layout)** places the objects again, either now or automatically once you stop typing.
 - **Live data**, only under [`pnpm dev`](/guides/run-the-playground), switches the [update server](/live-data/update-server) on and off, and says when values last arrived. Which values are ticked on each object and connection is remembered by the browser.
 
 Each section remembers whether it was open.

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       mariner-js:
-        specifier: ^0.3.2
-        version: 0.3.2
+        specifier: ^0.3.3
+        version: 0.3.3
       vitepress:
         specifier: 1.6.4
         version: 1.6.4(@algolia/client-search@5.68.0)(@types/node@26.6.12)(lightningcss@1.33.0)(postcss@8.5.35)(search-insights@2.17.3)(typescript@7.1.2)
@@ -1188,8 +1188,8 @@ packages:
     resolution: {integrity: sha512-8ZcEZq85Oi5O5k54R4ob82NtHEL8CwcHKOH9YUhEJRsZo+EFosWtRif9ipgPQAgF8892EB28RU62dEarSGEBHA==}
     engines: {node: '>=22.18'}
 
-  mariner-js@0.3.2:
-    resolution: {integrity: sha512-g9wYUzogi9JqdxKQamUG2KU95w4Z/afXzQgNiLV5bAGmiyfha4Jr08c8GFNfi5c8vcYhbhsWq0gHnHA20Fo0Rg==}
+  mariner-js@0.3.3:
+    resolution: {integrity: sha512-TienarAdF4iTqyfeKJLkLNSmMSxYRk7SIQ7YsdurCFbMPR35fVvGAoY/YyLW5zCVp1wzLw0j+sbn2DpkdfRqXA==}
     engines: {node: '>=22.18'}
 
   mark.js@8.11.1:
@@ -2383,7 +2383,7 @@ snapshots:
       markdown-it: 15.1.1
       three: 0.187.0
 
-  mariner-js@0.3.2:
+  mariner-js@0.3.3:
     dependencies:
       dompurify: 3.5.2
       effect: 4.2.1

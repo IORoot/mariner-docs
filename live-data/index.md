@@ -35,7 +35,7 @@ database db
 web ==> db [id: wan1]
 ```
 
-Green dots appear within a few seconds. Select the server or the link to list its metrics, and tick one to show it. The playground remembers the ticks, so they come back after a reload.
+Green dots appear within a few seconds. Select the server or the link to list its metrics, and tick one to show it. Each metric says how long ago it was checked and how long ago its value last changed. The playground remembers the ticks, so they come back after a reload.
 
 ## Next
 
