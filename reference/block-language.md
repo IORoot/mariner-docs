@@ -209,9 +209,9 @@ server web "Web" [href: https://example.dev]
 
 ### opens {#opens}
 
-Makes the label open another diagram, named as `opens: "Shop code"`. On a Node or a link, and not in the header. The [View](/reference/mariner#View) reports the name in its `open` event, and the page decides what to show. The playground opens the diagram of that name. It needs mariner-js 0.4.0 or later. See [Look](/learn/what-is-written#look) in Learn.
+Makes the label open another diagram, named as `opens: "Shop code"`. On a Node or a link, and not in the header. The [View](/reference/mariner#View) reports the name in its `open` event, and the page decides what to show. The playground opens the diagram of that name. See [Look](/learn/what-is-written#look) in Learn.
 
-```text
+```mariner
 application shop "Shop" [opens: "Shop code"]
 ```
 
