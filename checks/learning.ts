@@ -89,7 +89,9 @@ export const checkLearnOrder = (): string[] => {
 export const checkFirstMentions = (): string[] => {
   const terms = glossaryTerms();
   const problems: string[] = [];
-  for (const page of markdownPages().filter((p) => /^(guides|quick-start|live-data|agents|renderers)\//.test(p))) {
+  for (const page of markdownPages().filter((p) =>
+    /^(guides|quick-start|live-data|agents|renderers|api|extend)\//.test(p),
+  )) {
     const seen = new Set<string>();
     const visit = (node: MdNode, linkedTo: string | undefined): void => {
       if (node.type === "heading") return;

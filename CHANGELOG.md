@@ -4,6 +4,12 @@
 
 ### New features
 
+- Adds an API section: every endpoint of the update server and the MCP server, and the JavaScript API by task.
+- Adds an Extend section: entity types, icons and colours, writing a renderer, and contributing a look.
+- Adds seven guides to drawing software stacks, code, services, cloud applications, Kubernetes, large infrastructures and linked diagrams.
+- Adds quick starts for React and Next.js, Astro, and Docusaurus.
+- Adds a page of every playground template, each with a link that opens it.
+- Adds guides to drawing a database, speeding up large diagrams, making diagrams accessible, and fixing a problem.
 - Documents Text, words that lie on the diagram.
 - Adds Changelog pages for mariner.js and for this site.
 - Documents the Library's Languages and Providers panels, click to add and Nestable tiles.
@@ -13,6 +19,7 @@
 ### Bug fixes
 
 - Corrects errors across the docs, and documents the types that were missing.
+- Corrects what the docs say about the order of statements, icon faces, `size`, `rotate`, bandwidth and hidden metrics.
 
 ### Changes
 

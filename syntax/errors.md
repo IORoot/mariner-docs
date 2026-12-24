@@ -26,7 +26,7 @@ server a "A"
 a --> zz
 ```
 
-`Unknown link target "zz"`: the id must be written before the link. See [Order](/syntax/statements#order).
+`Unknown link target "zz"`: no node in the block has this id. The node may be written before the link or after it, so check the spelling.
 
 ## Missing bracket and label
 
@@ -80,6 +80,6 @@ server
 server a "A" [icon: star on banana]
 ```
 
-`"server" has no icon slot "banana": use front, top, left or right`: the face must be one the entity type has. See [Icons](/syntax/icons#faces).
+`"server" has no icon slot "banana": use front, top, left or right`: the name after `on` must be one of the four faces, or a slot that the entity type names. See [Icons](/syntax/icons#faces).
 
 For the rules behind these, see [Statements](/syntax/statements) and [Block language](/reference/block-language).

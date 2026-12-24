@@ -1,0 +1,19 @@
+{
+  "name": "quick-start-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p . && vite build"
+  },
+  "dependencies": {
+    "mariner-js": "^0.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -128,17 +128,35 @@ Opens a window with two tabs. **[Picture](/learn/from-text-to-picture#picture)**
 
 Copies a [share link](/learn/from-text-to-picture#share-link) to the diagram as it is now. Whoever opens it gets their own copy to edit, with the same name and look. The link can't be changed or taken back once sent, and your later edits don't reach it. The background is a setting of your browser, so it isn't in the link.
 
+The link always opens the public playground, even if you copied it from one that you run yourself. A diagram whose text is over 2 MB is too long for a link. Use Export for that.
+
 ## Settings
 
 - **Diagrams** lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete.
 - **Config** holds the performance panel, animation, [re-layout](/learn/looking-and-changing#re-layout) and the connection drawing settings above.
-- **Background** sets the colour behind the diagram or a ground texture: grass, fields, sand, forest, snow or tarmac. A grid of lines, dots, crosses or triangles can go on top. These are the [`Backdrop`](/reference/mariner#Backdrop) options.
+- **Background** sets the colour behind the diagram or a ground texture: grass, fields, sea, sand, forest, snow or tarmac. A grid of lines, dots, crosses or triangles can go on top. These are the [`Backdrop`](/reference/mariner#Backdrop) options.
 - **MCP**, only under [`pnpm dev`](/guides/run-the-playground), starts and stops the [MCP server](/agents/connect-over-mcp), changes its port, and shows, copies or replaces its token.
 - **All labels** sets the font, size, colours and position of every label at once, written into the header. Where the browser allows it, the font menu can list the fonts installed on your machine. It asks permission once, loads them when you ask, and bundles nothing. A font only shows where it is installed.
 - **[Colour themes](/learn/kinds-of-thing#colour-theme)** keep sets of colours to paint objects with, and **Reset all objects to default** takes every object's own colours away.
 - **Live data**, only under [`pnpm dev`](/guides/run-the-playground), switches the [update server](/live-data/update-server) on and off, and says when values last arrived. Which values are ticked on each object and connection is remembered by the browser.
+- **Keyboard** lists the [shortcuts](#keyboard-shortcuts).
 
 Each section remembers whether it was open.
+
+## Keyboard shortcuts
+
+Use Ctrl in place of Cmd on Windows and Linux.
+
+| Keys | What they do |
+| --- | --- |
+| Cmd-click | Adds to the selection, or takes away from it. |
+| Cmd-A | Selects everything. |
+| Arrow keys | Move what is selected by one unit. With Shift, by four. |
+| Cmd-C, then Cmd-V | Copies the selected node, and pastes it two units to the side. |
+| Delete or Backspace | Removes what is selected. |
+| Cmd-Z | Undoes. Cmd-Shift-Z or Cmd-Y redoes. |
+| Escape | Stops drawing a line. |
+| P | Shows or hides the performance meter. |
 
 ## Icons
 

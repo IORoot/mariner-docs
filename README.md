@@ -18,8 +18,8 @@ pnpm dev            # local preview
 
 ## Layout
 
-- `index.md`, `learn/`, `guides/`, `reference/`, `quick-start/`: the pages.
-- `quick-starts/`: one runnable project per way of using the library.
+- `index.md`, `quick-start/`, `syntax/`, `renderers/`, `learn/`, `guides/`, `live-data/`, `api/`, `agents/`, `extend/`, `reference/`: the pages.
+- `quick-starts/`: one runnable project per way of using the library, and the custom renderer from `extend/`.
 - `checks/`: the six checks that keep the docs true to the source.
 - `images/`: draws the diagram pictures into `public/diagrams/`, which are committed.
 - `docs/superpowers/`: the spec and plans for the site. Not built into it.

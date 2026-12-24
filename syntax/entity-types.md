@@ -2,7 +2,7 @@
 
 Every node has an entity type, the first word of its statement. The type says what the node looks like and whether it is an object or a platform. The general types each have a live diagram below, drawn from the block under it. [Products, software and code](#products-software-and-code) are listed by name at the end. Any type can be used in a diagram as written here.
 
-The names are also listed by [`entityTypeNames`](/reference/mariner#entityTypeNames), and the kinds of thing are explained in [Kinds of thing](/learn/kinds-of-thing) in Learn.
+The names are also listed by [`entityTypeNames`](/reference/mariner#entityTypeNames), [you can add your own](/extend/entity-types), and the kinds of thing are explained in [Kinds of thing](/learn/kinds-of-thing) in Learn.
 
 ## Objects
 

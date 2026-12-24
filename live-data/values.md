@@ -12,11 +12,15 @@ import type { LiveBatch } from "mariner-js";
 
 const batch: LiveBatch = {
   web: { up: true, cpu: { value: 42, unit: "%" } },
-  wan1: { "bw-up": { value: 120, unit: "Mbps" }, "bw-down": 80 },
+  wan1: { "bw-up": { value: 72, unit: "%" }, "bw-down": { value: 30, unit: "%" } },
 };
 ```
 
 The metric names `up`, `bw-up` and `bw-down` have a meaning, as described below. Any other name is shown as it is written.
+
+## Showing a metric
+
+A new metric starts hidden, so that a machine with thirty metrics doesn't fill the diagram. Only the dot for `up` shows by itself. To show another one, select the node or link and tick it in the list, or call `setMetricShown` on the [view](/api/javascript#show-live-values). The list has every metric that has arrived.
 
 ## Up and down
 A value of `up: false` marks the node as down. Its body, accent and light turn red until `up` is true again.
@@ -31,7 +35,7 @@ const down: LiveBatch = { web: { up: false } };
 A value with the unit `%` is drawn in a colour band. The defaults are green from 0, amber from 70 and red from 90. A node or link can have its own bands, set on screen, and these are view state rather than part of the diagram.
 
 ## Bandwidth
-A link takes its bandwidth from the `bw-up` and `bw-down` metrics, in whatever unit the batch gives. A link's [traffic](/syntax/traffic) is set in the source, separately from its values:
+`bw-up` and `bw-down` say how much of a link is in use each way, as a percentage from 0 to 100. The higher of the two sets how the link is drawn: a link at 100 is twice as thick as an idle one. Give them the unit `%` and the link also takes the colour of its [band](#percentages). To send a speed such as 120 Mbps, work out its share of the link's capacity first. A link's [traffic](/syntax/traffic) is set in the source, separately from its values:
 
 ```mariner
 server web "Web"

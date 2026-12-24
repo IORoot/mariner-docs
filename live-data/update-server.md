@@ -34,9 +34,7 @@ The page origins that may read the update stream, separated by commas. Default `
 
 ## Endpoints
 
-- **`POST /update`** takes a [batch](/live-data/send-values#a-batch) as JSON, with the token. The reply lists each id Mariner could not apply, and why, as a [`LiveReply`](/reference/mariner#LiveReply). A request without the token, or with the wrong one, gets a 401 that says nothing about the token. A body over 1 MiB is refused.
-- **`DELETE /update/<id>/<metric>`** removes one metric from a node or link. It takes the token too.
-- **`GET /events`** is the stream. Each accepted change is sent to every page connected to it, and a page applies it as it arrives.
+The server has three endpoints: `POST /update` sets values, `DELETE /update/<id>/<metric>` takes one away, and `GET /events` streams both to the pages. The first two need the token. Each request, reply and error is in the [update API](/api/update-api).
 
 ## Connect a page
 
