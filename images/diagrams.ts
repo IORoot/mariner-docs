@@ -7,15 +7,10 @@
  *   pnpm check:diagrams                      builds the site, then checks every page
  *   node images/diagrams.ts syntax/links     checks only these pages, as last built
  */
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { serve } from "vitepress";
-import { DIST, filesUnder, read, SITE } from "../checks/lib.ts";
-import { sleep, type Tab, withChrome } from "./chrome.ts";
+import { sleep, type Tab } from "./chrome.ts";
+import { type Box, checkSite, inkOf, open, PHONE, setLine, type Stretch } from "./site.ts";
 
-const WIDTHS = { desktop: 1280, phone: 390 };
-/** Tabs at work at once: more than this and they wait for the graphics card. */
-const TABS = 4;
+const WIDTHS = { desktop: 1280, phone: PHONE };
 /** The least room, in px, between the diagram and its frame's edge. */
 const MARGIN = 4;
 /** How far off centre a diagram may be, as a share of its frame. */
@@ -26,7 +21,7 @@ const SPEED = 30;
 /** Pixels that may differ between two pictures that are the same: an edge may be smoothed a little differently. */
 const STRAY = 12;
 
-/** Pixels that one link may hide of what is already drawn. */
+/** Pixels that one link may hide of what is already drawn, if they are still hidden at the end. */
 const HIDDEN = 400;
 
 /** A short example and a long one, each first on its page, and how long they take: 102 characters and 440. */
@@ -35,15 +30,17 @@ const TIMED = [
   { page: "index.html", seconds: 12.6 },
 ];
 
-/** The page whose second diagram, a wide one, has its frame resized. A reader plays its first two. */
+/** The page whose second diagram, a wide one, has its frame resized. A reader plays its first two, and loads its first. */
 const RESIZED = "syntax/links.html";
 
 /** What is drawn in one frame, in px from its top left. */
 interface Measured {
   readonly source: string;
   readonly frame: { readonly width: number; readonly height: number };
+  /** Whether it came to a stand still. */
+  readonly isStill: boolean;
   /** The box round all that is drawn, labels included. Absent if nothing is. */
-  readonly box?: { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number };
+  readonly box?: Box;
 }
 
 /**
@@ -53,8 +50,29 @@ interface Measured {
  */
 const prepare = (speed: number) => {
   if (speed > 1) {
-    window.requestAnimationFrame = (callback) => window.setTimeout(() => callback(performance.now() * speed), 4);
-    window.cancelAnimationFrame = (frame) => window.clearTimeout(frame);
+    // All that wait for a frame get the same one, as on a screen: this check then sees each step that is typed.
+    const waiting = new Map<number, FrameRequestCallback>();
+    let id = 0;
+    let isDue = false;
+    const run = () => {
+      isDue = false;
+      const now = performance.now() * speed;
+      for (const [frame, callback] of [...waiting]) {
+        if (!waiting.delete(frame)) continue;
+        try {
+          callback(now);
+        } catch (error) {
+          reportError(error);
+        }
+      }
+    };
+    window.requestAnimationFrame = (callback) => {
+      if (!isDue) window.setTimeout(run, 4);
+      isDue = true;
+      waiting.set(++id, callback);
+      return id;
+    };
+    window.cancelAnimationFrame = (frame) => void waiting.delete(frame);
   }
   const page = window as unknown as Page;
   page.errors = [];
@@ -96,42 +114,19 @@ interface Look {
   /** 1 for each pixel that isn't background. */
   readonly ink: Uint8Array;
   /** The box round the ink, in the canvas's px. `left` is infinite if there is none. */
-  readonly box: { left: number; top: number; right: number; bottom: number };
+  readonly box: Box;
   /** The labels that show, as their text and box in the frame. */
-  readonly labels: { text: string; left: number; top: number; right: number; bottom: number }[];
+  readonly labels: readonly (Box & { readonly text: string })[];
 }
 
-/** Runs in the page, as `lookAt`: reads the pixels and labels of a diagram. Nothing if it isn't drawn. */
-const lookAt = (holder: HTMLElement): Look | undefined => {
+/** Runs in the page, as `readDiagram`: reads the pixels and labels of a diagram. Nothing if it isn't drawn. */
+const readDiagram = (holder: HTMLElement): Look | undefined => {
   const canvas = holder.querySelector("canvas");
-  if (!canvas?.width || !canvas.height) return undefined;
+  if (!canvas?.width || !canvas.height || !canvas.checkVisibility({ visibilityProperty: true })) return undefined;
   const { width, height } = canvas;
   const context = new OffscreenCanvas(width, height).getContext("2d", { willReadFrequently: true })!;
   context.drawImage(canvas, 0, 0);
   const pixels = new Uint32Array(context.getImageData(0, 0, width, height).data.buffer);
-
-  // The background is the commonest colour round the edge.
-  const seen = new Map<number, number>();
-  const edge = (at: number) => seen.set(pixels[at]!, (seen.get(pixels[at]!) ?? 0) + 1);
-  for (let x = 0; x < width; x++) [x, (height - 1) * width + x].forEach(edge);
-  for (let y = 0; y < height; y++) [y * width, y * width + width - 1].forEach(edge);
-  const background = [...seen].sort((a, b) => b[1] - a[1])[0]![0];
-  const apart = (colour: number, shift: number) =>
-    Math.abs(((colour >> shift) & 255) - ((background >> shift) & 255)) > 24;
-
-  const ink = new Uint8Array(width * height);
-  const box = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const colour = pixels[y * width + x]!;
-      if (colour === background || !(apart(colour, 0) || apart(colour, 8) || apart(colour, 16))) continue;
-      ink[y * width + x] = 1;
-      box.left = Math.min(box.left, x);
-      box.right = Math.max(box.right, x + 1);
-      box.top = Math.min(box.top, y);
-      box.bottom = y + 1;
-    }
-  }
   const frame = holder.querySelector("div.mariner")!.getBoundingClientRect();
   const labels = [...holder.querySelectorAll<HTMLElement>('[data-mariner="label"]')]
     .filter((label) => label.style.opacity !== "0")
@@ -145,7 +140,7 @@ const lookAt = (holder: HTMLElement): Look | undefined => {
         bottom: at.bottom - frame.top,
       };
     });
-  return { width, height, pixels, background, ink, box, labels };
+  return { width, height, pixels, ...inkOf(pixels, width, height), labels };
 };
 
 /** Runs in the page: scrolls to a diagram, waits until it stands still, and measures it. */
@@ -153,11 +148,11 @@ const measure = async (index: number, scroll = true): Promise<Measured> => {
   const holder = document.querySelectorAll<HTMLElement>(".mariner-live")[index]!;
   const source = holder.closest(".mariner-example")?.querySelector("code")?.textContent ?? "";
 
-  const look = (): Measured => {
+  const look = (): Omit<Measured, "isStill"> => {
     const canvas = holder.querySelector("canvas");
     const frame = (holder.querySelector("div.mariner") ?? holder).getBoundingClientRect();
     const size = { width: frame.width, height: frame.height };
-    const drawn = lookAt(holder);
+    const drawn = readDiagram(holder);
     if (!canvas || !drawn || drawn.box.left === Infinity) return { source, frame: size };
     // The canvas may be larger than its frame by part of a pixel, or drawn with fewer.
     const shown = canvas.getBoundingClientRect();
@@ -182,7 +177,8 @@ const measure = async (index: number, scroll = true): Promise<Measured> => {
 
   // Still when four looks in a row are alike: the font, icons and camera arrive after the first drawing.
   let last = look();
-  for (let alike = 0, tries = 0; alike < 3 && tries < 150; tries++) {
+  let alike = 0;
+  for (let tries = 0; alike < 3 && tries < 150; tries++) {
     // Each time, as pictures that load above it push it down the page.
     if (scroll) holder.scrollIntoView({ block: "center", behavior: "instant" });
     await new Promise((resolve) => setTimeout(resolve, 60));
@@ -190,7 +186,7 @@ const measure = async (index: number, scroll = true): Promise<Measured> => {
     alike = next.box && JSON.stringify(next) === JSON.stringify(last) ? alike + 1 : 0;
     last = next;
   }
-  return last;
+  return { ...last, isStill: alike >= 3 };
 };
 
 /**
@@ -236,7 +232,7 @@ const playThrough = async (index: number): Promise<string[]> => {
     a.labels.every((label, i) => isThere(label, b.labels[i]!));
   const expect = (isRight: boolean, problem: string) => void (isRight || found.add(problem));
 
-  const finished = lookAt(holder)!;
+  const finished = readDiagram(holder)!;
   const height = panel.offsetHeight;
   expect(!isPlaying() && shown() === whole, "doesn't start finished");
   const at = button.getBoundingClientRect();
@@ -254,34 +250,51 @@ const playThrough = async (index: number): Promise<string[]> => {
     button.click();
     for (let i = 0; i < 5 && shown(); i++) await frames(1);
     expect(isPlaying(), "doesn't say it can be paused");
-    expect(shown() === "" && lookAt(holder)?.box.left === Infinity, "doesn't clear when it is played");
+    expect(shown() === "" && readDiagram(holder)?.box.left === Infinity, "doesn't clear when it is played");
   };
   button.focus();
   await start();
 
-  let last = lookAt(holder)!;
+  let last = readDiagram(holder)!;
   let text = "";
   let isPaused = false;
   let draws = page.draws;
   let typedLines = 1;
+  const isIn = (label: Look["labels"][number], labels: Look["labels"]) => labels.some((one) => isThere(one, label));
+  const count = (label: Look["labels"][number], labels: Look["labels"]) =>
+    labels.filter((one) => one.text === label.text).length;
   /** What has been drawn before should still be there. */
   const checkDrawing = () => {
-    const look = lookAt(holder)!;
+    const look = readDiagram(holder)!;
     let gone = 0;
-    for (let p = 0; p < last.ink.length; p++) if (last.ink[p] && look.pixels[p] === look.background) gone++;
-    // A link has a border of the background's colour, which hides a little of what it reaches.
+    let hidden = 0;
+    for (let p = 0; p < last.ink.length; p++) {
+      if (!last.ink[p] || look.pixels[p] !== look.background) continue;
+      if (finished.ink[p]) gone++;
+      else hidden++;
+    }
+    // A link has a border of the background's colour, which hides a little of what it reaches, and still does at the end.
     const lines = text.split("\n");
     const isLink = lines.slice(typedLines - 1).some((line) => /^\s*\S+ \S*(--|-\.|==|\.\.)/.test(line));
     typedLines = lines.length;
     expect(
-      gone <= (isLink ? HIDDEN : STRAY),
-      `moves what it has drawn (${gone} px, by ${JSON.stringify(text.slice(-20))})`,
+      gone <= STRAY && gone + hidden <= (isLink ? HIDDEN : STRAY),
+      `moves what it has drawn (${gone} px, and ${hidden} that stay hidden, by ${JSON.stringify(text.slice(-20))})`,
     );
-    for (const label of look.labels) {
-      // One that isn't there at the end has given way to others since, as labels do in a crowd.
-      const places = finished.labels.filter((one) => one.text === label.text);
-      const isInPlace = places.some((one) => isThere(one, label));
-      expect(!places.length || isInPlace, `moves the label "${label.text}"`);
+    // Mariner finds each label a place, and moves or hides one that a new label has taken the place of.
+    const added = look.labels.filter(
+      (label) => !isIn(label, last.labels) && count(label, look.labels) > count(label, last.labels),
+    );
+    for (const label of last.labels) {
+      const isTaken = added.some(
+        (one) => one.left < label.right && label.left < one.right && one.top < label.bottom && label.top < one.bottom,
+      );
+      if (isIn(label, look.labels) || isTaken) continue;
+      const now = look.labels.find((one) => one.text === label.text && !isIn(one, last.labels));
+      const where = now
+        ? `by ${Math.round(now.left - label.left)}, ${Math.round(now.top - label.top)} px`
+        : "out of sight";
+      expect(false, `moves the label "${label.text}" ${where}, by ${JSON.stringify(text.slice(-20))}`);
     }
     last = look;
   };
@@ -300,11 +313,11 @@ const playThrough = async (index: number): Promise<string[]> => {
       button.click();
       await frames(2);
       expect(!isPlaying(), "doesn't say it can be resumed");
-      const [stoppedAt, still] = [shown(), lookAt(holder)!];
+      const [stoppedAt, still] = [shown(), readDiagram(holder)!];
       copy.click();
       await frames(4);
       expect(page.copied === whole, "doesn't copy its whole code while it is typed");
-      expect(shown() === stoppedAt && isSame(still, lookAt(holder)!), "doesn't stand still while it is paused");
+      expect(shown() === stoppedAt && isSame(still, readDiagram(holder)!), "doesn't stand still while it is paused");
       button.click();
       expect(isPlaying(), "doesn't resume");
       text = stoppedAt;
@@ -313,7 +326,7 @@ const playThrough = async (index: number): Promise<string[]> => {
   expect(isPaused, "was never seen half typed");
   await frames(5);
   expect(!isPlaying() && shown() === whole, "doesn't stop with its whole code");
-  expect(isSame(finished, lookAt(holder)!), "doesn't end as it started");
+  expect(isSame(finished, readDiagram(holder)!), "doesn't end as it started");
   expect(document.activeElement === button, "loses the keyboard focus");
 
   await start();
@@ -343,16 +356,14 @@ const leave = async (from: number, to: number): Promise<number[]> => {
 const resize = (tab: Tab, width: number) =>
   tab.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
 
-const open = async (tab: Tab, url: string, width: number) => {
-  await resize(tab, width);
-  await tab.send("Page.navigate", { url });
-  for (let i = 0; i < 200; i++) {
-    // Not the page before it, and with its diagrams there.
-    if (await tab.evaluate(`location.href === ${JSON.stringify(url)} && document.readyState === "complete"`)) return;
-    await sleep(50);
-  }
-  throw new Error(`${url} did not load`);
-};
+/** Whether the reader's system asks for reduced motion. */
+const setCalm = (tab: Tab, isCalm: boolean) =>
+  tab.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: isCalm ? "reduce" : "" }],
+  });
+
+/** What has gone wrong in the page's scripts since this was last asked. */
+const errorsIn = (tab: Tab): Promise<string[]> => tab.evaluate("window.errors.splice(0)");
 
 const playIn = (tab: Tab, index: number): Promise<string[]> => tab.evaluate(`(${playThrough})(${index})`);
 
@@ -360,14 +371,14 @@ const measureIn = (tab: Tab, index: number, scroll = true): Promise<Measured> =>
   tab.evaluate(`(${measure})(${index}, ${scroll})`);
 
 /** What is wrong with a diagram's place in its frame. */
-const problems = ({ source, frame, box }: Measured): string[] => {
+const problems = ({ source, frame, isStill, box }: Measured): string[] => {
   if (!box) return ["nothing is drawn"];
-  // A camera saved in the diagram's own Header says where to look, so its place is its author's choice.
-  if (/%%\{[^}]*\bcamera:/.test(source)) return [];
-  const found: string[] = [];
+  const found = isStill ? [] : ["never stands still"];
   const room = { left: box.left, top: box.top, right: frame.width - box.right, bottom: frame.height - box.bottom };
   const touching = Object.entries(room).filter(([, px]) => px < MARGIN);
   if (touching.length) found.push(`touches the ${touching.map(([side]) => side).join(", ")} of its frame`);
+  // A camera saved in the diagram's own Header says where to look, so what it puts in the middle is its author's choice.
+  if (/%%\{[^}]*\bcamera:/.test(source)) return found;
   const across = (room.left - room.right) / 2 / frame.width;
   const down = (room.top - room.bottom) / 2 / frame.height;
   if (Math.max(Math.abs(across), Math.abs(down)) > OFF_CENTRE)
@@ -450,8 +461,9 @@ const resizeProblems = async (tab: Tab, url: string): Promise<string[]> => {
 };
 
 /** Plays a page's first diagram at the speed a reader sees. */
-const timeProblems = async (tab: Tab, { page, seconds }: (typeof TIMED)[number]): Promise<string[]> => {
-  await open(tab, `${origin}${page}`, WIDTHS.desktop);
+const timeProblems = async (tab: Tab, url: string, seconds: number): Promise<string[]> => {
+  await setCalm(tab, false);
+  await open(tab, url, WIDTHS.desktop);
   await measureIn(tab, 0);
   const code = await codeOf(tab, 0);
   if (await isPlaying(tab, 0)) return ["plays before it is asked to"];
@@ -460,7 +472,7 @@ const timeProblems = async (tab: Tab, { page, seconds }: (typeof TIMED)[number])
   await until(() => isPlaying(tab, 0));
   await until(async () => !(await isPlaying(tab, 0)), 30);
   const took = (performance.now() - from) / 1000;
-  console.log(`${page} takes ${took.toFixed(1)} s to type, for ${seconds} s`);
+  console.log(`${new URL(url).pathname} takes ${took.toFixed(1)} s to type, for ${seconds} s`);
   if ((await codeOf(tab, 0)) !== code) return ["doesn't end with its whole code"];
   return Math.abs(took - seconds) > seconds / 10 ? [`takes ${took.toFixed(1)} s to type, not ${seconds} s`] : [];
 };
@@ -469,6 +481,7 @@ const timeProblems = async (tab: Tab, { page, seconds }: (typeof TIMED)[number])
 const readerProblems = async (tab: Tab, url: string): Promise<string[]> => {
   const found: string[] = [];
   const expect = (isRight: boolean, problem: string) => void (isRight || found.push(problem));
+  await setCalm(tab, true);
   // Or the keys go to whichever tab was opened last.
   await tab.send("Page.bringToFront");
   await open(tab, url, WIDTHS.desktop);
@@ -526,90 +539,194 @@ const readerProblems = async (tab: Tab, url: string): Promise<string[]> => {
   const buttons = await tab.evaluate(`document.querySelectorAll('[aria-label$=" animation"]').length`);
   const examples = await tab.evaluate(`document.querySelectorAll(".mariner-example .mariner-live").length`);
   expect(buttons === examples, "doesn't have one button");
-  for (const error of await tab.evaluate("window.errors")) found.push(`throws "${error}"`);
+  for (const error of await errorsIn(tab)) found.push(`throws "${error}"`);
   return found;
 };
 
-const only = process.argv.slice(2);
-const pages = filesUnder(DIST, [".html"])
-  .map((path) => ({ page: path.slice(DIST.length + 1), count: read(path).split('class="mariner-live"').length - 1 }))
-  .filter(({ page, count }) => count > 0 && (!only.length || only.includes(page.replace(/\.html$/, ""))));
-if (!pages.length) throw new Error(existsSync(DIST) ? "no such page has a live diagram" : "build the site first");
+/** Where what draws the diagrams is, apart from the page's own scripts. */
+const DRAWING = "*/assets/chunks/library.*";
 
-const started = performance.now();
-const base = process.env.SITE_BASE ?? "/";
-const server = await serve({ root: SITE, port: 0 });
-const origin = `http://localhost:${(server.server.address() as { port: number }).port}${base}`;
-let checked = 0;
-const failures: string[] = [];
+/**
+ * Runs in the page: watches a diagram until it is drawn, up to 10 s, and finds what a reader would see go wrong as it
+ * takes its picture's place. `press` is how many times its play button is pressed meanwhile.
+ */
+const watchLoad = async (index: number, press: number): Promise<string[]> => {
+  const found = new Set<string>();
+  const holder = document.querySelectorAll<HTMLElement>(".mariner-live")[index]!;
+  const button = holder.closest(".mariner-example")!.querySelector<HTMLElement>('[aria-label$=" animation"]')!;
+  const picture = holder.querySelector("img")!;
+  const { height } = holder.getBoundingClientRect();
+  if (readDiagram(holder)) return ["is drawn before it can be watched"];
+  for (let i = 1; i <= press; i++) {
+    button.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    if (button.ariaLabel !== (i % 2 ? "Pause animation" : "Play animation"))
+      found.add(i % 2 ? "doesn't show that it was pressed while it loads" : "can't be stopped while it loads");
+  }
+  if (readDiagram(holder)) found.add("is drawn before its button can be tried");
+  for (const end = performance.now() + 10000; performance.now() < end; ) {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if (holder.getBoundingClientRect().height !== height) found.add("changes height as it loads");
+    const isDrawn = readDiagram(holder) !== undefined;
+    if (!isDrawn && !picture.checkVisibility()) found.add("is blank while it loads");
+    if (isDrawn && picture.checkVisibility()) found.add("shows its picture and its drawing at once");
+    if (!isDrawn) continue;
+    if (press % 2) return [...found];
+    const first = readDiagram(holder)!.box;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const { box } = readDiagram(holder)!;
+    const sides = ["left", "top", "right", "bottom"] as const;
+    if (!sides.every((side) => Math.abs(first[side] - box[side]) <= 2)) found.add("is shown before it is framed");
+    return [...found];
+  }
+  found.add("isn't drawn within 10 s");
+  return [...found];
+};
 
-await withChrome(async (openTab) => {
-  /** A stretch of a page's diagrams at one width: a long page is shared between tabs. */
-  const jobs = pages.flatMap(({ page, count }) =>
-    Object.entries(WIDTHS).flatMap(([name, width]) =>
-      Array.from({ length: Math.ceil(count / 12) }, (_, i) => ({
-        page,
-        name,
-        width,
-        from: i * 12,
-        to: Math.min(count, (i + 1) * 12),
-      })),
-    ),
+/** A page's first diagram on a slow line, on one that fails, and when it can't be drawn. */
+const loadProblems = async (tab: Tab, url: string): Promise<string[]> => {
+  const found: string[] = [];
+  const expect = (isRight: boolean, problem: string) => void (isRight || found.push(problem));
+  const holder = `document.querySelectorAll(".mariner-live")[0]`;
+  const isDrawn = (): Promise<boolean> => tab.evaluate(`(readDiagram(${holder})?.box.left ?? Infinity) < Infinity`);
+  const hasPicture = (): Promise<boolean> =>
+    tab.evaluate(`!!${holder}.querySelector("img")?.checkVisibility() && !${holder}.querySelector("div.mariner")`);
+  const hasButton = (): Promise<boolean> => tab.evaluate(`${buttonOf(0)}?.ariaLabel === "Play animation"`);
+  const scrollTo = (top: number) =>
+    tab.evaluate(`document.body.style.paddingBottom = "6000px"; scrollTo({ top: ${top}, behavior: "instant" })`);
+  /** Scrolls away and back, to have it drawn again. `change` is what happens to the page between. */
+  const comeBack = async (change = "") => {
+    await scrollTo(6000);
+    await sleep(200);
+    await tab.evaluate(change);
+    await scrollTo(0);
+    await sleep(200);
+  };
+  await setCalm(tab, true);
+
+  const slow = { latency: 700, speed: 4_000_000 };
+  let code = "";
+  for (const press of [0, 1, 2]) {
+    await setLine(tab, slow);
+    await open(tab, url, WIDTHS.desktop);
+    code = await codeOf(tab, 0);
+    found.push(...(await tab.evaluate(`(${watchLoad})(0, ${press})`)));
+    if (press === 1)
+      expect(
+        (await until(async () => (await codeOf(tab, 0)) !== code)) && (await isPlaying(tab, 0)),
+        "doesn't play once it has loaded",
+      );
+    else expect((await codeOf(tab, 0)) === code && (await hasButton()), "plays though it wasn't asked to");
+  }
+
+  await open(tab, url, WIDTHS.desktop);
+  await tab.evaluate(`${buttonOf(0)}.click()`);
+  await scrollTo(6000);
+  await sleep(100);
+  expect(await hasButton(), "still waits to play once it is scrolled away");
+  await setLine(tab);
+  await sleep(2000);
+  await scrollTo(0);
+  expect(await until(isDrawn), "isn't drawn after it was scrolled away while it loaded");
+  expect((await hasButton()) && (await codeOf(tab, 0)) === code, "plays though it was scrolled away");
+  for (const error of await errorsIn(tab)) found.push(`throws "${error}"`);
+
+  await setLine(tab, { latency: 0, speed: -1 });
+  await tab.send("Network.setBlockedURLs", { urls: [DRAWING] });
+  await open(tab, url, WIDTHS.desktop);
+  await sleep(500);
+  expect(!(await isDrawn()), "is drawn though its scripts are blocked");
+  expect(await hasPicture(), "loses its picture when it can't load");
+  expect(await hasButton(), "loses its button when it can't load");
+  await tab.evaluate(`${buttonOf(0)}.click()`);
+  await sleep(500);
+  expect((await hasPicture()) && (await hasButton()), "doesn't go back to its picture when play can't load it");
+  await tab.send("Network.setBlockedURLs", { urls: [] });
+  await tab.evaluate(`${buttonOf(0)}.click()`);
+  expect(await until(isDrawn, 10), "isn't drawn when play is pressed after it couldn't load");
+  expect(await until(async () => (await codeOf(tab, 0)) !== code, 10), "doesn't play after it couldn't load");
+  await tab.send("Network.setBlockedURLs", { urls: [DRAWING] });
+  await open(tab, url, WIDTHS.desktop);
+  await sleep(500);
+  await tab.send("Network.setBlockedURLs", { urls: [] });
+  await comeBack();
+  expect(await until(isDrawn, 10), "isn't drawn when it is scrolled back to after it couldn't load");
+  await setLine(tab);
+  await errorsIn(tab);
+
+  await comeBack(
+    "window.getContext = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = () => null",
   );
-  const resized = pages.some(({ page }) => page === RESIZED);
-  // The longest first, so that none is left running alone at the end.
-  jobs.sort((a, b) => b.to - b.from - (a.to - a.from));
-  const timed = TIMED.filter((one) => pages.some(({ page }) => page === one.page));
-  await Promise.all(
-    Array.from({ length: TABS }, async (_, number) => {
-      const real = await openTab();
-      await real.send("Page.enable");
-      await real.send("Page.addScriptToEvaluateOnNewDocument", {
-        source: `(${prepare})(1); const lookAt = ${lookAt};`,
-      });
-      for (const one of timed.filter((_, i) => i === number))
-        for (const problem of await timeProblems(real, one)) failures.push(`${one.page}, diagram 1 ${problem}`);
-      if (resized && number === 0) {
-        await real.send("Emulation.setEmulatedMedia", {
-          features: [{ name: "prefers-reduced-motion", value: "reduce" }],
-        });
-        for (const problem of await readerProblems(real, `${origin}${RESIZED}`))
-          failures.push(`${RESIZED}, a diagram ${problem}`);
-      }
-      await real.send("Page.navigate", { url: "about:blank" });
+  expect(await until(hasPicture), "loses its picture when it can't be drawn");
+  expect((await errorsIn(tab)).length > 0, "doesn't say why it can't be drawn");
+  await comeBack("HTMLCanvasElement.prototype.getContext = window.getContext");
+  expect(await until(isDrawn, 10), "isn't drawn again after it couldn't be");
+  expect(await hasButton(), "has no button after it couldn't be drawn");
 
-      const tab = await openTab();
+  await comeBack(`${holder}.querySelector("pre.mariner").textContent = "server web -->"`);
+  expect(await until(async () => !(await tab.evaluate(`!!${buttonOf(0)}`))), "has a button though it doesn't parse");
+  expect(!(await hasPicture()), "doesn't say that it doesn't parse");
+  return found;
+};
+
+await checkSite("diagrams", async ({ pages, stretches, origin, failures, share }) => {
+  let checked = 0;
+
+  const checkStretch = async (tab: Tab, { page, from, to }: Stretch, name: keyof typeof WIDTHS) => {
+    await open(tab, origin + page, WIDTHS[name]);
+    const fail = (index: number, problem: string) =>
+      failures.push(`${page} at ${name} width, diagram ${index + 1} ${problem}`);
+    for (let index = from; index < to; index++) {
+      const measured = await measureIn(tab, index);
+      checked++;
+      if (process.env.VERBOSE) console.log(page, name, index + 1, JSON.stringify(measured));
+      for (const problem of [...problems(measured), ...(await playIn(tab, index))]) fail(index, problem);
+    }
+    for (const index of await tab.evaluate(`(${leave})(${from}, ${to})`))
+      fail(index, "isn't whole again and released when it is scrolled away");
+    for (const error of await errorsIn(tab)) failures.push(`${page} at ${name} width throws "${error}"`);
+  };
+
+  /** Jobs at real speed, in a tab of their own, and at many times that. The longest are first, so that none ends alone. */
+  type Job = (real: Tab, fast: Tab) => Promise<void>;
+  const special = (page: string, index: number, find: (real: Tab, fast: Tab) => Promise<string[]>): Job[] =>
+    pages.some((one) => one.page === page)
+      ? [
+          async (real, fast) => {
+            for (const problem of await find(real, fast)) failures.push(`${page}, diagram ${index} ${problem}`);
+            await real.send("Page.navigate", { url: "about:blank" });
+          },
+        ]
+      : [];
+  const jobs: Job[] = [
+    ...special(RESIZED, 1, (real) => loadProblems(real, origin + RESIZED)),
+    ...TIMED.flatMap(({ page, seconds }) => special(page, 1, (real) => timeProblems(real, origin + page, seconds))),
+    ...special(RESIZED, 2, (_, fast) => resizeProblems(fast, origin + RESIZED)),
+    ...special(RESIZED, 1, (real) => readerProblems(real, origin + RESIZED)),
+    ...stretches
+      .toSorted((a, b) => b.to - b.from - (a.to - a.from))
+      .flatMap((stretch) =>
+        (["desktop", "phone"] as const).map(
+          (name): Job =>
+            (_, fast) =>
+              checkStretch(fast, stretch, name),
+        ),
+      ),
+  ];
+  await share(jobs, async (openTab) => {
+    const [real, fast] = [await openTab(), await openTab()];
+    for (const [tab, speed] of [
+      [real, 1],
+      [fast, SPEED],
+    ] as const) {
       await tab.send("Page.enable");
       await tab.send("Page.addScriptToEvaluateOnNewDocument", {
-        source: `(${prepare})(${SPEED}); const STRAY = ${STRAY}, HIDDEN = ${HIDDEN}; const lookAt = ${lookAt};`,
+        source: `(${prepare})(${speed}); const STRAY = ${STRAY}, HIDDEN = ${HIDDEN}; const inkOf = ${inkOf}; const readDiagram = ${readDiagram};`,
       });
-      // Traffic doesn't move, and the play buttons are there all the same.
-      await tab.send("Emulation.setEmulatedMedia", {
-        features: [{ name: "prefers-reduced-motion", value: "reduce" }],
-      });
-      if (resized && number === 2) {
-        for (const problem of await resizeProblems(tab, `${origin}${RESIZED}`))
-          failures.push(`${RESIZED}, diagram 2 ${problem}`);
-      }
-      for (let job = jobs.shift(); job; job = jobs.shift()) {
-        await open(tab, `${origin}${job.page}`, job.width);
-        for (let index = job.from; index < job.to; index++) {
-          const measured = await measureIn(tab, index);
-          checked++;
-          if (process.env.VERBOSE) console.log(job.page, job.name, index + 1, JSON.stringify(measured));
-          for (const problem of [...problems(measured), ...(await playIn(tab, index))])
-            failures.push(`${job.page} at ${job.name} width, diagram ${index + 1} ${problem}`);
-        }
-        for (const index of await tab.evaluate(`(${leave})(${job.from}, ${job.to})`))
-          failures.push(
-            `${job.page} at ${job.name} width, diagram ${index + 1} isn't whole again and released when it is scrolled away`,
-          );
-      }
-    }),
-  );
-}).finally(() => server.server.close());
-
-for (const failure of failures.sort()) console.log(`FAIL ${failure}`);
-const seconds = Math.round((performance.now() - started) / 1000);
-console.log(`diagrams: ${checked} checked on ${pages.length} pages in ${seconds} s, ${failures.length} problems`);
-process.exit(failures.length ? 1 : 0);
+    }
+    // Traffic doesn't move, and the play buttons are there all the same.
+    await setCalm(fast, true);
+    return (job) => job(real, fast);
+  });
+  return checked;
+});

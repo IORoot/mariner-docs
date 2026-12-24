@@ -110,7 +110,16 @@
 }
 
 .mariner-live .mariner {
+  position: relative;
   width: 100%;
+}
+
+/* Until it is drawn it lies unseen over its picture, where it has the size it will be shown at. */
+.mariner-live:not(.is-live) .mariner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
 }
 
 /* The theme's paragraphs are taller than a diagram's words, which would then not fit their box. */
