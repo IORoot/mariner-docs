@@ -10,7 +10,7 @@ Objects stand on the ground. Most of the types here are for infrastructure, devi
 
 ### server
 
-```mariner animate
+```mariner
 server server "server"
 ```
 

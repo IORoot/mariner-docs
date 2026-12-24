@@ -28,9 +28,7 @@ export const marinerMarkdown = (md: any): void => {
       // `height=640px` in the fence's info sets the frame's height; the default is 400px.
       const height = /(?:^|\s)height=([\w.%]+)/.exec(String(token.info))?.[1];
       const heightAttribute = height ? ` data-height="${height}"` : "";
-      // `animate` types the source out in the code panel and draws the diagram as it goes.
-      const animateAttribute = /(?:^|\s)animate(?:\s|$)/.test(String(token.info)) ? " data-animate" : "";
-      return `<div class="mariner-example" v-pre>\n<div class="mariner-live">${picturePart}<pre class="mariner"${heightAttribute}${animateAttribute}>${escape(source)}</pre></div>\n${code}</div>\n`;
+      return `<div class="mariner-example" v-pre>\n<div class="mariner-live">${picturePart}<pre class="mariner"${heightAttribute}>${escape(source)}</pre></div>\n${code}</div>\n`;
     }
     return `<div class="mariner-example" v-pre>\n${picturePart}\n${code}</div>\n`;
   };

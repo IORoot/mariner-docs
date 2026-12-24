@@ -4,6 +4,7 @@
 
 ### New features
 
+- Puts a play button on every live diagram: it types the code from the beginning and stops at the finished diagram.
 - Documents Text, words that lie on the diagram.
 - Adds a live Text example to the entity types, and documents the playground's SVG export and its layout for phones.
 - Adds Changelog pages for mariner.js and for this site.

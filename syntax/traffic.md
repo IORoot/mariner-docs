@@ -4,7 +4,7 @@ Traffic is the moving mark drawn along a link, to show data flowing. A link with
 
 Set the mark with `traffic:`. The names are `pulses`, `comet`, `gradient`, `dashes`, `packets`, `chevrons`, `dots`, `pixels`, and `none`.
 
-```mariner animate
+```mariner
 server web "Web"
 database db "Orders"
 web --> db [traffic: pulses]

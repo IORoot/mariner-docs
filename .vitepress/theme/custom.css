@@ -236,13 +236,27 @@
   vertical-align: 1px;
 }
 
-/* An animated example: the caret that follows the typing, and the button that pauses it. */
+/* The button that types a live example out, and the caret that follows the typing. */
 .mariner-example .language-mariner-source {
   position: relative;
 }
 
+/* The button has a column to itself, so that it never covers code. In a panel of one line the copy button is beside it. */
+.vp-doc .mariner-example:has(.mariner-live) .language-mariner-source {
+  padding-right: 56px;
+}
+
+.vp-doc .mariner-example:has(.mariner-live) .language-mariner-source > button.copy {
+  right: 56px;
+}
+
+.mariner-untyped {
+  visibility: hidden;
+}
+
+/* Out of the flow, so that it moves no code. */
 .mariner-caret {
-  display: inline-block;
+  position: absolute;
   width: 2px;
   height: 1.15em;
   margin-left: 1px;
@@ -257,7 +271,7 @@
   }
 }
 
-.mariner-pause {
+.mariner-play {
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -278,12 +292,12 @@
     border-color 0.2s;
 }
 
-.mariner-pause:hover {
+.mariner-play:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
 
-.mariner-pause svg {
+.mariner-play svg {
   width: 16px;
   height: 16px;
 }

@@ -2,7 +2,7 @@
 
 A node's colour is split into roles, one for each part of the entity type that can take a colour. Each role takes any colour. The roles are `body`, `accent` and `light`. Devices and objects use all three. A platform and a plain shape such as a sphere have only `body`.
 
-```mariner animate
+```mariner
 server web "Web"
 ```
 
