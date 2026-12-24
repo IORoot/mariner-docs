@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { rendererNames } from "mariner-js";
-import { pictureName } from "../.vitepress/diagrams.ts";
+import { LARGE_FRAME, pictureName } from "../.vitepress/diagrams.ts";
 import { SITE } from "../checks/lib.ts";
 
 const COLUMNS = 9;
@@ -37,5 +37,5 @@ export const gallerySource = (renderer: string): string =>
 export const galleryPictures = (): { renderer: string; name: string; source: string }[] =>
   rendererNames().map((renderer) => {
     const source = gallerySource(renderer);
-    return { renderer, name: pictureName(source, true), source };
+    return { renderer, name: pictureName(source, LARGE_FRAME), source };
   });

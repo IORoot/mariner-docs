@@ -13,7 +13,8 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "shot": "node images/shot.ts",
-    "check:diagrams": "vitepress build && node images/diagrams.ts"
+    "check:diagrams": "vitepress build && node images/diagrams.ts",
+    "check:stills": "vitepress build && node images/stills.ts"
   },
   "dependencies": {
     "mariner-js": "^0.4.2",

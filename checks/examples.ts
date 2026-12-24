@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parse, rendererNames } from "mariner-js";
-import { isLargeFence, pictureName } from "../.vitepress/diagrams.ts";
+import { fenceFrame, type Frame, pictureName } from "../.vitepress/diagrams.ts";
 import { markdownPages, parseMarkdown, POLLER, read, REPO, SITE, walk, type MdNode } from "./lib.ts";
 
 const CHECK_DIR = join(SITE, ".check");
@@ -25,7 +25,7 @@ const animateProblems = (block: Block): string[] =>
 
 /** Every diagram has a picture, drawn by `pnpm docs:images` and committed. */
 const pictureProblems = (block: Block): string[] =>
-  existsSync(join(SITE, "public", "diagrams", pictureName(block.value.trim(), block.large)))
+  existsSync(join(SITE, "public", "diagrams", pictureName(block.value, block.frame)))
     ? []
     : [`${block.page}:${block.line}: no picture for this diagram: run pnpm docs:images and commit public/diagrams`];
 
@@ -34,8 +34,8 @@ interface Block {
   readonly line: number;
   readonly lang: string;
   readonly value: string;
-  /** Whether the fence asks for the large picture. */
-  readonly large: boolean;
+  /** The frame its picture is drawn in. */
+  readonly frame: Frame;
   /** Whether the fence asks to be typed out. */
   readonly animate: boolean;
 }
@@ -50,7 +50,7 @@ const blocks = (): Block[] => {
           line: (node as MdNode & { position?: { start: { line: number } } }).position?.start.line ?? 0,
           lang: node.lang,
           value: node.value ?? "",
-          large: isLargeFence(node.meta),
+          frame: fenceFrame(page, node.meta),
           animate: /(^|\s)animate(\s|$)/.test(node.meta ?? ""),
         });
       }

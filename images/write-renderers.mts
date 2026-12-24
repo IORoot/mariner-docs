@@ -5,6 +5,7 @@
  *   node images/write-renderers.mts
  */
 import { writeFileSync } from "node:fs";
+import { LARGE_FRAME, pictureStyle } from "../.vitepress/diagrams.ts";
 import { galleryPictures } from "./gallery.ts";
 
 const looks: Record<string, string> = {
@@ -48,7 +49,7 @@ for (const { renderer, name, source } of pictures) {
 ${looks[renderer]}
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="${src}" alt="Every object type in the ${renderer} renderer" loading="lazy"><pre class="mariner" data-height="800px">${escape(source)}</pre></div>
+<div class="mariner-live"><img class="mariner-picture" src="${src}" alt="Every object type in the ${renderer} renderer" loading="lazy" style="${pictureStyle(name, LARGE_FRAME)}"><pre class="mariner" data-height="800px">${escape(source)}</pre></div>
 </div>
 
 <a class="mariner-full-link" href="${src}" target="_blank" rel="noopener">Full-size picture</a>
