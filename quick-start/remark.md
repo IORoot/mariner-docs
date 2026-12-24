@@ -2,14 +2,15 @@
 
 Draw diagrams in Markdown that a remark pipeline renders. The plugin turns each `mariner` fence into a block for the browser to draw.
 
-From the repository root:
+Install the library from npm:
 
 ```sh
-pnpm install
-pnpm --dir site/quick-starts/remark build
+npm install mariner-js remark-parse remark-rehype rehype-stringify unified
 ```
 
-The build runs the pipeline below on a Markdown string, and fails if the fence did not become a `mariner` block:
+The code on this page is a runnable project in [`quick-starts/remark`](https://github.com/IORoot/mariner-docs/tree/main/quick-starts/remark).
+
+This script runs a pipeline on a Markdown string, and fails if the fence did not become a `mariner` block:
 
 <<< ../quick-starts/remark/build.ts
 

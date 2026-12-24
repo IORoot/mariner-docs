@@ -52,4 +52,4 @@ See [Stale](/learn/live-data#stale) in Learn for the idea, and [the header setti
 
 Only the latest value of each metric is kept, in memory. Nothing is written to history, so the diagram cannot show a graph over time. A value that is not named in a later batch keeps its last value.
 
-The ideas are in [Live data](/learn/live-data) in Learn, and the update server is described in [mariner/update-server](/reference/update-server).
+The ideas are in [Live data](/learn/live-data) in Learn, and the update server is described in [mariner-js/update-server](/reference/update-server).

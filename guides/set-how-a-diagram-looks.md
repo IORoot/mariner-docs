@@ -18,6 +18,8 @@ Where the label sits on its object, and how far it moves, are set by `text-posit
 server web "Web" [text-position: top, text-offset: 0,-12]
 ```
 
+A label can also open another diagram, with [`opens`](/reference/block-language#opens). This keeps infrastructure, the software on it and the code in that as separate diagrams.
+
 ## The whole diagram
 
 The header is the line at the top of the block. A label's own attributes win over it, so the header sets the defaults:

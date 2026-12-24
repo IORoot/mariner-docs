@@ -1,4 +1,4 @@
-# mariner/markdown-it
+# mariner-js/markdown-it
 
 A [markdown-it](https://github.com/markdown-it/markdown-it) plugin, used by VitePress and other markdown-it sites. It turns each `mariner` fence into a block that [`run`](/reference/mariner#run) draws in the browser. Its one export is the plugin.
 

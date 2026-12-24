@@ -17,7 +17,7 @@ web --> api
 
 ## The label
 
-The label is the text drawn on the node, in quotes. Without one the node is drawn with no text, and it is still a node:
+The label is the text drawn on the node, in quotes. A node without one shows its id:
 
 ```mariner zoom=2
 server web

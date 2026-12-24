@@ -1,10 +1,12 @@
 # Run the playground locally
 
-The playground is the editor the library is developed in: write a diagram as text on one side, see it drawn on the other. Running it takes two commands.
+The playground is the editor the library is developed in: write a diagram as text on one side, see it drawn on the other. It runs from the library's repo.
 
 Needs Node.js 22.18 or later and pnpm.
 
 ```sh
+git clone https://github.com/IORoot/mariner.js
+cd mariner.js
 pnpm install
 pnpm dev
 ```

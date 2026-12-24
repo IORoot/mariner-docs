@@ -17,7 +17,7 @@ The names in each section link to their home in [Learn](/learn/), where the conc
 
 - [Statements](/syntax/statements): the statements, comments, and the header line.
 - [Nodes](/syntax/nodes): the things in a diagram, their ids and labels.
-- [Entity types](/syntax/entity-types): every type a node can have, with a picture of each.
+- [Entity types](/syntax/entity-types): the types a node can have.
 - [Platforms](/syntax/platforms): nesting nodes inside zones, racks and other platforms.
 - [Links](/syntax/links): connections between nodes, their operators, labels and routes.
 - [Traffic](/syntax/traffic): the moving marks along a link.

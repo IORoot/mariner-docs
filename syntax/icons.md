@@ -8,7 +8,7 @@ server web "Web" [icon: star on front]
 
 ## Faces
 
-Four faces can take an icon: `front`, `top`, `left` and `right`. Not every entity type has every face. A server has a `front` and a `top`, so an icon on another face is an error. Write the face after the name:
+Four faces can take an icon: `front`, `top`, `left` and `right`. An entity type can offer fewer, or name its own, and an icon on a face it does not have is an error. Write the face after the name:
 
 ```mariner zoom=2
 server web "Web" [icon: lock on front]

@@ -1,6 +1,6 @@
 # Entity types
 
-Every node has an entity type, the first word of its statement. The type says what the node looks like and whether it is an object or a platform. Each type has a live diagram below, drawn from the block under it. Any type can be used in a diagram as written here.
+Every node has an entity type, the first word of its statement. The type says what the node looks like and whether it is an object or a platform. The general types each have a live diagram below, drawn from the block under it. [Products, software and code](#products-software-and-code) are listed by name at the end. Any type can be used in a diagram as written here.
 
 The names are also listed by [`entityTypeNames`](/reference/mariner#entityTypeNames), and the kinds of thing are explained in [Kinds of thing](/learn/kinds-of-thing) in Learn.
 
@@ -378,3 +378,113 @@ rack rack "rack"
 cluster cluster "cluster"
 ```
 
+
+## Products, software and code
+
+These are written like any other type. The playground's [Library](/guides/use-the-playground#the-library) shows a picture of each. Software and most parts of code can [hold other nodes](/syntax/platforms#nestable-types).
+
+```mariner
+aws-lambda fn "Orders"
+aws-dynamodb table "Orders table" [right-of: fn]
+fn --> table
+```
+
+### Devices
+
+`iphone`, `ipad`, `macbook-pro`, `imac`, `mac-mini`, `mac-studio`, `mac-pro`, `studio-display`, `apple-watch`, `airpods`, `vision-pro`, `apple-tv`, `homepod`, `windows-pc`, `alienware-laptop`, `dell-xps`, `framework-laptop`, `thinkpad`, `surface`, `chromebook`, `raspberry-pi`, `intel-nuc`, `dell-poweredge`, `hpe-proliant`, `supermicro-server`, `synology-nas`, `unifi-dream-machine`, `samsung-galaxy`, `google-pixel`, `playstation-5`, `xbox-series-x`, `nintendo-switch`, `steam-deck`, `meta-quest`, `amazon-echo`, `nest-thermostat`
+
+### Azure
+
+`azure-vm`, `azure-vm-scale-set`, `azure-app-service`, `azure-functions`, `azure-aks`, `azure-container-apps`, `azure-container-registry`, `azure-storage-account`, `azure-managed-disk`, `azure-sql-database`, `azure-postgresql`, `azure-cosmos-db`, `azure-redis`, `azure-app-gateway`, `azure-load-balancer`, `azure-front-door`, `azure-vpn-gateway`, `azure-expressroute`, `azure-dns`, `azure-bastion`, `azure-nat-gateway`, `azure-private-endpoint`, `azure-firewall`, `azure-nsg`, `azure-key-vault`, `azure-entra-id`, `azure-api-management`, `azure-service-bus`, `azure-event-hubs`, `azure-event-grid`, `azure-logic-apps`, `azure-monitor`, `azure-ai-foundry`, `azure-subscription`, `azure-resource-group`, `azure-vnet`, `azure-subnet`
+
+### AWS
+
+`aws-ec2`, `aws-auto-scaling`, `aws-lambda`, `aws-ecs`, `aws-eks`, `aws-fargate`, `aws-ecr`, `aws-s3`, `aws-ebs`, `aws-efs`, `aws-rds`, `aws-aurora`, `aws-dynamodb`, `aws-elasticache`, `aws-redshift`, `aws-load-balancer`, `aws-api-gateway`, `aws-cloudfront`, `aws-route-53`, `aws-internet-gateway`, `aws-nat-gateway`, `aws-transit-gateway`, `aws-direct-connect`, `aws-security-group`, `aws-network-firewall`, `aws-waf`, `aws-iam`, `aws-cognito`, `aws-secrets-manager`, `aws-sqs`, `aws-sns`, `aws-eventbridge`, `aws-step-functions`, `aws-kinesis`, `aws-cloudwatch`, `aws-bedrock`, `aws-account`, `aws-region`, `aws-vpc`, `aws-subnet`
+
+### Google Cloud
+
+`gcp-compute-engine`, `gcp-cloud-run`, `gcp-cloud-functions`, `gcp-gke`, `gcp-app-engine`, `gcp-artifact-registry`, `gcp-cloud-storage`, `gcp-persistent-disk`, `gcp-filestore`, `gcp-cloud-sql`, `gcp-spanner`, `gcp-firestore`, `gcp-bigtable`, `gcp-memorystore`, `gcp-bigquery`, `gcp-load-balancing`, `gcp-cloud-cdn`, `gcp-cloud-dns`, `gcp-cloud-nat`, `gcp-cloud-vpn`, `gcp-interconnect`, `gcp-cloud-router`, `gcp-cloud-firewall`, `gcp-cloud-armor`, `gcp-iam`, `gcp-secret-manager`, `gcp-pub-sub`, `gcp-workflows`, `gcp-dataflow`, `gcp-apigee`, `gcp-cloud-monitoring`, `gcp-vertex-ai`, `gcp-project`, `gcp-vpc`, `gcp-subnet`
+
+### Software
+
+`linux`, `ubuntu`, `debian`, `alpine`, `red-hat`, `fedora`, `freebsd`, `windows-server`, `apache`, `nginx`, `litespeed`, `iis`, `caddy`, `traefik`, `haproxy`, `envoy`, `varnish`, `tomcat`, `php`, `nodejs`, `bun`, `deno`, `javascript`, `typescript`, `python`, `java`, `dotnet`, `golang`, `rust`, `ruby`, `perl`, `mysql`, `mariadb`, `postgresql`, `sqlite`, `sql-server`, `oracle-database`, `mongodb`, `cassandra`, `clickhouse`, `neo4j`, `couchdb`, `influxdb`, `redis`, `valkey`, `memcached`, `elasticsearch`, `opensearch`, `kafka`, `rabbitmq`, `nats`, `mosquitto`, `etcd`, `laravel`, `symfony`, `django`, `flask`, `fastapi`, `express`, `nestjs`, `spring-boot`, `rails`, `react`, `nextjs`, `vue`, `nuxt`, `angular`, `svelte`, `jquery`, `wordpress`, `drupal`, `joomla`, `magento`, `ghost`, `nextcloud`, `moodle`, `keycloak`, `docker-engine`, `podman`, `kubernetes`, `helm`, `terraform`, `ansible`, `jenkins`, `gitlab`, `github-actions`, `argo-cd`, `nomad`, `airflow`, `prometheus`, `grafana`, `loki`, `opentelemetry`, `sentry`, `vault`, `consul`, `minio`, `proxmox`, `vmware`, `portainer`, `virtual-host`, `table`, `application`, `scheduled-job`, `config-file`
+
+### C
+
+`c-source-file`, `c-header`, `c-struct`, `c-union`, `c-enum`, `c-typedef`, `c-function`, `c-pointer`, `c-constant`, `c-variable`, `c-macro`
+
+### C#
+
+`csharp-namespace`, `csharp-class`, `csharp-interface`, `csharp-struct`, `csharp-record`, `csharp-enum`, `csharp-method`, `csharp-property`, `csharp-field`, `csharp-constant`, `csharp-variable`, `csharp-event`, `csharp-delegate`, `csharp-attribute`
+
+### C++
+
+`cpp-namespace`, `cpp-header`, `cpp-class`, `cpp-struct`, `cpp-template`, `cpp-enum`, `cpp-function`, `cpp-method`, `cpp-field`, `cpp-pointer`, `cpp-constant`, `cpp-variable`, `cpp-macro`
+
+### Dart
+
+`dart-library`, `dart-class`, `dart-mixin`, `dart-extension`, `dart-enum`, `dart-function`, `dart-method`, `dart-field`, `dart-constant`, `dart-variable`, `dart-future`, `dart-stream`
+
+### Go
+
+`go-package`, `go-struct`, `go-interface`, `go-function`, `go-method`, `go-field`, `go-constant`, `go-variable`, `go-pointer`, `go-goroutine`, `go-channel`
+
+### Java
+
+`java-package`, `java-class`, `java-abstract-class`, `java-interface`, `java-enum`, `java-record`, `java-method`, `java-field`, `java-constant`, `java-variable`, `java-annotation`
+
+### JavaScript
+
+`js-module`, `js-class`, `js-object`, `js-function`, `js-method`, `js-property`, `js-constant`, `js-variable`, `js-promise`, `js-event`, `js-listener`
+
+### Kotlin
+
+`kotlin-package`, `kotlin-class`, `kotlin-data-class`, `kotlin-interface`, `kotlin-object`, `kotlin-enum`, `kotlin-function`, `kotlin-method`, `kotlin-property`, `kotlin-constant`, `kotlin-variable`, `kotlin-coroutine`
+
+### Objective-C
+
+`objc-header`, `objc-class`, `objc-protocol`, `objc-category`, `objc-method`, `objc-property`, `objc-constant`, `objc-variable`, `objc-pointer`, `objc-block`, `objc-macro`
+
+### PHP
+
+`php-namespace`, `php-class`, `php-abstract-class`, `php-interface`, `php-trait`, `php-enum`, `php-function`, `php-method`, `php-property`, `php-constant`, `php-variable`, `php-event`, `php-listener`
+
+### PowerShell
+
+`powershell-module`, `powershell-script`, `powershell-cmdlet`, `powershell-class`, `powershell-function`, `powershell-parameter`, `powershell-variable`, `powershell-alias`, `powershell-pipeline`
+
+### Python
+
+`python-package`, `python-module`, `python-class`, `python-dataclass`, `python-function`, `python-method`, `python-attribute`, `python-constant`, `python-variable`, `python-decorator`, `python-generator`
+
+### R
+
+`r-package`, `r-script`, `r-data-frame`, `r-function`, `r-vector`, `r-list`, `r-variable`
+
+### Ruby
+
+`ruby-module`, `ruby-class`, `ruby-method`, `ruby-attribute`, `ruby-constant`, `ruby-variable`, `ruby-block`, `ruby-symbol`
+
+### Rust
+
+`rust-crate`, `rust-module`, `rust-struct`, `rust-enum`, `rust-trait`, `rust-impl`, `rust-function`, `rust-method`, `rust-field`, `rust-constant`, `rust-static`, `rust-variable`, `rust-macro`
+
+### Scala
+
+`scala-package`, `scala-class`, `scala-case-class`, `scala-object`, `scala-trait`, `scala-enum`, `scala-method`, `scala-value`, `scala-variable`
+
+### Shell
+
+`shell-script`, `shell-function`, `shell-variable`, `shell-argument`, `shell-alias`, `shell-pipe`
+
+### SQL
+
+`sql-schema`, `sql-table`, `sql-view`, `sql-column`, `sql-index`, `sql-constraint`, `sql-stored-procedure`, `sql-function`, `sql-trigger`, `sql-sequence`
+
+### Swift
+
+`swift-module`, `swift-class`, `swift-struct`, `swift-protocol`, `swift-extension`, `swift-enum`, `swift-actor`, `swift-function`, `swift-method`, `swift-property`, `swift-constant`, `swift-variable`, `swift-closure`
+
+### TypeScript
+
+`ts-namespace`, `ts-module`, `ts-class`, `ts-interface`, `ts-type-alias`, `ts-enum`, `ts-function`, `ts-method`, `ts-property`, `ts-constant`, `ts-variable`, `ts-event`, `ts-listener`

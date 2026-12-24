@@ -55,4 +55,14 @@ zone lan "LAN" [size: 12x8] {
 }
 ```
 
+## Nestable types
+
+Software, such as `mysql` or `nginx`, and most parts of code, such as `php-class`, are objects that can also hold nodes. Put something in one and it is drawn as a platform, with its own model small in the corner as its [Emblem](/learn/what-is-in-a-diagram#emblem):
+
+```mariner zoom=2
+mysql db "MySQL" {
+  database shop "Shop"
+}
+```
+
 For the idea of a home, see [Home](/learn/what-is-in-a-diagram#home) in Learn.

@@ -1,6 +1,6 @@
-# mariner
+# mariner-js
 
-Everything the `mariner` package exports. Each heading is one export, named as it is imported. Each code block is checked by the compiler against the current source, so a block that stops compiling fails the docs build.
+Everything the `mariner-js` package exports. Each heading is one export, named as it is imported. Each code block is checked by the compiler against the current source, so a block that stops compiling fails the docs build.
 
 ## Drawing
 
@@ -65,7 +65,7 @@ type Dispose = View["dispose"];
 
 ### ViewEvents {#ViewEvents}
 
-The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, are shown or hidden, go stale or change colour, after which `metrics` has the news. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
+The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, are shown or hidden, go stale or change colour, after which `metrics` has the news, and `open`, which gives the diagram's name when a label with [`opens`](/reference/block-language#opens) is clicked. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
 import type { ViewEvents } from "mariner-js";
@@ -195,7 +195,7 @@ type Id = MapLink["id"];
 
 ### ParseError {#ParseError}
 
-A problem in the Source, with a `line` and a `column` (both 1-based). Rejected by [`parse`](#parse). See [Source](/learn/from-text-to-picture#source) in Learn.
+A problem in the Source, with a `line` and a `column` (both 1-based). Its `message` starts with the position, and `problem` is the message without it. Rejected by [`parse`](#parse). See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-1
 import { ParseError, parse } from "mariner-js";
@@ -304,7 +304,7 @@ const move: NodeMove = { id: "web", dx: 1, dy: 0, also: ["db"] };
 
 ### LinkOperator {#LinkOperator}
 
-The arrow a Link is written with: `-->`, `<-->`, `---`, `-.->` or `==>`. See [Link](/learn/what-is-in-a-diagram#link) in Learn.
+The arrow a Link is written with: `-->`, `<-->`, `---`, `-.->` or `==>`, or one of the [relationship operators](/syntax/links#relationship-operators). See [Link](/learn/what-is-in-a-diagram#link) in Learn.
 
 ```ts
 import type { LinkOperator } from "mariner-js";
@@ -549,7 +549,7 @@ const sides: readonly string[] = NODE_SIDES;
 
 ### TRAFFIC {#TRAFFIC}
 
-The names of what can move along a line, which the `traffic` attribute takes: `pulses`, `comet`, `gradient`, `dashes`, `packets`, `chevrons`, `dots` and `none`. See [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn.
+The names of what can move along a line, which the `traffic` attribute takes: `pulses`, `comet`, `gradient`, `dashes`, `packets`, `chevrons`, `dots`, `pixels` and `none`. See [Traffic](/learn/what-is-in-a-diagram#traffic) in Learn.
 
 ```ts
 import { TRAFFIC } from "mariner-js";

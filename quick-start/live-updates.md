@@ -2,14 +2,15 @@
 
 Send values to a diagram and watch it change. A [Node](/learn/what-is-in-a-diagram#node) server takes updates over HTTP, and each page that shows the diagram connects to the server's event stream.
 
-From the repository root:
+Install the library from npm:
 
 ```sh
-pnpm install
-pnpm --dir site/quick-starts/live-updates build
+npm install mariner-js
 ```
 
-The build starts a server, posts one update, and fails if the server does not accept it. The server is:
+The code on this page is a runnable project in [`quick-starts/live-updates`](https://github.com/IORoot/mariner-docs/tree/main/quick-starts/live-updates).
+
+This script starts a server, posts one update, and fails if the server does not accept it:
 
 <<< ../quick-starts/live-updates/build.ts
 

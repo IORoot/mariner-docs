@@ -1,4 +1,4 @@
-# mariner/remark
+# mariner-js/remark
 
 A [remark](https://github.com/remarkjs/remark) plugin for Markdown sites. It turns each `mariner` fence into a block that [`run`](/reference/mariner#run) draws in the browser. Its one export is the plugin.
 

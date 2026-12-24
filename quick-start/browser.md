@@ -2,14 +2,15 @@
 
 Draw a diagram on any web page. The page holds a `mariner` block, and one call draws it.
 
-Until the packages are published, the quick starts run from this repository. From the repository root:
+Install the library from npm:
 
 ```sh
-pnpm install
-pnpm --dir site/quick-starts/browser build
+npm install mariner-js
 ```
 
-The build type-checks the code below and bundles it. The page is in `site/quick-starts/browser/index.html`:
+The code on this page is a runnable project in [`quick-starts/browser`](https://github.com/IORoot/mariner-docs/tree/main/quick-starts/browser).
+
+The page is `index.html`:
 
 <<< ../quick-starts/browser/index.html
 
@@ -19,4 +20,4 @@ The script draws every `mariner` block on the page. It is `main.ts`:
 
 `run()` is documented in [`run`](/reference/mariner#run). It returns the views it drew, so you can hold on to one to change the diagram later.
 
-To see the page, serve the build with `pnpm --dir site/quick-starts/browser exec vite preview`.
+To see the page, run it with a bundler such as Vite: `npx vite`.

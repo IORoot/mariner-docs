@@ -46,4 +46,4 @@ The playground connects by itself to the server its settings switch on. It conne
 
 Keep `MARINER_HOST` at `127.0.0.1` unless another machine must post to the server. A machine that can reach the port can post values if it has the token, so keep the token secret and the host private. The server speaks plain HTTP, so the token travels unencrypted on a network.
 
-The module behind the server is documented in [`mariner/update-server`](/reference/update-server).
+The module behind the server is documented in [`mariner-js/update-server`](/reference/update-server).

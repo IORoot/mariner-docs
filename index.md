@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: mariner.js
-  text: Isometric infrastructure diagrams from text
+  text: Isometric diagrams of infrastructure, software and code from text
   image:
     light: /logo.svg
     dark: /logo-dark.svg

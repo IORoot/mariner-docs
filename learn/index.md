@@ -1,6 +1,6 @@
 # Learn
 
-mariner.js draws diagrams of infrastructure from text. This section teaches the ideas behind it, one at a time. Read the pages in order: each one uses only the ideas before it.
+mariner.js draws diagrams of infrastructure, software stacks and code from text. This section teaches the ideas behind it, one at a time. Read the pages in order: each one uses only the ideas before it.
 
 ## The problems it solves
 

@@ -2,14 +2,15 @@
 
 Draw diagrams in Markdown rendered by markdown-it, which VitePress uses. The plugin turns each `mariner` fence into a block for the browser to draw.
 
-From the repository root:
+Install the library from npm:
 
 ```sh
-pnpm install
-pnpm --dir site/quick-starts/markdown-it build
+npm install mariner-js markdown-it
 ```
 
-The build renders a Markdown string and fails if the fence did not become a `mariner` block:
+The code on this page is a runnable project in [`quick-starts/markdown-it`](https://github.com/IORoot/mariner-docs/tree/main/quick-starts/markdown-it).
+
+This script renders a Markdown string, and fails if the fence did not become a `mariner` block:
 
 <<< ../quick-starts/markdown-it/build.ts
 

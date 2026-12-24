@@ -43,13 +43,27 @@ Orbit, roll and zoom turn about the selected object, or about whatever is under 
 
 ## The Library
 
-The Library tab holds tiles for each entity type, grouped by kind. The programming languages are together under Languages, and Azure, AWS and Google Cloud under Providers. Drag a tile onto the ground, or onto a platform to put it inside, and a line is added to the text. Clicking a tile, or pressing Enter on it, adds it at the centre of the view instead. A tile marked Nestable can hold other things.
+The Library tab holds pictured tiles in sections, in this order: **Templates**, **[Connections](/learn/what-is-in-a-diagram#connection)**, Standard, Devices, Shapes, Providers (Azure, AWS and Google Cloud), Software, and Languages, with a section for each programming language. Standard, Shapes and Connections start open. A search box finds a tile by name.
 
-Under Shapes there is a **[Connections](/learn/what-is-in-a-diagram#connection)** group of six lines: a plain arrow, a dotted arrow, a heavy arrow, a two-way arrow, a line with no arrow, and a red arrow. Dropping one writes a line 8 units long, centred under the drop.
+Drag a tile onto the ground, or onto a platform to put it inside, and a line is added to the text. Clicking a tile, or pressing Enter or Space on it, adds it at the centre of the diagram instead. A tile marked **Nestable** can [hold other things](/syntax/platforms#nestable-types).
 
-A **Templates** group holds pictured starting points: Docker, a home network, a homelab, Kubernetes, and a small web business, a medium business and a large business. Loading one starts a new diagram from that template, and leaves the diagram you had open as it was.
+**Connections** has six lines: a plain arrow, a dotted arrow, a heavy arrow, a two-way arrow, a line with no arrow, and a red arrow. Dropping one writes a line 8 units long, centred under the drop.
+
+**Templates** are starting points:
+
+- A home network, small homelab, small web business, medium business and large business.
+- Kubernetes cluster, Docker infrastructure and Nomad.
+- Web server, three-tier web, microservices, serverless API, CI/CD pipeline, site-to-site VPN and data centre rack.
+- AWS, Azure and Google Cloud applications.
+- LAMP stack and Shop code, which [open each other](/reference/block-language#opens).
+
+Loading one starts a new diagram from that template, and leaves the diagram you had open as it was.
 
 **Clear** takes every object and connection away and keeps the header. It asks first, and it is one step to undo.
+
+## Large diagrams
+
+A large diagram takes longer to lay out. The last picture stays on screen, with a note, until the new one is ready, and edits made meanwhile are applied in order. An edit that can no longer be applied is left out, and the status line says so.
 
 ## Drawing connections
 

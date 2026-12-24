@@ -32,7 +32,7 @@ A joining of one Node to another, with a direction or none. The arrow a Link is 
 
 ## Connection {#connection}
 
-The name shown in the Library panel and the toolbar for a Link the author draws.
+The name shown in the Library panel, and in the settings, for a Link the author draws.
 
 ## Head {#head}
 
