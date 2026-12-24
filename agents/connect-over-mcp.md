@@ -29,7 +29,7 @@ The server offers these tools. The ones about files work on the `diagrams` folde
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `reference`                                        | Gives the syntax of the text, and the entity types, icons and renderers there are.                 |
 | `list_files`, `read_file`                           | List the `.mariner` files, and read one with its revision.                                         |
-| `create_file`, `replace_in_file`, `replace_file`   | Make a file, or change a passage or the whole of one. Text that does not parse is refused.         |
+| `create_file`, `replace_in_file`, `replace_file`   | Make a file, or change a passage or the whole of one. [Source](/learn/from-text-to-picture#source) that does not parse is refused.         |
 | `read_tab`                                         | Reads the text in the tab.                                                                         |
 | `replace_in_tab`, `replace_tab`                    | Change a passage or the whole of the text in the tab.                                              |
 | `open_in_tab`, `save_tab`                          | Open a file in the tab, and save the tab's text to a file.                                         |

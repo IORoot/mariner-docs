@@ -60,6 +60,10 @@ What moves along a Link to show which way it flows. The names it can take are li
 
 The words shown for a Node or Link. A Node without one shows its id.
 
+## Text {#text}
+
+An Object that is only words, its Label, lying flat on the ground or a Platform and seen at the diagram's angle. Its size is the box the words wrap in.
+
 ## Icon {#icon}
 
 A small picture placed on a face of a Node.

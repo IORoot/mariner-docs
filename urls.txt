@@ -95,6 +95,7 @@
 /learn/what-is-in-a-diagram#object
 /learn/what-is-in-a-diagram#platform
 /learn/what-is-in-a-diagram#route
+/learn/what-is-in-a-diagram#text
 /learn/what-is-in-a-diagram#traffic
 /learn/what-is-in-a-diagram#what-is-in-a-diagram
 /learn/what-is-written

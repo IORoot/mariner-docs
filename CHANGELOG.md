@@ -4,6 +4,7 @@
 
 ### New features
 
+- Documents Text, words that lie on the diagram.
 - Adds Changelog pages for mariner.js and for this site.
 - Documents the Library's Languages and Providers panels, click to add and Nestable tiles.
 - Documents `render()` taking a Map, and `SectionGroup`.
