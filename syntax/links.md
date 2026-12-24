@@ -75,7 +75,7 @@ a --> b [thickness: 0.4, arrowSize: 1.2]
 
 ## Outline
 
-Most renderers draw something round a link: a casing, a kerb or a rail, as the renderer's look has it. `outline-color` colours it, and `outline-opacity` sets how solid it is, from 0 to 1. `outline: none` takes it away. `color` only colours the line itself. A renderer with nothing round its links, such as `sketch`, has no outline to colour.
+Most renderers draw something round a link: a casing, a kerb or a rail, as the renderer's look has it. `outline-color` colours it, and `outline-opacity` sets how solid it is, from 0 to 1. `outline: none` takes it away. `color` only colours the line itself. A renderer with nothing round its links, such as `colour-pencil`, has no outline to colour.
 
 ```mariner zoom=2
 %%{ renderer: standard }%%

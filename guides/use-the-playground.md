@@ -43,7 +43,7 @@ Orbit, roll and zoom turn about the selected object, or about whatever is under 
 
 ## The Library
 
-The Library tab holds tiles for each entity type, grouped by kind. Drag one onto the ground, or onto a platform to put it inside, and a line is added to the text.
+The Library tab holds tiles for each entity type, grouped by kind. The programming languages are together under Languages, and Azure, AWS and Google Cloud under Providers. Drag a tile onto the ground, or onto a platform to put it inside, and a line is added to the text. Clicking a tile, or pressing Enter on it, adds it at the centre of the view instead. A tile marked Nestable can hold other things.
 
 Under Shapes there is a **[Connections](/learn/what-is-in-a-diagram#connection)** group of six lines: a plain arrow, a dotted arrow, a heavy arrow, a two-way arrow, a line with no arrow, and a red arrow. Dropping one writes a line 8 units long, centred under the drop.
 
