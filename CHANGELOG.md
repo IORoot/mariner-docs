@@ -5,6 +5,7 @@
 ### New features
 
 - Documents Text, words that lie on the diagram.
+- Adds a live Text example to the entity types, and documents the playground's SVG export and its layout for phones.
 - Adds Changelog pages for mariner.js and for this site.
 - Documents the Library's Languages and Providers panels, click to add and Nestable tiles.
 - Documents `render()` taking a Map, and `SectionGroup`.

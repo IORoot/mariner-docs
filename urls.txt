@@ -41,6 +41,7 @@
 /guides/use-the-playground#import-export-and-share
 /guides/use-the-playground#large-diagrams
 /guides/use-the-playground#moving-around
+/guides/use-the-playground#on-a-small-screen
 /guides/use-the-playground#opening-mariner
 /guides/use-the-playground#settings
 /guides/use-the-playground#share
@@ -441,6 +442,7 @@
 /syntax/entity-types#swift
 /syntax/entity-types#switch
 /syntax/entity-types#tablet
+/syntax/entity-types#text
 /syntax/entity-types#torus
 /syntax/entity-types#triangle
 /syntax/entity-types#tube

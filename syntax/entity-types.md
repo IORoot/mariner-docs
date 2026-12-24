@@ -379,6 +379,20 @@ cluster cluster "cluster"
 ```
 
 
+## Text
+
+[Text](/learn/what-is-in-a-diagram#text) is an object that is only words, for a heading over an area or a note beside something. The words are its label, in Markdown or HTML, and they lie flat at the diagram's angle.
+
+```mariner
+server db "Database"
+text note "**Nightly backup**\nKept for 30 days" [right-of: db]
+```
+
+- **Size**: the box is 16×6 units unless [`size`](/reference/block-language#size) is given, as `size: 20x8`. Words wrap to its width. Where they don't all fit, the last line that does ends in an ellipsis (…). A larger box doesn't make the letters larger: [`text-size`](/reference/block-language#text-size) does.
+- **Colour**: Text has no [colour roles](/learn/kinds-of-thing#colour-role), so `color` on it is an error. Use [`text-color`](/reference/block-language#text-color) for the words and [`text-bg`](/reference/block-language#text-bg) for a background, which it doesn't have otherwise.
+- **Position**: [`text-position`](/reference/block-language#text-position) and [`text-offset`](/reference/block-language#text-offset) do nothing to Text. They move a label about its object, and here the words are the object. Place it as you would any other node: see [Placement](/syntax/placement).
+
+
 ## Products, software and code
 
 These are written like any other type. The playground's [Library](/guides/use-the-playground#the-library) shows a picture of each. Software and most parts of code can [hold other nodes](/syntax/platforms#nestable-types).
