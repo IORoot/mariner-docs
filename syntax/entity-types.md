@@ -10,259 +10,259 @@ Objects stand on the ground. Most of the types here are for infrastructure, devi
 
 ### server
 
-```mariner animate zoom=2
+```mariner animate
 server server "server"
 ```
 
 ### vm
 
-```mariner zoom=2
+```mariner
 vm vm "vm"
 ```
 
 ### container
 
-```mariner zoom=2
+```mariner
 container container "container"
 ```
 
 ### function
 
-```mariner zoom=2
+```mariner
 function function "function"
 ```
 
 ### database
 
-```mariner zoom=2
+```mariner
 database database "database"
 ```
 
 ### cache
 
-```mariner zoom=2
+```mariner
 cache cache "cache"
 ```
 
 ### bucket
 
-```mariner zoom=2
+```mariner
 bucket bucket "bucket"
 ```
 
 ### queue
 
-```mariner zoom=2
+```mariner
 queue queue "queue"
 ```
 
 ### load-balancer
 
-```mariner zoom=2
+```mariner
 load-balancer loadbalancer "load-balancer"
 ```
 
 ### firewall
 
-```mariner zoom=2
+```mariner
 firewall firewall "firewall"
 ```
 
 ### router
 
-```mariner zoom=2
+```mariner
 router router "router"
 ```
 
 ### switch
 
-```mariner zoom=2
+```mariner
 switch switch "switch"
 ```
 
 ### gateway
 
-```mariner zoom=2
+```mariner
 gateway gateway "gateway"
 ```
 
 ### dns
 
-```mariner zoom=2
+```mariner
 dns dns "dns"
 ```
 
 ### cdn
 
-```mariner zoom=2
+```mariner
 cdn cdn "cdn"
 ```
 
 ### cloud
 
-```mariner zoom=2
+```mariner
 cloud cloud "cloud"
 ```
 
 ### user
 
-```mariner zoom=2
+```mariner
 user user "user"
 ```
 
 ### client
 
-```mariner zoom=2
+```mariner
 client client "client"
 ```
 
 ### laptop
 
-```mariner zoom=2
+```mariner
 laptop laptop "laptop"
 ```
 
 ### phone
 
-```mariner zoom=2
+```mariner
 phone phone "phone"
 ```
 
 ### nas
 
-```mariner zoom=2
+```mariner
 nas nas "nas"
 ```
 
 ### wifi-hotspot
 
-```mariner zoom=2
+```mariner
 wifi-hotspot wifihotspot "wifi-hotspot"
 ```
 
 ### camera
 
-```mariner zoom=2
+```mariner
 camera camera "camera"
 ```
 
 ### tv
 
-```mariner zoom=2
+```mariner
 tv tv "tv"
 ```
 
 ### tablet
 
-```mariner zoom=2
+```mariner
 tablet tablet "tablet"
 ```
 
 ### lightbulb
 
-```mariner zoom=2
+```mariner
 lightbulb lightbulb "lightbulb"
 ```
 
 ### power-strip
 
-```mariner zoom=2
+```mariner
 power-strip powerstrip "power-strip"
 ```
 
 ### speaker
 
-```mariner zoom=2
+```mariner
 speaker speaker "speaker"
 ```
 
 ### modem
 
-```mariner zoom=2
+```mariner
 modem modem "modem"
 ```
 
 ### access-point
 
-```mariner zoom=2
+```mariner
 access-point accesspoint "access-point"
 ```
 
 ### patch-panel
 
-```mariner zoom=2
+```mariner
 patch-panel patchpanel "patch-panel"
 ```
 
 ### ups
 
-```mariner zoom=2
+```mariner
 ups ups "ups"
 ```
 
 ### printer
 
-```mariner zoom=2
+```mariner
 printer printer "printer"
 ```
 
 ### cell-tower
 
-```mariner zoom=2
+```mariner
 cell-tower celltower "cell-tower"
 ```
 
 ### satellite-dish
 
-```mariner zoom=2
+```mariner
 satellite-dish satellitedish "satellite-dish"
 ```
 
 ### desk-phone
 
-```mariner zoom=2
+```mariner
 desk-phone deskphone "desk-phone"
 ```
 
 ### iot-hub
 
-```mariner zoom=2
+```mariner
 iot-hub iothub "iot-hub"
 ```
 
 ### games-console
 
-```mariner zoom=2
+```mariner
 games-console gamesconsole "games-console"
 ```
 
 ### printer-3d
 
-```mariner zoom=2
+```mariner
 printer-3d printer3d "printer-3d"
 ```
 
 ### laser-cutter
 
-```mariner zoom=2
+```mariner
 laser-cutter lasercutter "laser-cutter"
 ```
 
 ### vpn
 
-```mariner zoom=2
+```mariner
 vpn vpn "vpn"
 ```
 
 ### proxy
 
-```mariner zoom=2
+```mariner
 proxy proxy "proxy"
 ```
 
 ### tunnel
 
-```mariner zoom=2
+```mariner
 tunnel tunnel "tunnel"
 ```
 
@@ -273,67 +273,67 @@ Plain shapes are geometry with no meaning. They are useful for a diagram that is
 
 ### square
 
-```mariner zoom=2
+```mariner
 square square "square"
 ```
 
 ### rectangle
 
-```mariner zoom=2
+```mariner
 rectangle rectangle "rectangle"
 ```
 
 ### sphere
 
-```mariner zoom=2
+```mariner
 sphere sphere "sphere"
 ```
 
 ### triangle
 
-```mariner zoom=2
+```mariner
 triangle triangle "triangle"
 ```
 
 ### diamond
 
-```mariner zoom=2
+```mariner
 diamond diamond "diamond"
 ```
 
 ### torus
 
-```mariner zoom=2
+```mariner
 torus torus "torus"
 ```
 
 ### cylinder
 
-```mariner zoom=2
+```mariner
 cylinder cylinder "cylinder"
 ```
 
 ### tube
 
-```mariner zoom=2
+```mariner
 tube tube "tube"
 ```
 
 ### cone
 
-```mariner zoom=2
+```mariner
 cone cone "cone"
 ```
 
 ### pyramid
 
-```mariner zoom=2
+```mariner
 pyramid pyramid "pyramid"
 ```
 
 ### wedge
 
-```mariner zoom=2
+```mariner
 wedge wedge "wedge"
 ```
 
@@ -344,37 +344,37 @@ Platforms hold other nodes. See [Platforms](/syntax/platforms) for how nesting w
 
 ### zone
 
-```mariner zoom=2
+```mariner
 zone zone "zone"
 ```
 
 ### region
 
-```mariner zoom=2
+```mariner
 region region "region"
 ```
 
 ### vpc
 
-```mariner zoom=2
+```mariner
 vpc vpc "vpc"
 ```
 
 ### subnet
 
-```mariner zoom=2
+```mariner
 subnet subnet "subnet"
 ```
 
 ### rack
 
-```mariner zoom=2
+```mariner
 rack rack "rack"
 ```
 
 ### cluster
 
-```mariner zoom=2
+```mariner
 cluster cluster "cluster"
 ```
 

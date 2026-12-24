@@ -2,7 +2,7 @@
 
 The header is an optional first line of a block that sets how the whole diagram is drawn. It is written as `%%{ key: value, key: value }%%`, and it must come before any statement.
 
-```mariner animate zoom=2
+```mariner animate
 %%{ renderer: iso-pixel }%%
 server web "Web"
 database db "Orders"
@@ -15,7 +15,7 @@ web --> db
 ## Camera
 `camera` sets where the view is and how it looks. It is four numbers, `panX,panY,zoom,yaw`. A `zoom` of 1 is the default, and `yaw` turns the view in degrees. `zoom` must be above 0. A view can zoom in as far as 64, and out to 0.1. Two more numbers can follow, `pitch` and `roll`, which is how the playground saves a view tipped to the top or rolled:
 
-```mariner zoom=2
+```mariner
 %%{ camera: 2,1,1.5,45 }%%
 server a "A" [at: 0,0]
 server b "B" [at: 4,2]
@@ -29,7 +29,7 @@ a --> b
 
 `text-size`, `text-color`, `text-bg`, `text-font`, `text-padding`, `text-position` and `text-offset` set the labels of the whole diagram. Each one is the same as on a node, but applies to every node. See [Block language](/reference/block-language#text-size).
 
-```mariner zoom=2
+```mariner
 %%{ renderer: tech, text-size: 14, text-font: mono }%%
 server web "Web"
 database db "Orders"

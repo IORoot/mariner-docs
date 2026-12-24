@@ -2,7 +2,7 @@
 
 An icon is a small picture placed on an object. It is drawn on one of the object's faces. An icon is either a name the host has registered, or the path or URL of an image.
 
-```mariner animate zoom=2
+```mariner animate
 server web "Web" [icon: star on front]
 ```
 
@@ -10,17 +10,17 @@ server web "Web" [icon: star on front]
 
 Four faces can take an icon: `front`, `top`, `left` and `right`. An entity type can offer fewer, or name its own, and an icon on a face it does not have is an error. Write the face after the name:
 
-```mariner zoom=2
+```mariner
 server web "Web" [icon: lock on front]
 ```
 
-```mariner zoom=2
+```mariner
 server web "Web" [icon: bolt on top]
 ```
 
 Several icons can go on one node by repeating the `icon` attribute:
 
-```mariner zoom=2
+```mariner
 server web "Web" [icon: star on top, icon: lock on front]
 ```
 
@@ -28,7 +28,7 @@ server web "Web" [icon: star on top, icon: lock on front]
 
 Add `crisp` to an icon to draw it sharp:
 
-```mariner zoom=2
+```mariner
 server web "Web" [icon: cloud on top, crisp]
 ```
 

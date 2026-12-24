@@ -15,6 +15,7 @@
 ### Bug fixes
 
 - Corrects errors across the docs, and documents the types that were missing.
+- Fits every live diagram to its frame, whole and centred, on wide and narrow screens.
 
 ### Changes
 

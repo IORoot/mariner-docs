@@ -6,7 +6,7 @@ Placement is where a node goes on the ground. Placement attributes place a node 
 
 `at: x,y` puts a node on an exact point, in units:
 
-```mariner animate zoom=2
+```mariner animate
 server a "A" [at: 0,0]
 server b "B" [at: 4,2]
 ```
@@ -15,7 +15,7 @@ server b "B" [at: 4,2]
 
 `right-of`, `left-of`, `above` and `below` place a node beside the node named. The `gap` sets the space between them, in units, and defaults to 4:
 
-```mariner zoom=2
+```mariner
 server a "A"
 server b "B" [right-of: a]
 server c "C" [below: a, gap: 2]
@@ -27,7 +27,7 @@ server c "C" [below: a, gap: 2]
 
 `nudge: dx,dy` moves a node away from wherever its placement puts it, in units, without changing the placement:
 
-```mariner zoom=2
+```mariner
 server a "A"
 server b "B" [right-of: a, nudge: 3,0]
 ```
@@ -36,7 +36,7 @@ server b "B" [right-of: a, nudge: 3,0]
 
 `z` lifts a node above the ground, and `opacity` sets how solid it is:
 
-```mariner zoom=2
+```mariner
 server a "A"
 server b "B" [right-of: a, z: 2]
 ```
@@ -45,7 +45,7 @@ server b "B" [right-of: a, z: 2]
 
 `size` sets the width and depth of a platform, as shown in [Platforms](/syntax/platforms#size). `rotate` turns a node in degrees:
 
-```mariner zoom=2
+```mariner
 server a "A" [rotate: 90]
 ```
 

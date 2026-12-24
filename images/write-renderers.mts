@@ -48,7 +48,7 @@ for (const { renderer, name, source } of pictures) {
 ${looks[renderer]}
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="${src}" alt="Every object type in the ${renderer} renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">${escape(source)}</pre></div>
+<div class="mariner-live"><img class="mariner-picture" src="${src}" alt="Every object type in the ${renderer} renderer" loading="lazy"><pre class="mariner" data-height="800px">${escape(source)}</pre></div>
 </div>
 
 <a class="mariner-full-link" href="${src}" target="_blank" rel="noopener">Full-size picture</a>

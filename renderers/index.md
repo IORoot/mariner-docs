@@ -26,7 +26,7 @@ Four renderers were removed in mariner-js 0.4.1, and a diagram that names one no
 Voxel models in the palette's colours, with big outlined pixels and cables.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/73b1d9bdcafe99ca.png" alt="Every object type in the iso-pixel renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: iso-pixel }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/73b1d9bdcafe99ca.png" alt="Every object type in the iso-pixel renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: iso-pixel }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -90,7 +90,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 Rounded shapes at full resolution, lit, with soft shadows.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/20214de05219917d.png" alt="Every object type in the iso-lowpoly renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: iso-lowpoly }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/20214de05219917d.png" alt="Every object type in the iso-lowpoly renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: iso-lowpoly }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -154,7 +154,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 Ink line art with hatched shading, drawn in coloured pencil on paper.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/c337cfdbe2c4826c.png" alt="Every object type in the colour-pencil renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: colour-pencil }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/c337cfdbe2c4826c.png" alt="Every object type in the colour-pencil renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: colour-pencil }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -218,7 +218,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 A flat vector illustration with few colours, three tones and thin dark outlines.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/705f8a09f8d43247.png" alt="Every object type in the minimal renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: minimal }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/705f8a09f8d43247.png" alt="Every object type in the minimal renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: minimal }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -282,7 +282,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 Smooth, glossy white hardware on a pale board, lit softly with violet and blue light.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/0c166f793974063c.png" alt="Every object type in the tech renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: tech }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/0c166f793974063c.png" alt="Every object type in the tech renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: tech }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -346,7 +346,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 A hand-inked picture book: cottages on square tiles of land, between pale paths.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/69e779628766a08b.png" alt="Every object type in the storybook renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: storybook }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/69e779628766a08b.png" alt="Every object type in the storybook renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: storybook }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -410,7 +410,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 Hand-inked, chunky machines in flat cel colour, with lilac shadows.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/844df68e7334d7ac.png" alt="Every object type in the anime renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: anime }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/844df68e7334d7ac.png" alt="Every object type in the anime renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: anime }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -474,7 +474,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 A clean 3D-model look: warm greys and off-white, muted steel blue, no outlines, soft contact shadows.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/8c0a23bf979d398a.png" alt="Every object type in the clean renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: clean }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/8c0a23bf979d398a.png" alt="Every object type in the clean renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: clean }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -538,7 +538,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 Two colours only: a yellow world, lit hard, with dark marks for conveyors and cartons.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/067e6fbe4c0d0043.png" alt="Every object type in the duotone renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: duotone }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/067e6fbe4c0d0043.png" alt="Every object type in the duotone renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: duotone }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -602,7 +602,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 Crowded sci-fi machinery in teal and seafoam plating, cream casings and glowing screens, inked over slate.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/979914f16359d14e.png" alt="Every object type in the scifi renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: scifi }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/979914f16359d14e.png" alt="Every object type in the scifi renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: scifi }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -666,7 +666,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 A greenhouse habitat on white: rounded pods, portholes, turquoise water and soft leaves.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/9ef1acf1c1a63bb9.png" alt="Every object type in the biodome renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: biodome }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/9ef1acf1c1a63bb9.png" alt="Every object type in the biodome renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: biodome }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
@@ -730,7 +730,7 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 A technical diagram for real use: conventional symbols, light grey cases, one accent colour per category, and thin dark outlines.
 
 <div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/ca80bb43cb79fcc5.png" alt="Every object type in the standard renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: standard }%%
+<div class="mariner-live"><img class="mariner-picture" src="/diagrams/ca80bb43cb79fcc5.png" alt="Every object type in the standard renderer" loading="lazy"><pre class="mariner" data-height="800px">%%{ renderer: standard }%%
 server server "server" [at: 0,0]
 vm vm "vm" [at: 20,0]
 container container "container" [at: 40,0]
