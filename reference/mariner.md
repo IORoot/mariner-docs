@@ -6,7 +6,7 @@ Everything the `mariner` package exports. Each heading is one export, named as i
 
 ### render {#render}
 
-Draws Source into an element, which needs a size. It never rejects: if the diagram can't be drawn, the element shows an error box and the result is `undefined`. Use [`parse`](#parse) to get the error itself. See [Source](/learn/from-text-to-picture#source) in Learn.
+Draws a diagram into an element, which needs a size. Give it the Source, or a Map from [`parse`](#parse), which is drawn as it is and not laid out again. It never rejects: if the diagram can't be drawn, the element shows an error box and the result is `undefined`. Use [`parse`](#parse) to get the error itself. See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-2
 import { render } from "mariner-js";
@@ -120,16 +120,6 @@ The default theme of the lowpoly renderer. See [Theme](/learn/kinds-of-thing#the
 import { navy, type Theme } from "mariner-js";
 
 const theme: Theme = navy;
-```
-
-### gameboy {#gameboy}
-
-A theme of the original Game Boy's four greens, for the pixel renderer. See [Theme](/learn/kinds-of-thing#theme) in Learn.
-
-```ts
-import { gameboy, type Theme } from "mariner-js";
-
-const theme: Theme = gameboy;
 ```
 
 ### pico8 {#pico8}
@@ -395,7 +385,7 @@ const names = librarySections().map((section) => section.name);
 
 ### LibrarySection {#LibrarySection}
 
-One section of the entity library: its `name` and the `types` in it, which may be none. [`librarySections`](#librarySections) returns them. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+One section of the entity library: its `name`, the `types` in it, which may be none, and the [`group`](#SectionGroup) it is listed inside, if any. [`librarySections`](#librarySections) returns them. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
 import type { LibrarySection } from "mariner-js";
@@ -411,6 +401,16 @@ The name of a section of the entity library, such as `Standard`, `AWS` or `Templ
 import type { SectionName } from "mariner-js";
 
 const section: SectionName = "AWS";
+```
+
+### SectionGroup {#SectionGroup}
+
+A panel that holds other sections: `Languages`, which has one for each programming language, or `Providers`, which has the cloud providers. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+
+```ts
+import type { SectionGroup } from "mariner-js";
+
+const group: SectionGroup = "Providers";
 ```
 
 ## Icons

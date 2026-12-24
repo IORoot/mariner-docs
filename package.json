@@ -15,7 +15,7 @@
     "shot": "node images/shot.ts"
   },
   "dependencies": {
-    "mariner-js": "^0.4.0",
+    "mariner-js": "^0.4.1",
     "vitepress": "1.6.4"
   },
   "devDependencies": {

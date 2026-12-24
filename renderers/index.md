@@ -4,21 +4,19 @@ A renderer is the look a diagram is drawn in. It is chosen by the header line, `
 
 Each diagram below draws every object type in one renderer, so the looks can be compared at a glance. Each one is drawn when it scrolls into view. Its full-size picture is linked under it.
 
+Four renderers were removed in mariner-js 0.4.1, and a diagram that names one now shows `Unknown renderer`. Name another in its place: `colour-pencil` for `sketch`, `duotone` for `cobalt`, `iso-pixel` for `gameboy`, or any you like for `specimen`.
+
 ## The renderers
 
 - [iso-pixel](#iso-pixel)
-- [gameboy](#gameboy)
 - [iso-lowpoly](#iso-lowpoly)
-- [sketch](#sketch)
 - [colour-pencil](#colour-pencil)
 - [minimal](#minimal)
 - [tech](#tech)
 - [storybook](#storybook)
-- [specimen](#specimen)
 - [anime](#anime)
 - [clean](#clean)
 - [duotone](#duotone)
-- [cobalt](#cobalt)
 - [scifi](#scifi)
 - [biodome](#biodome)
 - [standard](#standard)
@@ -87,73 +85,9 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 
 <a class="mariner-full-link" href="/diagrams/73b1d9bdcafe99ca.png" target="_blank" rel="noopener">Full-size picture</a>
 
-## gameboy
-
-The iso-pixel models in the four greens of an original Game Boy screen.
-
-<div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/916745bca9a2cf43.png" alt="Every object type in the gameboy renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: gameboy }%%
-server server "server" [at: 0,0]
-vm vm "vm" [at: 20,0]
-container container "container" [at: 40,0]
-function function "function" [at: 60,0]
-database database "database" [at: 80,0]
-cache cache "cache" [at: 100,0]
-bucket bucket "bucket" [at: 120,0]
-queue queue "queue" [at: 140,0]
-load-balancer load-balancer "load-balancer" [at: 160,0]
-firewall firewall "firewall" [at: 0,20]
-router router "router" [at: 20,20]
-switch switch "switch" [at: 40,20]
-gateway gateway "gateway" [at: 60,20]
-dns dns "dns" [at: 80,20]
-cdn cdn "cdn" [at: 100,20]
-cloud cloud "cloud" [at: 120,20]
-user user "user" [at: 140,20]
-client client "client" [at: 160,20]
-laptop laptop "laptop" [at: 0,40]
-phone phone "phone" [at: 20,40]
-nas nas "nas" [at: 40,40]
-wifi-hotspot wifi-hotspot "wifi-hotspot" [at: 60,40]
-camera camera "camera" [at: 80,40]
-tv tv "tv" [at: 100,40]
-tablet tablet "tablet" [at: 120,40]
-lightbulb lightbulb "lightbulb" [at: 140,40]
-power-strip power-strip "power-strip" [at: 160,40]
-speaker speaker "speaker" [at: 0,60]
-modem modem "modem" [at: 20,60]
-access-point access-point "access-point" [at: 40,60]
-patch-panel patch-panel "patch-panel" [at: 60,60]
-ups ups "ups" [at: 80,60]
-printer printer "printer" [at: 100,60]
-cell-tower cell-tower "cell-tower" [at: 120,60]
-satellite-dish satellite-dish "satellite-dish" [at: 140,60]
-desk-phone desk-phone "desk-phone" [at: 160,60]
-iot-hub iot-hub "iot-hub" [at: 0,80]
-games-console games-console "games-console" [at: 20,80]
-printer-3d printer-3d "printer-3d" [at: 40,80]
-laser-cutter laser-cutter "laser-cutter" [at: 60,80]
-vpn vpn "vpn" [at: 80,80]
-proxy proxy "proxy" [at: 100,80]
-tunnel tunnel "tunnel" [at: 120,80]
-square square "square" [at: 140,80]
-rectangle rectangle "rectangle" [at: 160,80]
-sphere sphere "sphere" [at: 0,100]
-triangle triangle "triangle" [at: 20,100]
-diamond diamond "diamond" [at: 40,100]
-torus torus "torus" [at: 60,100]
-cylinder cylinder "cylinder" [at: 80,100]
-tube tube "tube" [at: 100,100]
-cone cone "cone" [at: 120,100]
-pyramid pyramid "pyramid" [at: 140,100]
-wedge wedge "wedge" [at: 160,100]</pre></div>
-</div>
-
-<a class="mariner-full-link" href="/diagrams/916745bca9a2cf43.png" target="_blank" rel="noopener">Full-size picture</a>
-
 ## iso-lowpoly
 
-Rounded shapes at full resolution, lit, with soft shadows. This is the look when a header names none.
+Rounded shapes at full resolution, lit, with soft shadows.
 
 <div class="mariner-example" v-pre>
 <div class="mariner-live"><img class="mariner-picture" src="/diagrams/20214de05219917d.png" alt="Every object type in the iso-lowpoly renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: iso-lowpoly }%%
@@ -215,73 +149,9 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 
 <a class="mariner-full-link" href="/diagrams/20214de05219917d.png" target="_blank" rel="noopener">Full-size picture</a>
 
-## sketch
-
-Black-and-white ink line art with hatched shading, as if drawn with a pen on paper.
-
-<div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/a1ba2a6d5847091e.png" alt="Every object type in the sketch renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: sketch }%%
-server server "server" [at: 0,0]
-vm vm "vm" [at: 20,0]
-container container "container" [at: 40,0]
-function function "function" [at: 60,0]
-database database "database" [at: 80,0]
-cache cache "cache" [at: 100,0]
-bucket bucket "bucket" [at: 120,0]
-queue queue "queue" [at: 140,0]
-load-balancer load-balancer "load-balancer" [at: 160,0]
-firewall firewall "firewall" [at: 0,20]
-router router "router" [at: 20,20]
-switch switch "switch" [at: 40,20]
-gateway gateway "gateway" [at: 60,20]
-dns dns "dns" [at: 80,20]
-cdn cdn "cdn" [at: 100,20]
-cloud cloud "cloud" [at: 120,20]
-user user "user" [at: 140,20]
-client client "client" [at: 160,20]
-laptop laptop "laptop" [at: 0,40]
-phone phone "phone" [at: 20,40]
-nas nas "nas" [at: 40,40]
-wifi-hotspot wifi-hotspot "wifi-hotspot" [at: 60,40]
-camera camera "camera" [at: 80,40]
-tv tv "tv" [at: 100,40]
-tablet tablet "tablet" [at: 120,40]
-lightbulb lightbulb "lightbulb" [at: 140,40]
-power-strip power-strip "power-strip" [at: 160,40]
-speaker speaker "speaker" [at: 0,60]
-modem modem "modem" [at: 20,60]
-access-point access-point "access-point" [at: 40,60]
-patch-panel patch-panel "patch-panel" [at: 60,60]
-ups ups "ups" [at: 80,60]
-printer printer "printer" [at: 100,60]
-cell-tower cell-tower "cell-tower" [at: 120,60]
-satellite-dish satellite-dish "satellite-dish" [at: 140,60]
-desk-phone desk-phone "desk-phone" [at: 160,60]
-iot-hub iot-hub "iot-hub" [at: 0,80]
-games-console games-console "games-console" [at: 20,80]
-printer-3d printer-3d "printer-3d" [at: 40,80]
-laser-cutter laser-cutter "laser-cutter" [at: 60,80]
-vpn vpn "vpn" [at: 80,80]
-proxy proxy "proxy" [at: 100,80]
-tunnel tunnel "tunnel" [at: 120,80]
-square square "square" [at: 140,80]
-rectangle rectangle "rectangle" [at: 160,80]
-sphere sphere "sphere" [at: 0,100]
-triangle triangle "triangle" [at: 20,100]
-diamond diamond "diamond" [at: 40,100]
-torus torus "torus" [at: 60,100]
-cylinder cylinder "cylinder" [at: 80,100]
-tube tube "tube" [at: 100,100]
-cone cone "cone" [at: 120,100]
-pyramid pyramid "pyramid" [at: 140,100]
-wedge wedge "wedge" [at: 160,100]</pre></div>
-</div>
-
-<a class="mariner-full-link" href="/diagrams/a1ba2a6d5847091e.png" target="_blank" rel="noopener">Full-size picture</a>
-
 ## colour-pencil
 
-The same hand as sketch, drawn in coloured pencil on paper.
+Ink line art with hatched shading, drawn in coloured pencil on paper.
 
 <div class="mariner-example" v-pre>
 <div class="mariner-live"><img class="mariner-picture" src="/diagrams/c337cfdbe2c4826c.png" alt="Every object type in the colour-pencil renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: colour-pencil }%%
@@ -535,70 +405,6 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 
 <a class="mariner-full-link" href="/diagrams/69e779628766a08b.png" target="_blank" rel="noopener">Full-size picture</a>
 
-## specimen
-
-Fine pencil on white, each object a specimen under glass on a shaded plinth.
-
-<div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/2e5dadc3cbe2717f.png" alt="Every object type in the specimen renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: specimen }%%
-server server "server" [at: 0,0]
-vm vm "vm" [at: 20,0]
-container container "container" [at: 40,0]
-function function "function" [at: 60,0]
-database database "database" [at: 80,0]
-cache cache "cache" [at: 100,0]
-bucket bucket "bucket" [at: 120,0]
-queue queue "queue" [at: 140,0]
-load-balancer load-balancer "load-balancer" [at: 160,0]
-firewall firewall "firewall" [at: 0,20]
-router router "router" [at: 20,20]
-switch switch "switch" [at: 40,20]
-gateway gateway "gateway" [at: 60,20]
-dns dns "dns" [at: 80,20]
-cdn cdn "cdn" [at: 100,20]
-cloud cloud "cloud" [at: 120,20]
-user user "user" [at: 140,20]
-client client "client" [at: 160,20]
-laptop laptop "laptop" [at: 0,40]
-phone phone "phone" [at: 20,40]
-nas nas "nas" [at: 40,40]
-wifi-hotspot wifi-hotspot "wifi-hotspot" [at: 60,40]
-camera camera "camera" [at: 80,40]
-tv tv "tv" [at: 100,40]
-tablet tablet "tablet" [at: 120,40]
-lightbulb lightbulb "lightbulb" [at: 140,40]
-power-strip power-strip "power-strip" [at: 160,40]
-speaker speaker "speaker" [at: 0,60]
-modem modem "modem" [at: 20,60]
-access-point access-point "access-point" [at: 40,60]
-patch-panel patch-panel "patch-panel" [at: 60,60]
-ups ups "ups" [at: 80,60]
-printer printer "printer" [at: 100,60]
-cell-tower cell-tower "cell-tower" [at: 120,60]
-satellite-dish satellite-dish "satellite-dish" [at: 140,60]
-desk-phone desk-phone "desk-phone" [at: 160,60]
-iot-hub iot-hub "iot-hub" [at: 0,80]
-games-console games-console "games-console" [at: 20,80]
-printer-3d printer-3d "printer-3d" [at: 40,80]
-laser-cutter laser-cutter "laser-cutter" [at: 60,80]
-vpn vpn "vpn" [at: 80,80]
-proxy proxy "proxy" [at: 100,80]
-tunnel tunnel "tunnel" [at: 120,80]
-square square "square" [at: 140,80]
-rectangle rectangle "rectangle" [at: 160,80]
-sphere sphere "sphere" [at: 0,100]
-triangle triangle "triangle" [at: 20,100]
-diamond diamond "diamond" [at: 40,100]
-torus torus "torus" [at: 60,100]
-cylinder cylinder "cylinder" [at: 80,100]
-tube tube "tube" [at: 100,100]
-cone cone "cone" [at: 120,100]
-pyramid pyramid "pyramid" [at: 140,100]
-wedge wedge "wedge" [at: 160,100]</pre></div>
-</div>
-
-<a class="mariner-full-link" href="/diagrams/2e5dadc3cbe2717f.png" target="_blank" rel="noopener">Full-size picture</a>
-
 ## anime
 
 Hand-inked, chunky machines in flat cel colour, with lilac shadows.
@@ -790,70 +596,6 @@ wedge wedge "wedge" [at: 160,100]</pre></div>
 </div>
 
 <a class="mariner-full-link" href="/diagrams/067e6fbe4c0d0043.png" target="_blank" rel="noopener">Full-size picture</a>
-
-## cobalt
-
-The duotone look in blue: a blue world, with white marks and orange highlights.
-
-<div class="mariner-example" v-pre>
-<div class="mariner-live"><img class="mariner-picture" src="/diagrams/cf7858f3520c7bfa.png" alt="Every object type in the cobalt renderer" loading="lazy"><pre class="mariner" data-height="800px" data-zoom="0.85">%%{ renderer: cobalt }%%
-server server "server" [at: 0,0]
-vm vm "vm" [at: 20,0]
-container container "container" [at: 40,0]
-function function "function" [at: 60,0]
-database database "database" [at: 80,0]
-cache cache "cache" [at: 100,0]
-bucket bucket "bucket" [at: 120,0]
-queue queue "queue" [at: 140,0]
-load-balancer load-balancer "load-balancer" [at: 160,0]
-firewall firewall "firewall" [at: 0,20]
-router router "router" [at: 20,20]
-switch switch "switch" [at: 40,20]
-gateway gateway "gateway" [at: 60,20]
-dns dns "dns" [at: 80,20]
-cdn cdn "cdn" [at: 100,20]
-cloud cloud "cloud" [at: 120,20]
-user user "user" [at: 140,20]
-client client "client" [at: 160,20]
-laptop laptop "laptop" [at: 0,40]
-phone phone "phone" [at: 20,40]
-nas nas "nas" [at: 40,40]
-wifi-hotspot wifi-hotspot "wifi-hotspot" [at: 60,40]
-camera camera "camera" [at: 80,40]
-tv tv "tv" [at: 100,40]
-tablet tablet "tablet" [at: 120,40]
-lightbulb lightbulb "lightbulb" [at: 140,40]
-power-strip power-strip "power-strip" [at: 160,40]
-speaker speaker "speaker" [at: 0,60]
-modem modem "modem" [at: 20,60]
-access-point access-point "access-point" [at: 40,60]
-patch-panel patch-panel "patch-panel" [at: 60,60]
-ups ups "ups" [at: 80,60]
-printer printer "printer" [at: 100,60]
-cell-tower cell-tower "cell-tower" [at: 120,60]
-satellite-dish satellite-dish "satellite-dish" [at: 140,60]
-desk-phone desk-phone "desk-phone" [at: 160,60]
-iot-hub iot-hub "iot-hub" [at: 0,80]
-games-console games-console "games-console" [at: 20,80]
-printer-3d printer-3d "printer-3d" [at: 40,80]
-laser-cutter laser-cutter "laser-cutter" [at: 60,80]
-vpn vpn "vpn" [at: 80,80]
-proxy proxy "proxy" [at: 100,80]
-tunnel tunnel "tunnel" [at: 120,80]
-square square "square" [at: 140,80]
-rectangle rectangle "rectangle" [at: 160,80]
-sphere sphere "sphere" [at: 0,100]
-triangle triangle "triangle" [at: 20,100]
-diamond diamond "diamond" [at: 40,100]
-torus torus "torus" [at: 60,100]
-cylinder cylinder "cylinder" [at: 80,100]
-tube tube "tube" [at: 100,100]
-cone cone "cone" [at: 120,100]
-pyramid pyramid "pyramid" [at: 140,100]
-wedge wedge "wedge" [at: 160,100]</pre></div>
-</div>
-
-<a class="mariner-full-link" href="/diagrams/cf7858f3520c7bfa.png" target="_blank" rel="noopener">Full-size picture</a>
 
 ## scifi
 

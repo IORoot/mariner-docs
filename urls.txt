@@ -250,6 +250,7 @@
 /reference/mariner#Point
 /reference/mariner#RenderOptions
 /reference/mariner#RunOptions
+/reference/mariner#SectionGroup
 /reference/mariner#SectionName
 /reference/mariner#SharedLookKey
 /reference/mariner#THICKNESS_WORDS
@@ -278,7 +279,6 @@
 /reference/mariner#extendTheme
 /reference/mariner#fontChoices
 /reference/mariner#fontMenu
-/reference/mariner#gameboy
 /reference/mariner#getEntityType
 /reference/mariner#iconNames
 /reference/mariner#icons
@@ -326,17 +326,13 @@
 /renderers#anime
 /renderers#biodome
 /renderers#clean
-/renderers#cobalt
 /renderers#colour-pencil
 /renderers#duotone
-/renderers#gameboy
 /renderers#iso-lowpoly
 /renderers#iso-pixel
 /renderers#minimal
 /renderers#renderers
 /renderers#scifi
-/renderers#sketch
-/renderers#specimen
 /renderers#standard
 /renderers#storybook
 /renderers#tech
