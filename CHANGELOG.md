@@ -4,15 +4,21 @@
 
 ### New features
 
+- Puts a play button on every live diagram: it types the code from the beginning and stops at the finished diagram.
 - Documents Text, words that lie on the diagram.
+- Adds a live Text example to the entity types, and documents the playground's SVG export and its layout for phones.
 - Adds Changelog pages for mariner.js and for this site.
 - Documents the Library's Languages and Providers panels, click to add and Nestable tiles.
 - Documents `render()` taking a Map, and `SectionGroup`.
 - Documents the playground's Import, Export and Share, and adds Picture and Share link to Learn.
+- Moves to mariner-js 0.4.2, and documents saving a picture from code with `exportPng()`.
 
 ### Bug fixes
 
 - Corrects errors across the docs, and documents the types that were missing.
+- Fits every live diagram to its frame, whole and centred, on wide and narrow screens.
+- Stops pages moving as their diagrams load, so that a link to a heading lands on it, and matches each still picture to its live diagram.
+- Redraws the Renderers gallery pictures so they match the live diagrams.
 
 ### Changes
 

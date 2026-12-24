@@ -10,6 +10,8 @@ The site installs the library from npm as `mariner-js`. Three checks also read s
 pnpm install
 pnpm docs:build     # pictures, site, all six checks, and the quick starts
 pnpm check          # the checks alone, against the built site
+pnpm check:diagrams # build, then check that every live diagram fits its frame (needs Chrome)
+pnpm check:stills   # build, then check that every picture matches the live diagram that replaces it (needs Chrome)
 pnpm images         # draw any missing diagram pictures (needs Chrome)
 pnpm dev            # local preview
 ```
@@ -21,5 +23,5 @@ pnpm dev            # local preview
 - `index.md`, `learn/`, `guides/`, `reference/`, `quick-start/`: the pages.
 - `quick-starts/`: one runnable project per way of using the library.
 - `checks/`: the six checks that keep the docs true to the source.
-- `images/`: draws the diagram pictures into `public/diagrams/`, which are committed.
+- `images/`: draws the diagram pictures into `public/diagrams/`, which are committed, and checks the live diagrams.
 - `docs/superpowers/`: the spec and plans for the site. Not built into it.

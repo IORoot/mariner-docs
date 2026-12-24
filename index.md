@@ -17,7 +17,7 @@ hero:
 
 This diagram is drawn from the text below, in the `clean` renderer. Nothing in it was placed by hand: the layout comes from the statements, and the picture changes when the text does.
 
-<p class="control-hint"><kbd>Drag</kbd> to pan, <kbd>⌘</kbd> <kbd>drag</kbd> to orbit, <kbd>Ctrl</kbd> <kbd>drag</kbd> up or down to roll, and <kbd>scroll</kbd> to zoom. Re-centre view puts it back.</p>
+<p class="control-hint"><kbd>Drag</kbd> to pan, <kbd>⌘</kbd> <kbd>drag</kbd> to orbit, <kbd>Ctrl</kbd> <kbd>drag</kbd> up or down to roll, and <kbd>scroll</kbd> to zoom. <strong>Reset view</strong> goes back to the starting angle.</p>
 
 ```mariner height=640px
 %%{ renderer: clean }%%

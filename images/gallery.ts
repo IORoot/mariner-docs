@@ -1,11 +1,11 @@
 /**
  * The Renderers page's pictures: each renderer draws every object type, laid out on a grid, as one
- * large picture. The page shows only the pictures, so their Source lives here and the build draws them.
+ * picture in the live column's frame. The page shows only the pictures, so their Source lives here and the build draws them.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { rendererNames } from "mariner-js";
-import { pictureName } from "../.vitepress/diagrams.ts";
+import { GALLERY_FRAME, pictureName } from "../.vitepress/diagrams.ts";
 import { SITE } from "../checks/lib.ts";
 
 const COLUMNS = 9;
@@ -37,5 +37,5 @@ export const gallerySource = (renderer: string): string =>
 export const galleryPictures = (): { renderer: string; name: string; source: string }[] =>
   rendererNames().map((renderer) => {
     const source = gallerySource(renderer);
-    return { renderer, name: pictureName(source, true), source };
+    return { renderer, name: pictureName(source, GALLERY_FRAME), source };
   });

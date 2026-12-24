@@ -92,13 +92,45 @@
   display: none;
 }
 
+/* The picture is as tall as the live diagram's frame, so it shrinks to fit a narrow one. On a wide page it
+   stays full size, and loses only spare room at its sides where the column is not at its widest. */
+.mariner-live .mariner-picture {
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .mariner-live > .mariner-picture {
+    object-fit: none;
+  }
+}
+
 .mariner-live.is-live > .mariner-picture,
 .mariner-live.is-live > a.mariner-full {
   display: none;
 }
 
 .mariner-live .mariner {
+  position: relative;
   width: 100%;
+}
+
+/* Until it is drawn it lies unseen over its picture, where it has the size it will be shown at. */
+.mariner-live:not(.is-live) .mariner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+/* The theme's paragraphs are taller than a diagram's words, which would then not fit their box. */
+.vp-doc [data-mariner="label"] p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* The theme's bold is lighter, and so narrower, than in a diagram's picture. */
+.vp-doc [data-mariner="label"] strong {
+  font-weight: bold;
 }
 
 /* The playground is the one link in the top bar that opens an app rather than a page: its text and icon take the
@@ -230,16 +262,30 @@
   vertical-align: 1px;
 }
 
-/* An animated example: the caret that follows the typing, and the button that pauses it. */
+/* The button that types a live example out, and the caret that follows the typing. */
 .mariner-example .language-mariner-source {
   position: relative;
 }
 
+/* The button has a column to itself, so that it never covers code. In a panel of one line the copy button is beside it. */
+.vp-doc .mariner-example:has(.mariner-live) .language-mariner-source {
+  padding-right: 56px;
+}
+
+.vp-doc .mariner-example:has(.mariner-live) .language-mariner-source > button.copy {
+  right: 56px;
+}
+
+.mariner-untyped {
+  visibility: hidden;
+}
+
+/* Out of the flow, so that it moves no code. */
 .mariner-caret {
-  display: inline-block;
+  position: absolute;
   width: 2px;
   height: 1.15em;
-  margin-left: 1px;
+  margin: 3px 0 0 1px;
   background: var(--vp-c-brand-1);
   vertical-align: text-bottom;
   animation: mariner-caret-blink 1s steps(1) infinite;
@@ -251,7 +297,7 @@
   }
 }
 
-.mariner-pause {
+.mariner-play {
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -272,12 +318,12 @@
     border-color 0.2s;
 }
 
-.mariner-pause:hover {
+.mariner-play:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
 
-.mariner-pause svg {
+.mariner-play svg {
   width: 16px;
   height: 16px;
 }
