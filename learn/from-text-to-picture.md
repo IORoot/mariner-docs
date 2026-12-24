@@ -1,6 +1,6 @@
 # From text to picture
 
-Five ideas take the text of a diagram to the picture on the screen, and keep that text for later.
+Seven ideas take the text of a diagram to the picture on the screen, keep that text for later, and hand it to other people.
 
 ## Source {#source}
 
@@ -21,3 +21,11 @@ The measure of every position and size in a Map. A Unit is always a whole number
 ## Saved diagram {#saved-diagram}
 
 A diagram the playground keeps in the browser: its Source, a name, the Renderer picked for it, a picture, and when it was made and last edited. The name and Renderer sit beside the Source, not in it. See [Use the playground](/guides/use-the-playground#opening-mariner).
+
+## Picture {#picture}
+
+An image file of a diagram, such as a PNG or a PDF: the whole of it, or what is on screen. Handles and other marks of editing are left out. See [Export](/guides/use-the-playground#export).
+
+## Share link {#share-link}
+
+An address that holds a diagram's Source, name and Renderer. All of it comes after the `#`, so no server sees it. Whoever opens the link gets a copy of their own. See [Share](/guides/use-the-playground#share).

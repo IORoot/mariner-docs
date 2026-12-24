@@ -35,11 +35,15 @@
 /guides/use-the-playground#an-ai-in-the-tab
 /guides/use-the-playground#changing-what-is-selected
 /guides/use-the-playground#drawing-connections
+/guides/use-the-playground#export
 /guides/use-the-playground#icons
+/guides/use-the-playground#import
+/guides/use-the-playground#import-export-and-share
 /guides/use-the-playground#large-diagrams
 /guides/use-the-playground#moving-around
 /guides/use-the-playground#opening-mariner
 /guides/use-the-playground#settings
+/guides/use-the-playground#share
 /guides/use-the-playground#the-infra-tab
 /guides/use-the-playground#the-library
 /guides/use-the-playground#the-sidebar
@@ -51,8 +55,10 @@
 /learn/from-text-to-picture
 /learn/from-text-to-picture#from-text-to-picture
 /learn/from-text-to-picture#map
+/learn/from-text-to-picture#picture
 /learn/from-text-to-picture#renderer
 /learn/from-text-to-picture#saved-diagram
+/learn/from-text-to-picture#share-link
 /learn/from-text-to-picture#source
 /learn/from-text-to-picture#unit
 /learn/kinds-of-thing

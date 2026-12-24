@@ -10,7 +10,7 @@ A diagram is saved in this browser as you edit it. A new diagram, a template and
 
 ## The sidebar
 
-The sidebar has five tabs, and a button at its edge folds it away.
+The sidebar has five tabs, with [Import, Export and Share](#import-export-and-share) under them, and a button at its edge folds it away.
 
 | Tab      | What it holds                                                                                                |
 | -------- | ------------------------------------------------------------------------------------------------------------ |
@@ -99,9 +99,38 @@ The Infra tab is two tables: the nodes, then the connections. Each row starts wi
 
 The table scrolls both ways. The header stays in view, and so do the picture and id when the sidebar is wide enough to show other columns beside them. The browser remembers the columns and the sort.
 
+## Import, export and share
+
+Three icons at the bottom of the sidebar, on every tab.
+
+### Import
+
+Takes `.mariner` files, and Markdown files whose `mariner` blocks each become a diagram.
+
+### Export
+
+Opens a window with two tabs. **[Picture](/learn/from-text-to-picture#picture)** previews what you will get, and saves it as:
+
+| Format | Good for                                                       |
+| ------ | -------------------------------------------------------------- |
+| PNG    | An exact copy.                                                 |
+| JPEG   | A small file that opens anywhere.                              |
+| WebP   | A smaller file for a web page. Some browsers can't make one.   |
+| PDF    | Printing. One page, the shape of the diagram, holding a JPEG.  |
+
+- **Area** is the whole diagram, from the angle you are looking at it, or just what is on screen.
+- **Size** is 1×, 2× or 4×. Sizes your browser can't draw are switched off.
+- **Quality** trades looks for a smaller file, in every format but PNG.
+
+**Code** saves this diagram as a `.mariner` file, or all your diagrams as one Markdown file, which Import can restore.
+
+### Share
+
+Copies a [share link](/learn/from-text-to-picture#share-link) to the diagram as it is now. Whoever opens it gets their own copy to edit, with the same name and look. The link can't be changed or taken back once sent, and your later edits don't reach it. The background is a setting of your browser, so it isn't in the link.
+
 ## Settings
 
-- **Diagrams** lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete. **Import** takes `.mariner` files, and Markdown files whose `mariner` blocks each become a diagram. **Export** saves the open diagram as a `.mariner` file. **Export all** saves every diagram as one Markdown file, which Import can restore. **Export PNG** saves a picture of the diagram as it is on screen.
+- **Diagrams** lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete.
 - **Config** holds the performance panel, animation, [re-layout](/learn/looking-and-changing#re-layout) and the connection drawing settings above.
 - **Background** sets the colour behind the diagram or a ground texture: grass, fields, sand, forest, snow or tarmac. A grid of lines, dots, crosses or triangles can go on top. These are the [`Backdrop`](/reference/mariner#Backdrop) options.
 - **MCP**, only under [`pnpm dev`](/guides/run-the-playground), starts and stops the [MCP server](/agents/connect-over-mcp), changes its port, and shows, copies or replaces its token.
