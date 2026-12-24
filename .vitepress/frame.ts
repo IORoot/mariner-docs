@@ -164,6 +164,26 @@ export const lookAt = (view: View, element: HTMLElement, { x, y, zoom }: Framing
   view.setCamera({ panX: pan.x, panY: pan.y, zoom, yaw: 0 });
 };
 
+type Px = { readonly x: number; readonly y: number };
+
+/** Draws another Map and leaves the camera where it is over the ground, wherever the reader has put it. */
+export const setMapStill = (view: View, map: MarinerMap): void => {
+  const before = view.project(0, 0);
+  view.setMap(map);
+  const [at, east, south] = [view.project(0, 0), view.project(1, 0), view.project(0, 1)];
+  if (!before || !at || !east || !south) return;
+  // How far the ground has slid on screen, then in units along each of its axes.
+  const [a, b, slid] = [east, south, before].map(({ x, y }) => ({ x: x - at.x, y: y - at.y })) as [Px, Px, Px];
+  const area = a.x * b.y - a.y * b.x;
+  if (!area) return;
+  const camera = view.getViewState().camera;
+  view.setCamera({
+    ...camera,
+    panX: camera.panX - (slid.x * b.y - slid.y * b.x) / area,
+    panY: camera.panY - (a.x * slid.y - a.y * slid.x) / area,
+  });
+};
+
 /** A label's size in px, near enough: its text is measured by its length, as it is set in one line per line of text. */
 const labelSize = (text: string, look: LabelLook, standard: boolean) => {
   const px = look.size ?? (standard ? 12 : 11);

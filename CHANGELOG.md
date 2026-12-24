@@ -10,6 +10,7 @@
 - Adds quick starts for React and Next.js, Astro, and Docusaurus.
 - Adds a page of every playground template, each with a link that opens it.
 - Adds guides to drawing a database, speeding up large diagrams, making diagrams accessible, and fixing a problem.
+- Puts a play button on every live diagram: it types the code from the beginning and stops at the finished diagram.
 - Documents Text, words that lie on the diagram.
 - Adds a live Text example to the entity types, and documents the playground's SVG export and its layout for phones.
 - Adds Changelog pages for mariner.js and for this site.

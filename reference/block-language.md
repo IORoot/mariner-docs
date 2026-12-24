@@ -371,7 +371,7 @@ server web "Web"
 The starting camera, as `panX,panY,zoom,yaw`, with `pitch,roll` after them if the view is tipped or rolled. `zoom` must be above 0. A view can zoom in as far as 64. See [`Camera`](/reference/mariner#Camera). See [Camera](/learn/looking-and-changing#camera) in Learn.
 
 ```mariner
-%%{ camera: 1,2,3,45 }%%
+%%{ camera: -5,-2,2,20 }%%
 server web "Web"
 ```
 

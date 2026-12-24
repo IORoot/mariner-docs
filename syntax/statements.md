@@ -6,7 +6,7 @@ A `mariner` block is a list of statements, one to a line. A statement is a node,
 
 A node is written as its entity type, its id and an optional label in quotes:
 
-```mariner animate
+```mariner
 server web "Web"
 database db "Orders"
 ```

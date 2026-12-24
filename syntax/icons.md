@@ -2,7 +2,7 @@
 
 An icon is a small picture placed on an object. It is drawn on one of the object's faces. An icon is either a name the host has registered, or the path or URL of an image.
 
-```mariner animate
+```mariner
 server web "Web" [icon: star on front]
 ```
 

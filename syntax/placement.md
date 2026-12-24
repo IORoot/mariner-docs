@@ -6,9 +6,9 @@ Placement is where a node goes on the ground. Placement attributes place a node 
 
 `at: x,y` puts a node on an exact point, in units:
 
-```mariner animate
+```mariner
 server a "A" [at: 0,0]
-server b "B" [at: 4,2]
+server b "B" [at: 12,4]
 ```
 
 ## Relative to another node

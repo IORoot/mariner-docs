@@ -127,7 +127,7 @@ const pages = filesUnder(DIST, [".html"])
 if (!pages.length) throw new Error(existsSync(DIST) ? "no such page has a live diagram" : "build the site first");
 
 const started = performance.now();
-const server = await serve({ root: SITE, port: Number(process.env.PORT ?? 5600) });
+const server = await serve({ root: SITE, port: 0 });
 const origin = `http://localhost:${(server.server.address() as { port: number }).port}${process.env.SITE_BASE ?? "/"}`;
 const failures: string[] = [];
 let compared = 0;
