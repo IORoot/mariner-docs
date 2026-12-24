@@ -11,7 +11,7 @@ const marinerVersion = (
   }
 ).version;
 
-// Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference, Changelog: one section each,
+// Quick start, Syntax, Renderers, Learn, Guides, Live data, API, Agents, Extend, Reference, Changelog: one section each,
 // then the other projects.
 const base = process.env.SITE_BASE ?? "/";
 
@@ -53,6 +53,9 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: "On a web page", link: "/quick-start/browser" },
+          { text: "In React", link: "/quick-start/react" },
+          { text: "In Astro", link: "/quick-start/astro" },
+          { text: "In Docusaurus", link: "/quick-start/docusaurus" },
           { text: "With remark", link: "/quick-start/remark" },
           { text: "With markdown-it", link: "/quick-start/markdown-it" },
           { text: "Live updates", link: "/quick-start/live-updates" },
@@ -110,6 +113,27 @@ export default defineConfig({
         ],
       },
       {
+        text: `${navIcons.Guides}Guides`,
+        collapsed: true,
+        items: [
+          { text: "Use the playground", link: "/guides/use-the-playground" },
+          { text: "Run the playground locally", link: "/guides/run-the-playground" },
+          { text: "Start from a template", link: "/guides/start-from-a-template" },
+          { text: "Set how a diagram looks", link: "/guides/set-how-a-diagram-looks" },
+          { text: "Draw a software stack", link: "/guides/draw-a-software-stack" },
+          { text: "Draw how code is laid out", link: "/guides/draw-the-layout-of-code" },
+          { text: "Draw a database", link: "/guides/draw-a-database" },
+          { text: "Draw a system of services", link: "/guides/draw-a-system-of-services" },
+          { text: "Draw a cloud application", link: "/guides/draw-a-cloud-application" },
+          { text: "Draw a Kubernetes cluster", link: "/guides/draw-a-kubernetes-cluster" },
+          { text: "Draw a large infrastructure", link: "/guides/draw-a-large-infrastructure" },
+          { text: "Link diagrams together", link: "/guides/link-diagrams-together" },
+          { text: "Speed up large diagrams", link: "/guides/speed-up-large-diagrams" },
+          { text: "Make diagrams accessible", link: "/guides/make-diagrams-accessible" },
+          { text: "Fix a problem", link: "/guides/fix-a-problem" },
+        ],
+      },
+      {
         text: `${navIcons["Live data"]}Live data`,
         collapsed: true,
         items: [
@@ -122,12 +146,13 @@ export default defineConfig({
         ],
       },
       {
-        text: `${navIcons.Guides}Guides`,
+        text: `${navIcons.API}API`,
         collapsed: true,
         items: [
-          { text: "Use the playground", link: "/guides/use-the-playground" },
-          { text: "Run the playground locally", link: "/guides/run-the-playground" },
-          { text: "Set how a diagram looks", link: "/guides/set-how-a-diagram-looks" },
+          { text: "Overview", link: "/api/" },
+          { text: "JavaScript API", link: "/api/javascript" },
+          { text: "Update API", link: "/api/update-api" },
+          { text: "MCP API", link: "/api/mcp" },
         ],
       },
       {
@@ -137,6 +162,17 @@ export default defineConfig({
           { text: "Overview", link: "/agents/" },
           { text: "Connect an AI over MCP", link: "/agents/connect-over-mcp" },
           { text: "MCP settings", link: "/agents/mcp-settings" },
+        ],
+      },
+      {
+        text: `${navIcons.Extend}Extend`,
+        collapsed: true,
+        items: [
+          { text: "Overview", link: "/extend/" },
+          { text: "Add entity types", link: "/extend/entity-types" },
+          { text: "Add icons and colours", link: "/extend/icons-and-colours" },
+          { text: "Write a renderer", link: "/extend/write-a-renderer" },
+          { text: "Contribute to the library", link: "/extend/contribute" },
         ],
       },
       {
@@ -164,9 +200,9 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: "Mariner for Grafana", link: "https://ioroot.github.io/mariner-grafana/" },
-          { text: "Mariner poller", link: "https://github.com/IORoot/mariner-poller" },
+          { text: "Mariner poller", link: "https://ioroot.github.io/mariner-poller/" },
           { text: "Mariner importer", link: "https://ioroot.github.io/mariner-importer/" },
-          { text: "Mariner viewer", link: "https://github.com/IORoot/mariner-viewer" },
+          { text: "Mariner viewer", link: "https://ioroot.github.io/mariner-viewer/" },
         ],
       },
     ],

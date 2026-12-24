@@ -1,6 +1,6 @@
 # Colours
 
-A node's colour is split into roles, one for each part of the entity type that can take a colour. Each role takes any colour. The roles are `body`, `accent` and `light`. Devices and objects use all three. A platform and a plain shape such as a sphere have only `body`.
+A node's colour is split into roles, one for each part of the entity type that can take a colour. Each role takes any colour. The roles are `body`, `accent` and `light`. Devices and objects use all three. A platform and a plain shape such as a sphere have only `body`. [Text](/learn/what-is-in-a-diagram#text) has none, and is coloured with `text-color`.
 
 ```mariner
 server web "Web"

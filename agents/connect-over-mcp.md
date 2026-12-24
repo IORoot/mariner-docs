@@ -23,20 +23,7 @@ While a tab can be driven, it shows an **AI** button that flashes on each change
 
 ## The tools
 
-The server offers these tools. The ones about files work on the `diagrams` folder, and the ones about the tab work on the playground tab that was focused last.
-
-| Tool                                               | What it does                                                                                       |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `reference`                                        | Gives the syntax of the text, and the entity types, icons and renderers there are.                 |
-| `list_files`, `read_file`                           | List the `.mariner` files, and read one with its revision.                                         |
-| `create_file`, `replace_in_file`, `replace_file`   | Make a file, or change a passage or the whole of one. [Source](/learn/from-text-to-picture#source) that does not parse is refused.         |
-| `read_tab`                                         | Reads the text in the tab.                                                                         |
-| `replace_in_tab`, `replace_tab`                    | Change a passage or the whole of the text in the tab.                                              |
-| `open_in_tab`, `save_tab`                          | Open a file in the tab, and save the tab's text to a file.                                         |
-| `picture`                                          | Takes a picture of the diagram in the tab.                                                         |
-| `set_camera`                                       | Sets `angle` (`iso` or `top`), `panX`, `panY`, `zoom` (0.1 to 64) and `yaw`. With none, it only says where the camera is. |
-| `set_renderer`, `relayout`                         | Switch the renderer, and place the objects again.                                                  |
-| `select`, `focus`, `collapse`                      | Select a node or link, centre a node in the view, and collapse or open platforms. The text is not changed. |
+The server has 18 tools: for the language, for files, for the text in the tab, and for the view. Each one is listed with its arguments in the [MCP API](/api/mcp#tools). An AI tool reads the same list from the server by itself, so you don't have to give it to one.
 
 ## Remote and network access
 

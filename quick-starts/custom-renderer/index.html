@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <body style="margin: 0">
+    <pre class="mariner">%%{ renderer: plan, camera: 0,0,1.1,0,90,0 }%%
+cloud internet "Internet"
+zone lan "LAN" [right-of: internet, gap: 10, color.body: dark-blue] {
+  load-balancer lb "Load balancer"
+  server web1 "Web 1" [right-of: lb, gap: 10]
+  server web2 "Web 2" [below: web1, gap: 10]
+  database db "Orders" [right-of: web1, gap: 10, color.body: teal]
+}
+internet --&gt; lb : HTTPS
+lb --&gt; web1
+lb --&gt; web2
+web1 --&gt; db : SQL
+web2 -.-&gt; db</pre>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

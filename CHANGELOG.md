@@ -4,6 +4,12 @@
 
 ### New features
 
+- Adds an API section: every endpoint of the update server and the MCP server, and the JavaScript API by task.
+- Adds an Extend section: entity types, icons and colours, writing a renderer, and contributing a look.
+- Adds seven guides to drawing software stacks, code, services, cloud applications, Kubernetes, large infrastructures and linked diagrams.
+- Adds quick starts for React and Next.js, Astro, and Docusaurus.
+- Adds a page of every playground template, each with a link that opens it.
+- Adds guides to drawing a database, speeding up large diagrams, making diagrams accessible, and fixing a problem.
 - Puts a play button on every live diagram: it types the code from the beginning and stops at the finished diagram.
 - Documents Text, words that lie on the diagram.
 - Adds a live Text example to the entity types, and documents the playground's SVG export and its layout for phones.
@@ -16,6 +22,7 @@
 ### Bug fixes
 
 - Corrects errors across the docs, and documents the types that were missing.
+- Corrects what the docs say about the order of statements, icon faces, `size`, `rotate`, bandwidth and hidden metrics.
 - Fits every live diagram to its frame, whole and centred, on wide and narrow screens.
 - Stops pages moving as their diagrams load, so that a link to a heading lands on it, and matches each still picture to its live diagram.
 - Redraws the Renderers gallery pictures so they match the live diagrams.

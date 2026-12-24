@@ -23,7 +23,7 @@ export const checkCrossLinks = (): string[] => {
   const exports = new Set(publicExports().map(({ name }) => name));
   // Learn and Guides: an export named in inline code must link to its entry.
   for (const page of markdownPages().filter((p) =>
-    /^(learn|guides|quick-start|syntax|live-data|agents|renderers)\//.test(p),
+    /^(learn|guides|quick-start|syntax|live-data|agents|renderers|api|extend)\//.test(p),
   )) {
     const visit = (node: MdNode, inLink: boolean): void => {
       if (node.type === "inlineCode" && !inLink && exports.has(node.value ?? "")) {

@@ -43,7 +43,7 @@ server b "B" [right-of: a, z: 2]
 
 ## Size and rotation
 
-`size` sets the width and depth of a platform, as shown in [Platforms](/syntax/platforms#size). `rotate` turns a node in degrees:
+`size` sets the width and depth of any node, in whole units, as `size: 12x8`. On a platform it is the room for what stands there, as shown in [Platforms](/syntax/platforms#size). An object is scaled to fit it. `rotate` turns a node clockwise by `0`, `90`, `180` or `270` degrees, and no other angle:
 
 ```mariner
 server a "A" [rotate: 90]

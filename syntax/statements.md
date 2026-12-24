@@ -1,6 +1,6 @@
 # Statements
 
-A `mariner` block is a list of statements, one to a line. A statement is a node, a link, or a comment. The block may start with one header line.
+A `mariner` block is a list of statements, one to a line. A statement is a node, a link, or a comment. The block may start with one [header](/syntax/header) line.
 
 ## Statements
 
@@ -30,7 +30,7 @@ server web "Web"
 
 ## Order
 
-Statements are read top to bottom. A link can name a node only after that node is written, so write the nodes first:
+Statements can be in any order. A link can name a node that is written further down, as long as the node is somewhere in the block. Most diagrams put the nodes first, because it is easier to read:
 
 ```mariner
 server web "Web"
@@ -38,7 +38,7 @@ server api "API"
 web --> api
 ```
 
-The one exception is the header, which must be the first thing in the block: see [Header](/syntax/header).
+The one exception is the header, which must come before any statement. Only comments and blank lines may be above it. See [Header](/syntax/header).
 
 ## Attributes
 

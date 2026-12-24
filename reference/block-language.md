@@ -137,7 +137,7 @@ server web "Web" [color.light: blue]
 
 ### icon {#icon}
 
-Puts an icon on a Node, as `icon: <icon> on <face>`. The icon is a registered name, or the path or URL of an image, such as `https://cdn.simpleicons.org/github`. The face is `top`, `front`, `left` or `right`, or a named slot of the entity type, and an entity type that does not have it gives an error. Repeat the attribute for more icons. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
+Puts an icon on a Node, as `icon: <icon> on <face>`. The icon is a registered name, or the path or URL of an image, such as `https://cdn.simpleicons.org/github`. The face is `top`, `front`, `left` or `right`, or a slot that the entity type names. Any other name is an error. Repeat the attribute for more icons. See [Icon](/learn/what-is-in-a-diagram#icon) in Learn.
 
 ```mariner
 server web "Web" [icon: cloud on top]

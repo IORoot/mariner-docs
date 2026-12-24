@@ -16,7 +16,7 @@ const view = await render("server web", element, { meter: true });
 
 ### run {#run}
 
-Replaces every `mariner` block under `root` with its diagram, and resolves to the views of those that could be drawn. A block already drawn is left alone, so calling it again after the page changes is safe. Call `dispose` on each view before removing its part of the page. See [Source](/learn/from-text-to-picture#source) in Learn.
+Replaces every `mariner` block under `root` with its diagram, and resolves to the views of those that could be drawn. It finds `<pre class="mariner">`, and the `<code class="language-mariner">` that Markdown makes. A block already drawn is left alone, so calling it again after the page changes is safe. Call `dispose` on each view before removing its part of the page. See [Source](/learn/from-text-to-picture#source) in Learn.
 
 ```ts fold=1-2
 import { run } from "mariner-js";
@@ -125,7 +125,7 @@ const shown: Size = { width: 800, height: 400 };
 
 ### ViewEvents {#ViewEvents}
 
-The events a view reports: `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, are shown or hidden, go stale or change colour, after which `metrics` has the news, and `open`, which gives the diagram's name when a label with [`opens`](/reference/block-language#opens) is clicked. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
+The events a view reports. Each one is listed with what it gives you in [Listen to the view](/api/javascript#listen-to-the-view). They include `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, are shown or hidden, go stale or change colour, after which `metrics` has the news, and `open`, which gives the diagram's name when a label with [`opens`](/reference/block-language#opens) is clicked. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
 
 ```ts
 import type { ViewEvents } from "mariner-js";
@@ -194,7 +194,7 @@ const theme: Theme = pico8;
 
 ### registerRenderer {#registerRenderer}
 
-Adds a renderer, which the Source's header can then name. `theme` is the colours it draws in; without one it takes the pixel renderer's. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
+Adds a renderer, which the Source's header can then name. `create` is called with `meter`, `animate` and `labels`, and returns the renderer. `theme` is the colours it draws in; without one it takes the pixel renderer's. [Write a renderer](/extend/write-a-renderer) goes through every method. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
 
 ```ts fold=1-2
 import { registerRenderer } from "mariner-js";
@@ -216,7 +216,7 @@ const names: string[] = rendererNames();
 
 ### parse {#parse}
 
-Turns Source text into a laid-out Map. Rejects with a [`ParseError`](#ParseError) when the Source is wrong. See [Map](/learn/from-text-to-picture#map) in Learn.
+Turns Source text into a laid-out Map. Rejects with a [`ParseError`](#ParseError) when the Source is wrong. Give the last Map as `previous`, and nodes that were in it stay where they were. Without it, everything is laid out afresh. It runs in Node.js as well as in a browser. See [Map](/learn/from-text-to-picture#map) in Learn.
 
 ```ts fold=1-1
 import { parse } from "mariner-js";
@@ -235,7 +235,7 @@ type Nodes = MarinerMap["nodes"];
 
 ### MapNode {#MapNode}
 
-One Object in a [`MarinerMap`](#MarinerMap)'s `nodes`, with its `id`, which live values are sent under. See [Map](/learn/from-text-to-picture#map) in Learn.
+One Node in a [`MarinerMap`](#MarinerMap)'s `nodes`: its `id`, which live values are sent under, its `type`, `label`, `position`, `size`, `parent`, `colors`, `icons` and `rotate`. In the Map that a renderer is given, `live` has the values to show, `stale` is set when its state is unknown, and `childCount` marks a collapsed Platform. See [Map](/learn/from-text-to-picture#map) in Learn.
 
 ```ts
 import type { MapNode } from "mariner-js";
@@ -245,7 +245,7 @@ type Id = MapNode["id"];
 
 ### MapLink {#MapLink}
 
-One Link in a [`MarinerMap`](#MarinerMap)'s `links`. Its `id`, when the Source gives one, is the id live values are sent under for it. See [Map](/learn/from-text-to-picture#map) in Learn.
+One Link in a [`MarinerMap`](#MarinerMap)'s `links`. Its `id` is the one live values are sent under. The Source can give it, and otherwise it is [made from the Link's ends](/reference/block-language#id). `from` and `to` are the ids of its Nodes, or are absent at a loose end. `path` is the line's corners, from one end to the other. The rest is how it looks. See [Map](/learn/from-text-to-picture#map) in Learn.
 
 ```ts
 import type { MapLink } from "mariner-js";
@@ -311,7 +311,7 @@ const web: ElementRef = { kind: "node", id: "web" };
 
 ### Location {#Location}
 
-What is at a point of the view: the topmost Node there, if any, and where that point is on the ground plane, in units. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
+What is at a point of the view: the topmost `node` there, the `link` that a click there would pick, and where that point is on the ground, in units. `node` and `link` are absent if there is none. See [Node](/learn/what-is-in-a-diagram#node) in Learn.
 
 ```ts
 import type { Location } from "mariner-js";
@@ -334,7 +334,17 @@ const next = editSource(source, map, { type: "move", id: "web", dx: 1, dy: 0 });
 
 ### Edit {#Edit}
 
-One change to a diagram, of one of several kinds, such as `move`, `resize`, `scale` or `rotate` a Node. Passed to [`editSource`](#editSource). See [Edit](/learn/looking-and-changing#edit) in Learn.
+One change to a diagram. Its `type` says which kind, and the kind decides the other fields:
+
+- Place a Node: `move`, `resize`, `scale`, `rotate`.
+- Add and remove: `add`, `duplicate`, `link`, `delete`.
+- Change a Node: `rename`, `entity-type`, `label`, `color`, `icon`, `opacity`, `flag`, `reset-style`.
+- Change a Link: `reshape`, `restyle`.
+- Change a Label's look: `look`, `label-defaults`, `clear-label-styles`.
+- Change several at once: `paint`.
+- Write the camera and what is collapsed into the text: `save-view`.
+
+A view gives you one in its `edit` event, and you can make your own. Pass it to [`editSource`](#editSource). See [Edit](/learn/looking-and-changing#edit) in Learn.
 
 ```ts
 import type { Edit } from "mariner-js";
@@ -376,7 +386,7 @@ const arrow: LinkOperator = "-->";
 
 ### EntityPack {#EntityPack}
 
-A set of entity types and their skins, registered with [`registerEntities`](#registerEntities). `types` holds the types by the name the Source uses. `skins` gives, for each renderer, what that renderer draws for each type. See [Pack](/learn/kinds-of-thing#pack) in Learn.
+A set of entity types and their skins, registered with [`registerEntities`](#registerEntities). `types` holds the types by the name the Source uses. `skins` gives, for each renderer, what that renderer draws for each type. See [Add entity types](/extend/entity-types) for what each renderer takes. See [Pack](/learn/kinds-of-thing#pack) in Learn.
 
 ```ts
 import type { EntityPack } from "mariner-js";
@@ -386,7 +396,7 @@ const pack: EntityPack = { types: {} };
 
 ### EntityType {#EntityType}
 
-An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, whether it `flips` face-up in the Top view (it does unless this is `false`), and the attributes it takes. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, whether it `holds` others once something is put in it, whether it `flips` face-up in the Top view (it does unless this is `false`), its `colourRoles`, its own `colours`, its `iconSlots`, the `anchors` where links join it, and its product `name`. A type that is only words has `words`. [Add entity types](/extend/entity-types) makes one. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
 import type { EntityType } from "mariner-js";
@@ -853,7 +863,7 @@ const reply: LiveReply = { rejected: [{ id: "ghost", reason: "unknown id" }] };
 
 ### connectUpdates {#connectUpdates}
 
-Connects a rendered view to the reference server's event stream at `url` (its `/events`), and applies each update and metric delete sent from then on. It only reads, so it needs no token. Returns a function that disconnects. See [Metric](/learn/live-data#metric) in Learn.
+Connects a rendered view to the reference server's event stream at `url` (its `/events`), and applies each update and metric delete sent from then on. It only reads, so it needs no token. If the connection drops, it connects again by itself. The optional third argument is called each time it connects. Returns a function that disconnects. See [Metric](/learn/live-data#metric) in Learn.
 
 ```ts fold=1-2
 import { connectUpdates, type View } from "mariner-js";

@@ -23,4 +23,6 @@ const view = await render("server web \"Web\"", element);
 if (view) connectUpdates(view, "http://127.0.0.1:8787/events");
 ```
 
-The server is documented in [`createUpdateServer`](/reference/update-server#createUpdateServer), and the client in [`connectUpdates`](/reference/mariner#connectUpdates).
+A green dot shows that the server is up. Any other metric starts hidden: select the node and tick the metric, or call `setMetricShown` on the view, as in [Showing a metric](/live-data/values#showing-a-metric).
+
+Every request and reply is in the [update API](/api/update-api). The server is documented in [`createUpdateServer`](/reference/update-server#createUpdateServer), and the client in [`connectUpdates`](/reference/mariner#connectUpdates).

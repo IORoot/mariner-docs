@@ -8,7 +8,7 @@ server web "Web" [icon: star on front]
 
 ## Faces
 
-Four faces can take an icon: `front`, `top`, `left` and `right`. An entity type can offer fewer, or name its own, and an icon on a face it does not have is an error. Write the face after the name:
+Every node can take an icon on four faces: `front`, `top`, `left` and `right`. An entity type can name more places of its own, called icon slots. Any other name is an error. Write the face after the icon's name:
 
 ```mariner
 server web "Web" [icon: lock on front]
@@ -26,7 +26,7 @@ server web "Web" [icon: star on top, icon: lock on front]
 
 ## Crisp
 
-Add `crisp` to an icon to draw it sharp:
+Add `crisp` to draw a node's icons sharp and in their own colours. It applies to every icon on the node:
 
 ```mariner
 server web "Web" [icon: cloud on top, crisp]

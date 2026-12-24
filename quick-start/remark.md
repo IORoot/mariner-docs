@@ -15,3 +15,5 @@ This script runs a pipeline on a Markdown string, and fails if the fence did not
 <<< ../quick-starts/remark/build.ts
 
 The plugin is documented in [`remarkMariner`](/reference/remark#remarkMariner). The page that shows the output must then call [`run`](/reference/mariner#run), as in [On a web page](/quick-start/browser).
+
+Astro uses remark too, and [In Astro](/quick-start/astro) has the set-up for it. Docusaurus needs [a component instead](/quick-start/docusaurus).
