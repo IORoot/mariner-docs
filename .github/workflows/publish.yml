@@ -8,6 +8,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Once a day, for the changelog and the playground of a library that has moved on.
+  schedule:
+    - cron: "17 5 * * *"
 
 permissions:
   contents: read

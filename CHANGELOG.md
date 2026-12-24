@@ -1,0 +1,78 @@
+# Changelog
+
+## 2026-12-24
+
+### New features
+
+- Adds Changelog pages for mariner.js and for this site.
+- Documents the Library's Languages and Providers panels, click to add and Nestable tiles.
+- Documents `render()` taking a Map, and `SectionGroup`.
+
+### Bug fixes
+
+- Corrects errors across the docs, and documents the types that were missing.
+
+### Changes
+
+- Moves to mariner-js 0.4.1, and says what to use in place of the four renderers it removes.
+
+## 2026-12-23
+
+### New features
+
+- Adds a Live data page about node_exporter.
+- Links to the other Mariner projects from the sidebar and home page.
+- Documents saved diagrams, the welcome window and how long ago live data was checked.
+- Documents the `opens` attribute and emblems.
+
+### Changes
+
+- Moves to mariner-js 0.4.0, by way of 0.3.2 and 0.3.3, with the pictures redrawn.
+
+## 2026-12-22
+
+### New features
+
+- Types out the animated examples on the syntax pages, with a pause button.
+- Shows the version of mariner-js in the header and on the home page.
+- Adds a section on moving around a diagram to the home page.
+- Adds a tour of the playground.
+- Documents head shapes, colours and sizes, pixel traffic, outlines and connections between ground points.
+- Documents live data in the local playground, the Infra tables, the MCP settings and the poller's speeds and uptime.
+
+### Bug fixes
+
+- Corrects the defaults of `arrowSize` and `thickness`, and the entries on icons, rotation, text and placement.
+- Restores the picture of the thickness example.
+
+### Changes
+
+- Moves to mariner-js 0.3.0, and removes the pages' sections on branches and merges.
+
+## 2026-12-21
+
+### New features
+
+- Adds Reference entries for the link attributes, and explains Connection in Learn.
+
+### Changes
+
+- Adds the boat logo and a new palette.
+- Reduces the header to Docs and Playground.
+
+## 2026-12-20
+
+### New features
+
+- Starts the documentation site, with syntax, renderers, live data, agents and reference.
+- Draws the syntax examples live.
+- Publishes the playground beside the docs.
+- Documents branches and merges, and how a link's id is made.
+
+### Bug fixes
+
+- The Playground link no longer opens the 404 page.
+
+### Changes
+
+- Uses the mariner-js package from npm.

@@ -11,7 +11,7 @@ const marinerVersion = (
   }
 ).version;
 
-// Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference: one section each,
+// Quick start, Syntax, Renderers, Learn, Live data, Guides, Agents, Reference, Changelog: one section each,
 // then the other projects.
 const base = process.env.SITE_BASE ?? "/";
 
@@ -19,7 +19,7 @@ export default defineConfig({
   // The path the site is served from: `/` locally, `/<repo>/` on a project Pages site.
   base,
   // The specs and plans under docs/ are for the work, not the site.
-  srcExclude: ["docs/**", "CLAUDE.md"],
+  srcExclude: ["docs/**", "CLAUDE.md", "CHANGELOG.md"],
   // esbuild reads the root tsconfig, whose ES2024 target its version does not know.
   vite: {
     // The port `pnpm dev` serves on.
@@ -149,6 +149,14 @@ export default defineConfig({
           { text: "mariner-js/update-server", link: "/reference/update-server" },
           { text: "Block language", link: "/reference/block-language" },
           { text: "Environment variables", link: "/reference/environment" },
+        ],
+      },
+      {
+        text: `${navIcons.Changelog}Changelog`,
+        collapsed: true,
+        items: [
+          { text: "mariner.js", link: "/changelog/" },
+          { text: "Documentation", link: "/changelog/documentation" },
         ],
       },
       {

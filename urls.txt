@@ -19,6 +19,8 @@
 /agents/mcp-settings#MARINER_MCP_PORT
 /agents/mcp-settings#MARINER_MCP_TOKEN
 /agents/mcp-settings#mcp-settings
+/changelog
+/changelog/documentation
 /guides/run-the-playground
 /guides/run-the-playground#run-the-playground-locally
 /guides/set-how-a-diagram-looks

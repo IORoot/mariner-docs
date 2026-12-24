@@ -25,6 +25,8 @@ export const builtUrls = (): string[] => {
       .replace(/(^|\/)index$/, "");
     const url = `/${rel}`.replace(/\/$/, "") || "/";
     urls.add(url);
+    // The changelogs' headings come and go with their versions.
+    if (url.startsWith("/changelog")) continue;
     const html = readFileSync(file, "utf8");
     for (const match of html.matchAll(/<h[1-6] id="([^"]+)"|<a id="([^"]+)"/g)) {
       urls.add(`${url === "/" ? "" : url}#${match[1] ?? match[2]}`.replace(/^$/, "/"));
