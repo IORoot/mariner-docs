@@ -9,6 +9,7 @@
 - Documents the Library's Languages and Providers panels, click to add and Nestable tiles.
 - Documents `render()` taking a Map, and `SectionGroup`.
 - Documents the playground's Import, Export and Share, and adds Picture and Share link to Learn.
+- Moves to mariner-js 0.4.2, and documents saving a picture from code with `exportPng()`.
 
 ### Bug fixes
 

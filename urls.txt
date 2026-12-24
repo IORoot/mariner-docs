@@ -257,12 +257,15 @@
 /reference/mariner#NodeMove
 /reference/mariner#POSITIONS
 /reference/mariner#ParseError
+/reference/mariner#PictureFormat
+/reference/mariner#PictureOptions
 /reference/mariner#Point
 /reference/mariner#RenderOptions
 /reference/mariner#RunOptions
 /reference/mariner#SectionGroup
 /reference/mariner#SectionName
 /reference/mariner#SharedLookKey
+/reference/mariner#Size
 /reference/mariner#THICKNESS_WORDS
 /reference/mariner#TOKEN_HEADER
 /reference/mariner#TRAFFIC
@@ -293,6 +296,7 @@
 /reference/mariner#iconNames
 /reference/mariner#icons
 /reference/mariner#installedFonts
+/reference/mariner#isWordsType
 /reference/mariner#labels-and-attributes
 /reference/mariner#librarySections
 /reference/mariner#link-styles
@@ -304,6 +308,7 @@
 /reference/mariner#navy
 /reference/mariner#parse
 /reference/mariner#pico8
+/reference/mariner#pictureSize
 /reference/mariner#previousFor
 /reference/mariner#primitiveNames
 /reference/mariner#registerEntities

@@ -49,8 +49,8 @@ importers:
   quick-starts/browser:
     dependencies:
       mariner-js:
-        specifier: ^0.4.1
-        version: 0.4.1
+        specifier: ^0.4.2
+        version: 0.4.2
     devDependencies:
       typescript:
         specifier: ^7.1.2
@@ -62,8 +62,8 @@ importers:
   quick-starts/live-updates:
     dependencies:
       mariner-js:
-        specifier: ^0.4.1
-        version: 0.4.1
+        specifier: ^0.4.2
+        version: 0.4.2
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -75,8 +75,8 @@ importers:
   quick-starts/markdown-it:
     dependencies:
       mariner-js:
-        specifier: ^0.4.1
-        version: 0.4.1
+        specifier: ^0.4.2
+        version: 0.4.2
       markdown-it:
         specifier: ^15.2.1
         version: 15.2.1
@@ -94,8 +94,8 @@ importers:
   quick-starts/remark:
     dependencies:
       mariner-js:
-        specifier: ^0.4.1
-        version: 0.4.1
+        specifier: ^0.4.2
+        version: 0.4.2
       rehype-stringify:
         specifier: ^10.0.1
         version: 10.0.1
@@ -1043,9 +1043,6 @@ packages:
   dompurify@3.5.2:
     resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
-  effect@4.2.1:
-    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
-
   effect@4.2.2:
     resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
@@ -1186,10 +1183,6 @@ packages:
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
-
-  mariner-js@0.4.1:
-    resolution: {integrity: sha512-q8cp5UnlyWR5qJ5VPkizhnjFmiB++apAO9XUByigvycmeZ4D7DVu6QEBDzNH3cmNMqHc/MEpXsCDEM+3FXWnrg==}
-    engines: {node: '>=22.18'}
 
   mariner-js@0.4.2:
     resolution: {integrity: sha512-3hwIiWb1zmhQ9FW2LJdRZMw0dIgPBAUyhMBVSx3BDRaJC2DunFp2jbdvEBetvhmIrUvlV4bWyOdk6ABNyNXjbw==}
@@ -2246,8 +2239,6 @@ snapshots:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
-  effect@4.2.1: {}
-
   effect@4.2.2: {}
 
   elkjs@0.12.2: {}
@@ -2379,14 +2370,6 @@ snapshots:
   magic-string@0.30.21:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  mariner-js@0.4.1:
-    dependencies:
-      dompurify: 3.5.2
-      effect: 4.2.1
-      elkjs: 0.12.2
-      markdown-it: 15.2.1
-      three: 0.187.0
 
   mariner-js@0.4.2:
     dependencies:
