@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createServer } from "vite";
-import { fenceFrame, type Frame, LARGE_FRAME, pictureName } from "../.vitepress/diagrams.ts";
+import { fenceFrame, type Frame, GALLERY_FRAME, pictureName } from "../.vitepress/diagrams.ts";
 import { markdownPages, parseMarkdown, read, SITE, walk, type MdNode } from "../checks/lib.ts";
 import { sleep, type Tab, withChrome } from "./chrome.ts";
 import { galleryPictures } from "./gallery.ts";
@@ -27,7 +27,7 @@ export interface Request {
 export const sources = (): Map<string, Request> => {
   const found = new Map<string, Request>();
   // The Renderers page's pictures are not in a fence, so they come from their own module.
-  for (const { name, source } of galleryPictures()) found.set(name, { source, frame: LARGE_FRAME });
+  for (const { name, source } of galleryPictures()) found.set(name, { source, frame: GALLERY_FRAME });
   for (const page of markdownPages()) {
     walk(parseMarkdown(read(join(SITE, page))), (node: MdNode) => {
       const kind = node.lang?.trim().split(/\s+/)[0];
@@ -55,7 +55,7 @@ const drawMissing = async (missing: [string, Request][]): Promise<string[]> => {
   const failures: string[] = [];
   mkdirSync(PUBLIC, { recursive: true });
   const draw = async ({ send, evaluate }: Tab) => {
-    // Wide enough for the large picture (1280 x 800) to be drawn whole.
+    // Wide enough for the gallery picture (688 x 800) to be drawn whole.
     await send("Emulation.setDeviceMetricsOverride", { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
     await send("Page.navigate", { url });
     for (let i = 0; i < 200 && (await evaluate("typeof window.draw")) !== "function"; i++) await sleep(100);

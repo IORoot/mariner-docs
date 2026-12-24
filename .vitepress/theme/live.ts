@@ -4,20 +4,25 @@
  * shows in its place, and that picture is all a reader without scripts gets.
  */
 import type { Camera, MarinerMap, View } from "mariner-js";
-import { sampleIcons } from "../icons.ts";
 import { addPlayer, type DrawTyped, type Player } from "./typing.ts";
 
-/** The Mariner module, loaded the first time a diagram is needed, with the docs' icons registered. */
-const load = async () => {
-  const [module, framing] = await Promise.all([import("mariner-js"), import("../frame.ts")]);
-  module.registerIcons(sampleIcons);
-  return { ...module, ...framing };
-};
-type Library = Awaited<ReturnType<typeof load>>;
+type Library = typeof import("./library.ts");
 let mariner: Promise<Library> | undefined;
+/** The address of the library, once it has failed to load. */
+let failed: string | undefined;
+/** The built chunk exports the library as `l`; the source module is the library itself. */
+const asLibrary = (module: Library | { readonly l: Library }): Library => ("parse" in module ? module : module.l);
+/** Loads the library the first time a diagram is needed, and again if that failed. */
 const loadMariner = () => {
-  mariner ??= load();
-  return mariner;
+  // Chrome remembers for as long as the page is open that an address failed, so the next try needs another.
+  mariner ??= (
+    failed ? import(/* @vite-ignore */ `${failed}?${Date.now()}`).then(asLibrary) : import("./library.ts")
+  ).catch((error) => {
+    mariner = undefined;
+    failed = /https?:\/\/\S+?\.js/.exec(String(error))?.[0];
+    throw error;
+  });
+  return mariner!;
 };
 
 /** What the page holds for one live diagram: its source `pre`, and what is drawn in its place while it is shown. */
@@ -39,11 +44,14 @@ interface Slot {
  */
 const keepFramed = (view: View, element: HTMLElement, map: MarinerMap, { frameMap, lookAt, setMapStill }: Library) => {
   let framed: Camera | undefined;
+  let size = "";
   let shown = map;
   const isFramed = () => view.getViewState().camera === framed;
   const fit = () => {
     const { clientWidth: width, clientHeight: height } = element;
-    if (!width || !height || (framed && !isFramed())) return;
+    // The observer calls it once without a change.
+    if (!width || !height || size === `${width} ${height}` || (framed && !isFramed())) return;
+    size = `${width} ${height}`;
     const framing = frameMap(map, { width, height });
     if (!framing) return;
     lookAt(view, element, framing);
@@ -51,7 +59,8 @@ const keepFramed = (view: View, element: HTMLElement, map: MarinerMap, { frameMa
     view.setMap(shown);
     framed = view.getViewState().camera;
   };
-  // Calls it at once, too. Goes with the element: nothing else holds on to it.
+  // Now, as the diagram is about to be shown. The observer goes with the element: nothing else holds on to it.
+  fit();
   new ResizeObserver(fit).observe(element);
   return (next: MarinerMap) => {
     const wasFramed = isFramed();
@@ -102,30 +111,39 @@ const drawTyped = (
   };
 };
 
-/** Draws a diagram in its place. */
+/** Draws a diagram behind its picture, then shows it in the picture's place. If it can't be drawn, the picture stays. */
 const draw = async (slot: Slot): Promise<DrawTyped | undefined> => {
   const element = document.createElement("div");
   element.className = "mariner";
-  // A diagram may ask for a taller frame with `data-height`; the default is 400px.
-  element.style.height = slot.pre.dataset.height ?? "400px";
-  slot.pre.replaceWith(element);
+  element.style.height = slot.pre.dataset.height!;
+  slot.holder.append(element);
   slot.element = element;
-  slot.holder.classList.add("is-live");
-  const library = await loadMariner();
-  const { parse, render } = library;
-  const source = slot.pre.textContent ?? "";
-  // A source that doesn't parse goes to `render` as it is, which shows what is wrong.
-  const map = await parse(source).catch(() => undefined);
-  const view = await render(map ?? source, element, { labels: true });
-  // It may have scrolled away meanwhile.
-  if (!view || !map || slot.element !== element) {
-    view?.dispose();
-    // There is nothing to play without a diagram.
-    if (slot.element === element) slot.player?.remove();
+  /** It may scroll away meanwhile. */
+  const isWanted = () => slot.element === element;
+  try {
+    const library = await loadMariner();
+    const { parse, render } = library;
+    const source = slot.pre.textContent ?? "";
+    // A source that doesn't parse goes to `render` as it is, which shows what is wrong.
+    const map = await parse(source).catch(() => undefined);
+    if (!isWanted()) return undefined;
+    const view = await render(map ?? source, element, { labels: true });
+    if (!isWanted()) {
+      view?.dispose();
+      return undefined;
+    }
+    slot.view = view;
+    let drawing: DrawTyped | undefined;
+    if (!map) slot.player?.remove();
+    else if (view) drawing = drawTyped(map, source, keepFramed(view, element, map, library), library);
+    else throw new Error(element.textContent ?? "");
+    slot.holder.classList.add("is-live");
+    return drawing;
+  } catch (error) {
+    if (isWanted()) take(slot);
+    reportError(error);
     return undefined;
   }
-  slot.view = view;
-  return drawTyped(map, source, keepFramed(view, element, map, library), library);
 };
 
 /** Takes a diagram away, ends its animation, and puts its picture back in its place. */
@@ -134,7 +152,7 @@ const take = (slot: Slot): void => {
   slot.view?.dispose();
   slot.view = undefined;
   slot.drawing = undefined;
-  if (slot.element?.isConnected) slot.element.replaceWith(slot.pre);
+  slot.element?.remove();
   slot.element = undefined;
   slot.holder.classList.remove("is-live");
 };

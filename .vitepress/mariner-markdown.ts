@@ -21,7 +21,7 @@ export const marinerMarkdown = (md: any): void => {
     const picture = `/diagrams/${name}`;
     // The code is shown as plain text under another name, so that `run()` does not take it for a diagram.
     const code = fence([{ ...token, info: "mariner-source" }], 0, options, env, self);
-    const style = kind === "mariner" ? ` style="${pictureStyle(name, frame)}"` : "";
+    const style = kind === "mariner" ? ` style="${pictureStyle(source, frame)}"` : "";
     const img = `<img class="mariner-picture" src="${picture}" alt="Picture of this diagram" loading="lazy"${style}>`;
     const picturePart = isLarge
       ? `<a class="mariner-full" href="${picture}" target="_blank" rel="noopener">${img}</a>`

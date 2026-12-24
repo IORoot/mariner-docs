@@ -82,7 +82,7 @@ const timesOf = (text: string): number[] => {
 
 /**
  * Adds the button to a code panel. `ready` waits for the panel's diagram to be drawn, and gives nothing if it no longer
- * is.
+ * is, or can't be.
  */
 export const addPlayer = (panel: HTMLElement, ready: () => Promise<DrawTyped | undefined>): Player | undefined => {
   const code = panel.querySelector<HTMLElement>("pre code");
@@ -94,11 +94,13 @@ export const addPlayer = (panel: HTMLElement, ready: () => Promise<DrawTyped | u
 
   /** The animation, from the press of play to the end of the code: paused while no frame is asked for. */
   let playing: { frame?: number | undefined; step(now: number): void; restore(): void } | undefined;
+  /** The press of play that is waiting for the diagram to be drawn. */
+  let waiting: object | undefined;
   /** When the last frame was, if it was moving then. */
   let before: number | undefined;
 
   const showButton = () => {
-    const isMoving = playing?.frame !== undefined;
+    const isMoving = waiting !== undefined || playing?.frame !== undefined;
     const label = isMoving ? "Pause animation" : "Play animation";
     button.innerHTML = isMoving ? PAUSE_ICON : PLAY_ICON;
     button.title = label;
@@ -106,9 +108,9 @@ export const addPlayer = (panel: HTMLElement, ready: () => Promise<DrawTyped | u
   };
 
   const stop = () => {
-    if (!playing) return;
-    if (playing.frame !== undefined) cancelAnimationFrame(playing.frame);
-    playing.restore();
+    waiting = undefined;
+    if (playing?.frame !== undefined) cancelAnimationFrame(playing.frame);
+    playing?.restore();
     playing = undefined;
     showButton();
   };
@@ -143,17 +145,23 @@ export const addPlayer = (panel: HTMLElement, ready: () => Promise<DrawTyped | u
   };
 
   button.addEventListener("click", async () => {
-    if (playing?.frame !== undefined) {
+    if (waiting) waiting = undefined;
+    else if (playing?.frame !== undefined) {
       cancelAnimationFrame(playing.frame);
       playing.frame = undefined;
-    } else {
-      if (!playing) {
-        const draw = await ready();
-        // A second press while it waited has already started it.
-        if (!draw || playing) return;
+    } else if (playing) resume();
+    else {
+      const press = {};
+      waiting = press;
+      showButton();
+      const draw = await ready();
+      // Another press, or scrolling away, has called it off.
+      if (waiting !== press) return;
+      waiting = undefined;
+      if (draw) {
         start(draw);
+        resume();
       }
-      resume();
     }
     showButton();
   });
