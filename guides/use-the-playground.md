@@ -1,6 +1,6 @@
 # Use the playground
 
-The [playground](https://ioroot.github.io/mariner-docs/playground/) draws a diagram from text, and lets you change it on screen. Every change made on screen is written back into the text, so the text is always the whole record. This guide walks through what is in it. To run it yourself, see [Run the playground locally](/guides/run-the-playground).
+The [playground](https://ioroot.github.io/mariner-docs/playground/) draws a diagram from text, and lets you change it on screen. Every change made on screen is an [Edit](/learn/looking-and-changing#edit), written back into the text, so the text is always the whole record. This guide walks through what is in it. To run it yourself, see [Run the playground locally](/guides/run-the-playground).
 
 ## Opening Mariner
 
@@ -21,6 +21,17 @@ The sidebar has five tabs, with [Import, Export and Share](#import-export-and-sh
 | [Settings](/learn/what-is-written#setting) | [Saved diagrams](/learn/from-text-to-picture#saved-diagram), the background, how connections are drawn, how every label looks, the colour themes and when to re-layout.   |
 
 The toolbar holds the renderer list, the **Iso** and **Top** views with **Flip** and **Rotate 90°**, undo and redo, **Pin view**, **Re-centre view** and **Clear**. Cmd-Z (Ctrl-Z elsewhere) undoes, and Cmd-Y or Cmd-Shift-Z redoes. Choosing **from text** in the renderer list draws the diagram with the renderer its text asks for.
+
+## On a small screen
+
+Where there isn't room for the sidebar beside the diagram, as on a phone, the playground shows one pane at a time. Two buttons at the bottom of the screen switch between them:
+
+- **Diagram** is the pane you start in. It holds the diagram, with the toolbar and Import, Export and Share above it.
+- **Edit** holds the sidebar at full width, with its five tabs, the **Diagrams** button and those same controls.
+
+Switching keeps your text, the tab you were on and your view of the diagram. In the Library, tap a tile to add it, as a touch drag scrolls the list.
+
+This happens in a window less than 768 pixels wide, or less than 1024 wide and 512 high, such as a phone on its side. In a larger window both panes are shown, with the sidebar as you left it.
 
 ## Moving around
 
@@ -111,16 +122,17 @@ Takes `.mariner` files, and Markdown files whose `mariner` blocks each become a 
 
 Opens a window with two tabs. **[Picture](/learn/from-text-to-picture#picture)** previews what you will get, and saves it as:
 
-| Format | Good for                                                       |
-| ------ | -------------------------------------------------------------- |
-| PNG    | An exact copy.                                                 |
-| JPEG   | A small file that opens anywhere.                              |
-| WebP   | A smaller file for a web page. Some browsers can't make one.   |
-| PDF    | Printing. One page, the shape of the diagram, holding a JPEG.  |
+| Format | Good for                                                                                     |
+| ------ | -------------------------------------------------------------------------------------------- |
+| PNG    | An exact copy.                                                                               |
+| JPEG   | A small file that opens anywhere.                                                            |
+| WebP   | A smaller file for a web page. Some browsers can't make one.                                 |
+| PDF    | Printing. One page, the shape of the diagram, holding a JPEG.                                |
+| SVG    | Enlarging without blur, or editing in a design tool. Shapes are vectors and labels are text. |
 
 - **Area** is the whole diagram, from the angle you are looking at it, or just what is on screen.
-- **Size** is 1×, 2× or 4×. Sizes your browser can't draw are switched off.
-- **Quality** trades looks for a smaller file, in every format but PNG.
+- **Size** is 1×, 2× or 4×. Sizes your browser can't draw are switched off. It doesn't apply to an SVG, which scales to any size.
+- **Quality** trades looks for a smaller file, in a JPEG, WebP or PDF. It doesn't apply to a PNG or an SVG.
 
 **Code** saves this diagram as a `.mariner` file, or all your diagrams as one Markdown file, which Import can restore.
 

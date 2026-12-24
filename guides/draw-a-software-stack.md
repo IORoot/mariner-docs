@@ -51,7 +51,7 @@ Use the kind of line to say what kind of link it is:
 
 ## The complete diagram
 
-```mariner height=640px zoom=0.67
+```mariner height=640px
 %% A web shop on one Ubuntu server.
 client visitors "Visitors"
 

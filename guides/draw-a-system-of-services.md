@@ -42,7 +42,7 @@ Give each service its own database, and draw a link only from the service that w
 
 ## The complete diagram
 
-```mariner height=640px zoom=0.6
+```mariner height=640px
 %% A shop: three services, each with its own data.
 cloud clients "Web and mobile"
 

@@ -4,7 +4,7 @@ How a `mariner` block turns into a diagram, one part at a time. Each section exp
 
 Here is a complete block. It has a comment, two nodes and a link:
 
-```mariner animate zoom=2
+```mariner animate
 %% A web tier talking to its database
 server web "Web" [at: 0,0]
 database db "Orders"

@@ -63,6 +63,66 @@ import type { View } from "mariner-js";
 type Dispose = View["dispose"];
 ```
 
+`exportPng()` resolves to an image of the diagram, labels included, as a `Blob`. With no options it is a PNG of the view as it is on screen, at the screen's own resolution. Despite its name it also makes a JPEG, a WebP or an SVG: [`PictureOptions`](#PictureOptions) choose the format, area, scale and quality, and leave the view as it was. `pictureLimit()` returns the most image pixels a side that a picture can have in this browser, or `Infinity` if no limit is known. Check a size against it with [`pictureSize`](#pictureSize) before you ask.
+
+`exportPng()` rejects, with a message you can show the user, when the picture is too large for the browser to draw, or when the browser or renderer can't make the format. It also rejects when nothing is on screen, such as in an element with no size. To stop it, pass a `signal` and abort it: the promise then rejects with the signal's reason. An SVG can be stopped part-way. The other formats are drawn in one go, so only an abort before drawing starts stops them. See [Picture](/learn/from-text-to-picture#picture) in Learn.
+
+```ts fold=1-3
+import type { View } from "mariner-js";
+declare const view: View;
+declare const cancelButton: HTMLButtonElement;
+const stop = new AbortController();
+cancelButton.onclick = () => stop.abort();
+try {
+  const blob = await view.exportPng({ area: "whole", scale: 2, format: "svg", signal: stop.signal });
+  console.log(blob.type, blob.size); // blob.type is "image/svg+xml"
+} catch (error) {
+  if (!stop.signal.aborted) console.error(error);
+}
+```
+
+### PictureOptions {#PictureOptions}
+
+The options of a [`View`](#View)'s `exportPng()`, for a picture without the marks of editing, such as the selection. `area` is `"screen"` for what the view shows, or `"whole"` for the whole diagram from the angle it is seen at now, trimmed to a small margin. `scale` is the number of image pixels for each CSS pixel; an SVG ignores it. `format` is a [`PictureFormat`](#PictureFormat), `"png"` by default. `quality`, from 0 to 1, applies to a JPEG or a WebP: lower is a smaller file, and the browser picks its own if you leave it out. `signal` is an `AbortSignal` that stops the export. `area` and `scale` are required. See [Picture](/learn/from-text-to-picture#picture) in Learn.
+
+```ts
+import type { PictureOptions } from "mariner-js";
+
+const options: PictureOptions = { area: "whole", scale: 2, format: "jpeg", quality: 0.8 };
+```
+
+### PictureFormat {#PictureFormat}
+
+The kinds of image file `exportPng()` can make: `"png"`, `"jpeg"`, `"webp"` or `"svg"`. An SVG holds vector shapes, with labels as text. Some browsers can't make a WebP, and `exportPng()` then rejects rather than give another format. See [Picture](/learn/from-text-to-picture#picture) in Learn.
+
+```ts
+import type { PictureFormat } from "mariner-js";
+
+const format: PictureFormat = "webp";
+```
+
+### pictureSize {#pictureSize}
+
+The `width` and `height` in image pixels of a picture that shows this [`Size`](#Size) in CSS pixels at this scale, and whether it is `tooLarge` for the browser to draw or the format to hold. Give it the view's `pictureLimit()` as the limit. The format is `"png"` if you leave it out. It doesn't apply to an SVG, which has no size in image pixels. See [Picture](/learn/from-text-to-picture#picture) in Learn.
+
+```ts fold=1-3
+import { pictureSize, type View } from "mariner-js";
+declare const view: View;
+declare const element: HTMLElement;
+const shown = { width: element.clientWidth, height: element.clientHeight };
+const { width, height, tooLarge } = pictureSize(shown, 4, view.pictureLimit(), "webp");
+```
+
+### Size {#Size}
+
+A `width` and `height` in pixels, on a screen or in an image, which [`pictureSize`](#pictureSize) takes. The sizes of objects are in units instead: see [`EntityType`](#EntityType). See [Picture](/learn/from-text-to-picture#picture) in Learn.
+
+```ts
+import type { Size } from "mariner-js";
+
+const shown: Size = { width: 800, height: 400 };
+```
+
 ### ViewEvents {#ViewEvents}
 
 The events a view reports. Each one is listed with what it gives you in [Listen to the view](/api/javascript#listen-to-the-view). They include `click`, `toggle` (a Cmd or Ctrl click), `lasso` (a Shift drag's box), `doubleClick`, `edit`, which fires for each change the user makes in an editable view, moves included, and `live`, which fires when live values arrive, are removed, are shown or hidden, go stale or change colour, after which `metrics` has the news, and `open`, which gives the diagram's name when a label with [`opens`](/reference/block-language#opens) is clicked. Listen with `view.on(event, listener)`, which returns a function that removes the listener. See [View state](/learn/looking-and-changing#view-state) in Learn.
@@ -371,6 +431,17 @@ The registered entity type of this name, or `undefined` if there is none. See [E
 import { getEntityType } from "mariner-js";
 
 const size = getEntityType("server")?.size;
+```
+
+### isWordsType {#isWordsType}
+
+Whether an [`EntityType`](#EntityType) is only words lying flat, as `text` is. It takes what [`getEntityType`](#getEntityType) returns, and is `false` for `undefined`. When it is `true`, the type's `words` are those a new object has. See [Text](/learn/what-is-in-a-diagram#text) in Learn.
+
+```ts
+import { getEntityType, isWordsType } from "mariner-js";
+
+const type = getEntityType("text");
+const words = isWordsType(type) ? type.words : undefined;
 ```
 
 ### primitiveNames {#primitiveNames}

@@ -64,7 +64,7 @@ This lets one diagram serve two readers: the whole network at first sight, and t
 
 ## The complete diagram
 
-```mariner height=640px zoom=0.39
+```mariner height=640px
 %% A company with a head office, two branches and a data centre.
 cloud isp-a "Provider A"
 cloud isp-b "Provider B" [right-of: isp-a, gap: 16]

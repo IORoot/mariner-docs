@@ -2,7 +2,7 @@
 
 A link joins two nodes. It is written as the id it starts from, an operator, and the id it ends at, with an optional label after a colon:
 
-```mariner animate zoom=2
+```mariner animate
 server web "Web"
 database db "Orders"
 web --> db : SQL
@@ -19,7 +19,7 @@ The operator sets the look of the link:
 | `-.->`   | a dotted link with an arrow at the end   |
 | `==>`    | a heavy link with an arrow at the end    |
 
-```mariner zoom=2
+```mariner
 server a "A"
 server b "B"
 server c "C"
@@ -35,7 +35,7 @@ a ==> e
 ## Labels
 The text after the colon is drawn on the link. It runs to the `[` of any attributes, or to the end of the line. A label in quotes may contain spaces, and can be used when the text has a colon or a bracket in it:
 
-```mariner zoom=2
+```mariner
 server web "Web"
 database db "Orders"
 web --> db : "read/write, 20 ms"
@@ -47,7 +47,7 @@ Quoted labels cannot contain a quote mark.
 
 Attributes on a link name where it leaves and arrives. `from` and `to` take a side of the node, as `left`, `top`, `right` or `bottom`, and an optional offset along that side:
 
-```mariner zoom=2
+```mariner
 server web "Web"
 database db "Orders"
 web --> db [from: right, to: left]
@@ -55,7 +55,7 @@ web --> db [from: right, to: left]
 
 `via` gives points the link is routed through, in whole units, as `via: x,y x,y`:
 
-```mariner zoom=2
+```mariner
 server web "Web"
 database db "Orders"
 web --> db [via: 2,6 6,6]
@@ -67,7 +67,7 @@ Each link can also take an `id`, a colour, [`arrowheads`](/reference/block-langu
 
 `arrowSize` and `thickness` are numbers of units, greater than 0 and up to 5. The words `small`, `medium` and `large`, and `thin`, `normal` and `thick`, still work, and mean 1.05, 1.5 and 2.1 units, and 0.12, 0.25 and 0.5 units. Without them a link is 0.1 thick and its arrowhead is 0.5.
 
-```mariner zoom=2
+```mariner
 server a "A"
 server b "B"
 a --> b [thickness: 0.4, arrowSize: 1.2]
@@ -77,7 +77,7 @@ a --> b [thickness: 0.4, arrowSize: 1.2]
 
 Most renderers draw something round a link: a casing, a kerb or a rail, as the renderer's look has it. `outline-color` colours it, and `outline-opacity` sets how solid it is, from 0 to 1. `outline: none` takes it away. `color` only colours the line itself. A renderer with nothing round its links, such as `colour-pencil`, has no outline to colour.
 
-```mariner zoom=2
+```mariner
 %%{ renderer: standard }%%
 server a "A"
 server b "B"
@@ -88,14 +88,14 @@ a --> b [thickness: 0.5, outline-color: red, outline-opacity: 0.5]
 
 A link can end at a point on the ground instead of a node. Write the point as `x,y`. A loose end has no side, so it cannot be a `to:` target.
 
-```mariner zoom=2
+```mariner
 server web "Web"
 web --> 6,4
 ```
 
 Both ends can be points, so a link need not join any node. Such a connection is how the playground draws a line on the ground. It has no node to take an id from, so it is named `connection1`, `connection2` and so on, and it should be given an `id` if live values are to be sent to it. Either end may be the point, and `via` works as it does on any link:
 
-```mariner zoom=2
+```mariner
 server web "Web" [at: 0,0]
 8,0 --> 8,8 [id: road]
 8,4 --> web [to: right]

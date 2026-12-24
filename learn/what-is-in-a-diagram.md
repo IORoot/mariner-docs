@@ -62,7 +62,7 @@ The words shown for a Node or Link. A Node without one shows its id.
 
 ## Text {#text}
 
-An Object that is only words, its Label, lying flat on the ground or a Platform and seen at the diagram's angle. Its size is the box the words wrap in.
+An Object that is only words, its Label, lying flat on the ground or a Platform and seen at the diagram's angle. Its size is the box the words wrap in. See [`text`](/syntax/entity-types#text) in the entity types for an example.
 
 ## Icon {#icon}
 

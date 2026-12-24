@@ -32,10 +32,13 @@ Put a service inside the network only if it really is there. S3, SQS and CloudFr
 
 ## 2. Say what is spread over two zones
 
-An application that runs in two availability zones has two of nearly everything. Draw both if the diagram is about what happens when one fails. If it isn't, draw one, and say so in its label:
+An application that runs in two availability zones has two of nearly everything. Draw both if the diagram is about what happens when one fails. If it isn't, draw one of each, and say so in the label:
 
 ```mariner
-aws-fargate app "**App**\n2 zones, 2 to 10 tasks"
+aws-subnet private "Private subnets" {
+  aws-fargate app "**App**\n2 zones, 2 to 10 tasks"
+  aws-aurora db "**Aurora**\n2 zones, 1 writer" [right-of: app, gap: 14]
+}
 ```
 
 ## 3. Draw the way in
@@ -44,7 +47,7 @@ Start from the user, and draw each hop up to the data. Then add what the applica
 
 ## The complete diagram
 
-```mariner height=640px zoom=0.55
+```mariner height=640px
 %% A web application on AWS.
 client users "Users"
 aws-route-53 dns "DNS" [right-of: users, gap: 14]

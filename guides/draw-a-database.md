@@ -79,7 +79,7 @@ A crowded diagram hides a label that would cover another. If the name of a table
 
 ## The complete diagram
 
-```mariner height=640px zoom=0.62
+```mariner height=640px
 %% The shop's database: who ordered what, and what is left.
 postgresql pg "PostgreSQL" {
   sql-schema sales "sales" {

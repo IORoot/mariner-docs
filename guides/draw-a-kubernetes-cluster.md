@@ -27,7 +27,7 @@ You need to know how to write [nodes](/learn/what-is-in-a-diagram#node) and [lin
 
 Give each namespace a platform. Draw one node for each Deployment, and put the number of replicas in the label. Ten boxes for ten equal Pods tell the reader nothing more than `× 10`.
 
-```mariner height=640px zoom=0.57
+```mariner height=640px
 %% What runs in the cluster, by namespace.
 cloud internet "Internet"
 kubernetes k8s "Production cluster" [below: internet, gap: 12] {
@@ -67,7 +67,7 @@ graf --> prom : queries [id: graf-prom]
 
 Now each platform is a machine. Draw every Pod, because where each one is placed is the point. Give the copies of one Deployment the same colour, so that the eye groups them:
 
-```mariner height=480px zoom=0.7
+```mariner height=480px
 %%{ renderer: clean }%%
 %% Where it runs, by machine.
 switch lan "Cluster network"

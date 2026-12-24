@@ -59,7 +59,7 @@ The other shapes are in [Ends](/syntax/links#ends).
 
 ## The complete diagram
 
-```mariner height=640px zoom=0.65
+```mariner height=640px
 %% The ordering service. Dependencies point at the domain.
 ts-module http "http" {
   ts-class orders-route "OrderRoutes" {

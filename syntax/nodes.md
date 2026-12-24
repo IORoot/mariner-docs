@@ -9,7 +9,7 @@ server web "Web"
 ## The id
 The id names the node so that links and placement can refer to it. An id is one word, and it must be unique in the block. Using an id twice gives `Duplicate id "web"`.
 
-```mariner animate zoom=2
+```mariner animate
 server web "Web"
 server api "API"
 web --> api
@@ -19,7 +19,7 @@ web --> api
 
 The label is the text drawn on the node, in quotes. A node without one shows its id:
 
-```mariner zoom=2
+```mariner
 server web
 server api "API"
 ```
