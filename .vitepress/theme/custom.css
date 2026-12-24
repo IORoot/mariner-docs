@@ -101,6 +101,12 @@
   width: 100%;
 }
 
+/* The theme's paragraphs are taller than a diagram's words, which would then not fit their box. */
+.vp-doc [data-mariner="label"] p {
+  margin: 0;
+  line-height: inherit;
+}
+
 /* The playground is the one link in the top bar that opens an app rather than a page: its text and icon take the
    brand colour so it stands out from the sections beside it. Matched by its address, in the bar and the mobile menu. */
 .VPNav a[href="https://ioroot.github.io/mariner-docs/playground/"] {
