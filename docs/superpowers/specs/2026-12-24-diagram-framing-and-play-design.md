@@ -124,12 +124,12 @@ The docs move to mariner-js 0.4.2 and cover what it adds.
 - Changes to mariner.js itself, including its "Reset view" button and the playground.
 - New renderers, new diagram styles, and a redesign of the code panel.
 - A speed control, a progress bar, or stepping line by line.
-- Animating the Renderers gallery, whose pictures are not live diagrams.
+- A play button in the Renderers gallery. Its 12 diagrams are live, and so are framed like the rest, but they have no code panel to type in or to hold the button.
 - Running the browser check in CI.
 
 ## Further Notes
 
-- "Reset view" is drawn by mariner.js. If it returns to the library's own default camera rather than this framing, that is a library matter: record it and raise it separately.
+- "Reset view" is drawn by mariner.js. It returns to the library's own default camera rather than this framing, which is raised as an issue on mariner.js.
 - The branch `diagram-framing-and-play` exists and already has the 0.4.2 upgrade for the site, uncommitted. The quick starts still ask for `^0.4.1`.
 - Another session is changing the docs at the same time, on the branch `docs-api-guides-extend` in its own worktree. It owns the new API and Extend sections, new guides, their sidebar entries, the cross-link and learning-order checks, and prose corrections on several Syntax, Live data, Quick start and Reference pages. Everything in this spec stays here. Whichever branch merges second takes in the other first, and runs the browser check on any new diagrams.
 - The Renderers gallery is made from the headings under Objects on the Entity types page. A `text` heading there changes all 12 gallery pictures, so either place the example outside that range or redraw them.
