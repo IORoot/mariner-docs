@@ -11,6 +11,7 @@ pnpm install
 pnpm docs:build     # pictures, site, all six checks, and the quick starts
 pnpm check          # the checks alone, against the built site
 pnpm check:diagrams # build, then check that every live diagram fits its frame (needs Chrome)
+pnpm check:stills   # build, then check that every picture matches the live diagram that replaces it (needs Chrome)
 pnpm images         # draw any missing diagram pictures (needs Chrome)
 pnpm dev            # local preview
 ```

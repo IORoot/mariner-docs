@@ -384,7 +384,7 @@ cluster cluster "cluster"
 [Text](/learn/what-is-in-a-diagram#text) is an object that is only words, for a heading over an area or a note beside something. The words are its label, in Markdown or HTML, and they lie flat at the diagram's angle.
 
 ```mariner
-server db "Database"
+database db "Database"
 text note "**Nightly backup**\nKept for 30 days" [right-of: db]
 ```
 

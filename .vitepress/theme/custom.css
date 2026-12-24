@@ -92,6 +92,18 @@
   display: none;
 }
 
+/* The picture is as tall as the live diagram's frame, so it shrinks to fit a narrow one. On a wide page it
+   stays full size, and loses only spare room at its sides where the column is not at its widest. */
+.mariner-live .mariner-picture {
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .mariner-live > .mariner-picture {
+    object-fit: none;
+  }
+}
+
 .mariner-live.is-live > .mariner-picture,
 .mariner-live.is-live > a.mariner-full {
   display: none;
@@ -105,6 +117,11 @@
 .vp-doc [data-mariner="label"] p {
   margin: 0;
   line-height: inherit;
+}
+
+/* The theme's bold is lighter, and so narrower, than in a diagram's picture. */
+.vp-doc [data-mariner="label"] strong {
+  font-weight: bold;
 }
 
 /* The playground is the one link in the top bar that opens an app rather than a page: its text and icon take the
@@ -259,7 +276,7 @@
   position: absolute;
   width: 2px;
   height: 1.15em;
-  margin-left: 1px;
+  margin: 3px 0 0 1px;
   background: var(--vp-c-brand-1);
   vertical-align: text-bottom;
   animation: mariner-caret-blink 1s steps(1) infinite;

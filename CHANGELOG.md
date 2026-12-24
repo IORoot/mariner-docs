@@ -17,6 +17,7 @@
 
 - Corrects errors across the docs, and documents the types that were missing.
 - Fits every live diagram to its frame, whole and centred, on wide and narrow screens.
+- Stops pages moving as their diagrams load, so that a link to a heading lands on it, and matches each still picture to its live diagram.
 
 ### Changes
 

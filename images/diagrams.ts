@@ -1,7 +1,8 @@
 /**
  * Checks every live diagram on the built site as headless Chrome draws it, at desktop and phone widths: that it is
- * drawn, that nothing touches its frame's edge, that it is centred, and that it stays so when its frame changes size. It measures the canvas's pixels and the
- * labels' boxes, and knows nothing of how the site chose the camera.
+ * drawn, that nothing touches its frame's edge, that it is centred, and that it stays so when its frame changes size;
+ * and that its play button types it out with nothing moving, pauses, and ends where it started. It measures the
+ * canvas's pixels, the labels' boxes, the code and the button, and knows nothing of how the site does it.
  *
  *   pnpm check:diagrams                      builds the site, then checks every page
  *   node images/diagrams.ts syntax/links     checks only these pages, as last built
@@ -582,7 +583,7 @@ await withChrome(async (openTab) => {
       await tab.send("Page.addScriptToEvaluateOnNewDocument", {
         source: `(${prepare})(${SPEED}); const STRAY = ${STRAY}, HIDDEN = ${HIDDEN}; const lookAt = ${lookAt};`,
       });
-      // Finished and still: an animated diagram isn't typed out, and traffic doesn't move.
+      // Traffic doesn't move, and the play buttons are there all the same.
       await tab.send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-motion", value: "reduce" }],
       });
