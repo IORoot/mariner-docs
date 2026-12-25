@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "check": "node checks/run.ts",
+    "check": "node scripts/mariner-version.mjs check && node checks/run.ts",
     "images": "node images/build.ts",
     "docs:build": "pnpm images && pnpm build && pnpm check && pnpm --filter \"./quick-starts/*\" build",
     "typecheck": "tsc -p tsconfig.json",
