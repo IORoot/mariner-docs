@@ -15,12 +15,6 @@ const marinerVersion = (
 // then the other projects.
 const base = process.env.SITE_BASE ?? "/";
 
-// The versions this project runs, shown beside the title on every page.
-const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const marinerJs = pkg.dependencies?.["mariner-js"] ?? pkg.devDependencies["mariner-js"];
-const versions = `Mariner.js ${marinerJs}`;
-const pill = "margin-left:8px;padding:1px 8px;border:1px solid var(--vp-c-divider);border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap;color:var(--vp-c-text-2)";
-
 export default defineConfig({
   // The path the site is served from: `/` locally, `/<repo>/` on a project Pages site.
   base,
@@ -47,7 +41,6 @@ export default defineConfig({
   // because VitePress does not check them (spike S2).
   ignoreDeadLinks: false,
   themeConfig: {
-    siteTitle: `mariner.js <span style="${pill}">${versions}</span>`,
     logo: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "mariner.js" },
     nav: [
       { text: "Docs", link: "/syntax/" },
