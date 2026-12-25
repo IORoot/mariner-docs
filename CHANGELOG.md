@@ -5,6 +5,7 @@
 ### Changes
 
 - Pin mariner-js to 0.5.1, build from its release, and update on each release.
+- Show the Mariner.js version in the README, documentation and changelog.
 
 ## 2026-12-24
 
