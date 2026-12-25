@@ -16,6 +16,7 @@ on:
         type: string
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -99,3 +100,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.version.outputs.branch }}
         run: gh pr merge "$BRANCH" --squash --delete-branch
+
+      # A merge made with this run's token does not start the push-triggered deploy, so start it here.
+      - name: Publish the site
+        if: steps.changed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --ref main
