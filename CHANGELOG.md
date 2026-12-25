@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25
+
+### Changes
+
+- Pin mariner-js to 0.5.1, build from its release, and update on each release.
+
 ## 2026-12-24
 
 ### New features
@@ -31,6 +37,7 @@
 ### Changes
 
 - Moves to mariner-js 0.4.1, and says what to use in place of the four renderers it removes.
+
 
 ## 2026-12-23
 
