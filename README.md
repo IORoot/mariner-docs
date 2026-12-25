@@ -1,6 +1,6 @@
 # mariner.js docs
 
-![Mariner.js 0.5.3](https://img.shields.io/badge/Mariner.js-0.5.3-e03a2f) <!-- versions -->
+![Mariner.js 0.5.4](https://img.shields.io/badge/Mariner.js-0.5.4-e03a2f) <!-- versions -->
 
 The documentation site for [mariner.js](https://github.com/IORoot/mariner.js): quick starts, Learn, Guides and Reference. Built with VitePress.
 
