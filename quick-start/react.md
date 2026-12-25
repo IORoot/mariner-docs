@@ -34,8 +34,6 @@ Put this on the first line of `Mariner.tsx`, because the component runs in the b
 "use client";
 ```
 
-You need a version of mariner-js later than 0.4.2. That version leaves out a font file, and Next.js stops the build with `Module not found: Can't resolve '../fonts/…'`. Vite builds without it.
-
 ## Next steps
 
 - **Live values, or an editor.** Keep the [view](/reference/mariner#View) that [`render`](/reference/mariner#render) returns, and call `update` or `setMap` on it. Then the camera stays where the reader left it.

@@ -194,12 +194,52 @@ const theme: Theme = pico8;
 
 ### registerRenderer {#registerRenderer}
 
-Adds a renderer, which the Source's header can then name. `create` is called with `meter`, `animate` and `labels`, and returns the renderer. `theme` is the colours it draws in; without one it takes the pixel renderer's. [Write a renderer](/extend/write-a-renderer) goes through every method. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
+Adds a renderer, which the Source's header can then name. `create` is called with `meter`, `animate` and `labels`, and returns a [`Renderer`](#Renderer). `theme` is the colours it draws in; without one it takes the pixel renderer's. [Write a renderer](/extend/write-a-renderer) goes through every method. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
 
 ```ts fold=1-2
 import { registerRenderer } from "mariner-js";
 declare const create: Parameters<typeof registerRenderer>[1];
 registerRenderer("my-renderer", create);
+```
+
+### recolourRenderer {#recolourRenderer}
+
+Adds a renderer that draws as `from` does, in its theme with `changes`. `changes` must include `name`. `palette`, `shades` and `roles` merge as in [`extendTheme`](#extendTheme). The new renderer is registered as `changes.name`. Giving `from`'s own name recolours that renderer. Throws if there is no renderer `from`. See [Theme](/learn/kinds-of-thing#theme) in Learn.
+
+```ts
+import { recolourRenderer } from "mariner-js";
+
+recolourRenderer("iso-pixel", { name: "night", background: "#101820" });
+```
+
+### Renderer {#Renderer}
+
+What a renderer is: the object that draws a Map. [`registerRenderer`](#registerRenderer) takes a function that returns one. `mount` is called once, then `update` draws the Map. The other methods move the camera, show the selection, find what is under a point, make a picture, and report [`RendererEvents`](#RendererEvents). [Write a renderer](/extend/write-a-renderer) goes through every method. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
+
+```ts
+import type { Renderer } from "mariner-js";
+
+type Mount = Renderer["mount"];
+```
+
+### RendererEvents {#RendererEvents}
+
+The events a [`Renderer`](#Renderer) reports: `click`, `toggle`, `lasso`, `doubleClick`, `open`, `hover`, `camera`, and the edit events `move`, `resize`, `rotate`, `scale`, `connect` and `reshape`. Listen with `on(event, listener)`, which returns a function that removes the listener. Every event is optional. [Write a renderer](/extend/write-a-renderer#events) says what the library does with each. See [View state](/learn/looking-and-changing#view-state) in Learn.
+
+```ts
+import type { RendererEvents } from "mariner-js";
+
+type Click = RendererEvents["click"];
+```
+
+### ViewState {#ViewState}
+
+How the diagram is being looked at, given to a [`Renderer`](#Renderer)'s `update` with the Map and the theme. It holds the [`Camera`](#Camera), the ids of collapsed Platforms, the `selection`, and the `backdrop` if the page has set one. A group selection also has `group` and `groupLinks`. `alone` is set when the selection lights only what it names. `flipped` is set when objects face up in a top view. The Map already shows collapsed Platforms as single blocks, so a renderer need not act on `collapsed`. See [View state](/learn/looking-and-changing#view-state) in Learn.
+
+```ts
+import type { ViewState } from "mariner-js";
+
+type CameraNow = ViewState["camera"];
 ```
 
 ### rendererNames {#rendererNames}
@@ -411,6 +451,41 @@ Adds a pack's entity types and skins. A later pack replaces what an earlier one 
 ```ts fold=1-1
 import { registerEntities } from "mariner-js";
 registerEntities({ types: {} });
+```
+
+### Gadget {#Gadget}
+
+A drawing of one Entity type for every modelled renderer, given in a pack's `skins` under `shared-drawing`. `size` is `[width, height, depth]` of the drawing, in units. `draw` adds the shapes with a [`Brush`](#Brush), in the colours of a [`Paint`](#Paint). [Add entity types](/extend/entity-types#_2-draw-it-for-the-3d-renderers) makes one. See [Skin](/learn/kinds-of-thing#skin) in Learn.
+
+```ts
+import type { Gadget } from "mariner-js";
+
+const drawing: Gadget = {
+  size: [6, 5, 4],
+  draw(brush, paint) {
+    brush.box(paint.body, [0, 0, 0], [6, 5, 4]);
+  },
+};
+```
+
+### Brush {#Brush}
+
+The shapes a [`Gadget`](#Gadget) is drawn with. `box`, `cylinder`, `ball`, `ring`, `beam`, `slab` and `screen` add a shape. `move` draws a part that moves. Units are those of the gadget's `size`: `x` is right, `y` is up and `z` is towards the front. [Add entity types](/extend/entity-types#_2-draw-it-for-the-3d-renderers) lists each call. See [Skin](/learn/kinds-of-thing#skin) in Learn.
+
+```ts
+import type { Brush } from "mariner-js";
+
+type Box = Brush["box"];
+```
+
+### Paint {#Paint}
+
+The colours a [`Gadget`](#Gadget) is drawn in. `body`, `accent` and `light` are the type's colour roles, already worked out from the diagram, the type and the renderer. `dark`, `metal`, `red`, `amber`, `blue`, `green` and `white` are the rest. Use these instead of fixed colours, so that a colour in the diagram still applies. See [Colour role](/learn/kinds-of-thing#colour-role) in Learn.
+
+```ts
+import type { Paint } from "mariner-js";
+
+type Body = Paint["body"];
 ```
 
 ### entityTypeNames {#entityTypeNames}

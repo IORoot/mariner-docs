@@ -6,7 +6,7 @@
     "build": "tsc --noEmit -p . && vite build"
   },
   "dependencies": {
-    "mariner-js": "^0.4.2",
+    "mariner-js": "^0.4.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

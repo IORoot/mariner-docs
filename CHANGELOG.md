@@ -4,6 +4,7 @@
 
 ### New features
 
+- Moves to mariner-js 0.4.3, and documents `recolourRenderer` and the types for writing a renderer and a shared drawing.
 - Adds an API section: every endpoint of the update server and the MCP server, and the JavaScript API by task.
 - Adds an Extend section: entity types, icons and colours, writing a renderer, and contributing a look.
 - Adds seven guides to drawing software stacks, code, services, cloud applications, Kubernetes, large infrastructures and linked diagrams.

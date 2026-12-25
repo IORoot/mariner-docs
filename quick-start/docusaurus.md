@@ -2,8 +2,6 @@
 
 Draw every `mariner` block in your Docusaurus pages. Docusaurus shows all code blocks with one component of its theme, so you wrap that component and draw the diagrams yourself.
 
-You need a version of mariner-js later than 0.4.2. That version leaves out a font file, and Docusaurus stops the build with `Module not found: Can't resolve '../fonts/…'`.
-
 ```sh
 npm install mariner-js
 ```

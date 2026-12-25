@@ -6,6 +6,7 @@ Mariner is made to be added to. You can give it new things to draw and new ways 
 | --- | --- | --- |
 | A new kind of thing, such as `till` or `robot-arm` | [`registerEntities`](/reference/mariner#registerEntities) | [Add entity types](/extend/entity-types) |
 | A logo or a symbol to put on things | [`registerIcons`](/reference/mariner#registerIcons) | [Add icons and colours](/extend/icons-and-colours) |
+| A built-in look in your colours | [`recolourRenderer`](/reference/mariner#recolourRenderer) | [Add icons and colours](/extend/icons-and-colours) |
 | A whole new look | [`registerRenderer`](/reference/mariner#registerRenderer) | [Write a renderer](/extend/write-a-renderer) |
 | A look for everyone who uses Mariner | A pull request | [Contribute to the library](/extend/contribute) |
 

@@ -42,13 +42,14 @@ The first of these that gives a colour wins:
 3. The renderer's [theme](/learn/kinds-of-thing#theme), for that type.
 4. The renderer's theme, for every type.
 
-So there are three ways to use your own colours:
+So there are four ways to use your own colours:
 
 | To colour | Do this |
 | --- | --- |
 | Some nodes in one diagram | Write [`color`](/syntax/colours) in the text. |
 | Your own types, everywhere | Give the type [`colours`](/extend/entity-types#_1-name-the-type). |
 | Everything your own renderer draws | Give [`registerRenderer`](/reference/mariner#registerRenderer) a [`Theme`](/reference/mariner#Theme). |
+| A built-in renderer, in your colours | Call [`recolourRenderer`](/reference/mariner#recolourRenderer). |
 
 To give a built-in type new colours, register it again with [`getEntityType`](/reference/mariner#getEntityType) and your changes:
 
@@ -83,4 +84,12 @@ registerRenderer("plan", createPlan, paper);
 
 `palette` gives names to colours. `roles` says which name each part takes: `body` is for every type, and `database.body` is for one. Keep the names that are there already, because diagrams use them, as in `color: teal`.
 
-The theme of a built-in renderer can't be changed from a page. A new version of a built-in look is made [in the library](/extend/contribute).
+To draw a built-in renderer in other colours, call [`recolourRenderer`](/reference/mariner#recolourRenderer). Give it the renderer's name and the changes, including `name`. A new `name` adds a renderer. The same name recolours the built-in one:
+
+```ts
+import { recolourRenderer } from "mariner-js";
+
+recolourRenderer("iso-pixel", { name: "night", background: "#101820", text: "#f4f1ea" });
+```
+
+A new version of a built-in look, with its own models, is made [in the library](/extend/contribute).

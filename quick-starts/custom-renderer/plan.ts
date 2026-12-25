@@ -1,9 +1,15 @@
 /** A renderer that draws a plan: the diagram from straight above, in SVG. */
-import { type Camera, type ElementRef, getEntityType, type registerRenderer, richText, type Theme } from "mariner-js";
+import {
+  type Camera,
+  type ElementRef,
+  getEntityType,
+  type registerRenderer,
+  type Renderer,
+  richText,
+  type Theme,
+} from "mariner-js";
 
-// The package does not export these two types, so they are read off the function that takes them.
 type CreateRenderer = Parameters<typeof registerRenderer>[1];
-type Renderer = ReturnType<CreateRenderer>;
 type Shown = Parameters<Renderer["update"]>;
 
 /** Screen px to a unit at zoom 1, as in the built-in renderers. */

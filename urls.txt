@@ -439,6 +439,7 @@
 /reference/mariner#Backdrop
 /reference/mariner#BackdropGrid
 /reference/mariner#Band
+/reference/mariner#Brush
 /reference/mariner#Camera
 /reference/mariner#ColourPickerOptions
 /reference/mariner#DEFAULT_ARROW_SIZE
@@ -450,6 +451,7 @@
 /reference/mariner#EntityPack
 /reference/mariner#EntityType
 /reference/mariner#FONTS
+/reference/mariner#Gadget
 /reference/mariner#HEAD_SHAPES
 /reference/mariner#HeadShape
 /reference/mariner#LINE_STYLES
@@ -468,11 +470,14 @@
 /reference/mariner#NODE_SIDES
 /reference/mariner#NodeMove
 /reference/mariner#POSITIONS
+/reference/mariner#Paint
 /reference/mariner#ParseError
 /reference/mariner#PictureFormat
 /reference/mariner#PictureOptions
 /reference/mariner#Point
 /reference/mariner#RenderOptions
+/reference/mariner#Renderer
+/reference/mariner#RendererEvents
 /reference/mariner#RunOptions
 /reference/mariner#SectionGroup
 /reference/mariner#SectionName
@@ -488,6 +493,7 @@
 /reference/mariner#UpdateHandlerOptions
 /reference/mariner#View
 /reference/mariner#ViewEvents
+/reference/mariner#ViewState
 /reference/mariner#VoxelSkin
 /reference/mariner#ago
 /reference/mariner#camera
@@ -523,6 +529,7 @@
 /reference/mariner#pictureSize
 /reference/mariner#previousFor
 /reference/mariner#primitiveNames
+/reference/mariner#recolourRenderer
 /reference/mariner#registerEntities
 /reference/mariner#registerIcons
 /reference/mariner#registerRenderer

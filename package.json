@@ -17,7 +17,7 @@
     "check:stills": "vitepress build && node images/stills.ts"
   },
   "dependencies": {
-    "mariner-js": "^0.4.2",
+    "mariner-js": "^0.4.3",
     "vitepress": "1.6.4"
   },
   "devDependencies": {

@@ -18,7 +18,7 @@ Find what you see, and try the fixes in order. A diagram that can't be read show
 
 ## The build stops
 
-**`Can't resolve '../fonts/departure-mono-latin-400-normal.woff2'`.** mariner-js 0.4.2 leaves out this file. Next.js, Docusaurus and other sites built with webpack or Turbopack need a later version. If you have updated and still see it, clear the build cache: `npx docusaurus clear`, or delete `.next`.
+**`Can't resolve '../fonts/departure-mono-latin-400-normal.woff2'`.** mariner-js 0.4.2 left out this file. Update to 0.4.3 or later. If you have updated and still see it, clear the build cache: `npx docusaurus clear`, or delete `.next`.
 
 **`No "exports" main defined` or `ERR_PACKAGE_PATH_NOT_EXPORTED`.** mariner-js can't be loaded with `require`. Use `import`, in a file that is a module.
 

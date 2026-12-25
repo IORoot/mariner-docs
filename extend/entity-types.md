@@ -54,21 +54,12 @@ registerEntities({
 Every built-in renderer except `iso-pixel` can draw one shared model. You describe it once, as simple shapes, and each renderer makes them in its own material. The model goes in the pack's `skins`, under the name `shared-drawing`:
 
 ```ts
-import { registerEntities } from "mariner-js";
+import { type Gadget, registerEntities } from "mariner-js";
 
-type Point = readonly [x: number, y: number, z: number];
-
-/** The parts of the brush this model uses. The package does not export its type. */
-interface Brush {
-  box(colour: string, min: Point, max: Point, options?: { bevel?: number; glow?: boolean }): void;
-  screen(colour: string, centre: Point, width: number, height: number): void;
-}
-type Paint = Readonly<Record<"body" | "accent" | "light" | "dark" | "metal", string>>;
-
-const drawing = {
+const drawing: Gadget = {
   // Width, height, depth. Take care: the type's own size has depth before height.
   size: [6, 5, 4],
-  draw(brush: Brush, paint: Paint) {
+  draw(brush, paint) {
     brush.box(paint.body, [0, 0, 0], [6, 3, 4]);
     brush.box(paint.accent, [0.5, 3, 2.2], [5.5, 3.2, 3.8]);
     brush.box(paint.body, [0, 3, 0], [6, 5, 1.6]);
@@ -81,9 +72,9 @@ registerEntities({ skins: { "shared-drawing": { till: drawing } } });
 
 `x` goes right, `y` goes up and `z` comes towards the front. All of them are in units, and the model should fill its size.
 
-`paint` has the type's colour roles, already worked out from the diagram, the type and the renderer. It also has `dark`, `metal`, `red`, `amber`, `blue`, `green` and `white`. Use `paint` instead of fixed colours, so that `color.accent: red` works.
+`paint` is a [`Paint`](/reference/mariner#Paint): the type's colour roles, already worked out from the diagram, the type and the renderer. It also has `dark`, `metal`, `red`, `amber`, `blue`, `green` and `white`. Use `paint` instead of fixed colours, so that `color.accent: red` works.
 
-The brush can draw:
+The [`Brush`](/reference/mariner#Brush) can draw:
 
 | Call | What it draws |
 | --- | --- |
@@ -98,9 +89,7 @@ The brush can draw:
 
 `glow: true` in the options of a box, cylinder, ball or ring makes it a lamp.
 
-::: warning
-The `shared-drawing` skin is not part of the package's types, so TypeScript can't check it for you. A change to it may come in any release. Check your models again after you update `mariner-js`.
-:::
+A drawing is a [`Gadget`](/reference/mariner#Gadget). TypeScript checks it against that type.
 
 ## 3. Draw it for iso-pixel
 
@@ -166,10 +155,10 @@ const iconSlots: EntityType["iconSlots"] = [{ name: "badge", face: "front", u: 0
 A [pack](/learn/kinds-of-thing#pack) is the object that [`registerEntities`](/reference/mariner#registerEntities) takes. Keep your types and all their skins in one [`EntityPack`](/reference/mariner#EntityPack), in a module of its own, so that a page adds everything with one call:
 
 ```ts
-import type { EntityPack, EntityType, VoxelSkin } from "mariner-js";
+import type { EntityPack, EntityType, Gadget, VoxelSkin } from "mariner-js";
 declare const till: EntityType;
 declare const voxels: VoxelSkin;
-declare const drawing: object;
+declare const drawing: Gadget;
 
 export const shopPack: EntityPack = {
   types: { till },

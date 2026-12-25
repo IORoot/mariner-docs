@@ -36,13 +36,12 @@ A renderer is a function that returns an object with these methods:
 | `on(event, listener)` | At any time. | Call the listener on each event. Return a function that stops it. |
 | `dispose()` | At the end. | Remove everything you added to the page. |
 
-The package doesn't export the type of this object. Take it from [`registerRenderer`](/reference/mariner#registerRenderer) instead, and TypeScript will check every method:
+The object is a [`Renderer`](/reference/mariner#Renderer). Import it, and TypeScript will check every method:
 
 ```ts
-import type { registerRenderer } from "mariner-js";
+import type { Renderer } from "mariner-js";
 
-type CreateRenderer = Parameters<typeof registerRenderer>[1];
-type Renderer = ReturnType<CreateRenderer>;
+type Mount = Renderer["mount"];
 ```
 
 ## What you are given to draw
@@ -56,7 +55,7 @@ type Renderer = ReturnType<CreateRenderer>;
 - Each link has a `path`: a list of corners, from one end to the other. Join them with straight lines.
 - A node with a `childCount` is a collapsed platform. The number is how many nodes it holds.
 
-**The [view state](/learn/looking-and-changing#view-state)**, with the `camera`, the `selection`, and the `backdrop` if the page has set one.
+**The [view state](/learn/looking-and-changing#view-state)**, a [`ViewState`](/reference/mariner#ViewState), with the `camera`, the `selection`, and the `backdrop` if the page has set one.
 
 **The [theme](/learn/kinds-of-thing#theme)**. A node's `colors` are written as in the text, so a colour is either a CSS colour or a name from `theme.palette`. When there is none, look in `theme.roles`.
 
@@ -88,7 +87,7 @@ The camera's fifth number is its pitch, and 90 is straight down. This renderer a
 
 ## Events
 
-Call your listeners with these. Report only what your renderer supports, because every event is optional:
+Call your listeners with these, the events of [`RendererEvents`](/reference/mariner#RendererEvents). Report only what your renderer supports, because every event is optional:
 
 | Event | Payload | What the library does with it |
 | --- | --- | --- |
