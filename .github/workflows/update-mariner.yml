@@ -61,6 +61,10 @@ jobs:
         run: |
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Already on this version."; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
+      - name: Show the version in the README and changelog
+        if: steps.changed.outputs.changed == 'true'
+        run: node scripts/mariner-version.mjs write
+
       # The same checks the site's publish job runs, against the library release this version names.
       - name: Checks
         if: steps.changed.outputs.changed == 'true'
@@ -85,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json pnpm-lock.yaml
+          git add package.json pnpm-lock.yaml README.md
           git commit -m "Update mariner-js to $V"
           git pull --rebase --autostash origin main
           git push origin HEAD:main
