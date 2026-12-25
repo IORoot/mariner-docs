@@ -74,10 +74,9 @@ jobs:
 
       # The library and the poller are checked out beside the docs: the checks read their source, and the
       # playground is built from the library.
-      - uses: actions/checkout@v4
-        with:
-          repository: IORoot/mariner.js
-          path: mariner
+      # The library is the release the package.json names, so the playground and the checks match the npm package.
+      - name: Check out the library at that release
+        run: git clone --depth 1 --branch "mariner-js-v$(node -p "require('./package.json').dependencies['mariner-js']")" https://github.com/IORoot/mariner.js.git mariner
 
       - uses: actions/checkout@v4
         with:
