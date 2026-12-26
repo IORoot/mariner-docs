@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { deflateRawSync } from "node:zlib";
 import { MARINER } from "../checks/lib.ts";
 
-const PLAYGROUND = "https://ioroot.github.io/mariner-docs/playground/";
+const PLAYGROUND = "https://marinerjs.com/playground/";
 const src = join(MARINER, "packages/playground/src");
 
 /** The templates in the Library's order. Read as text, because the module needs Vite's `?raw` imports. */

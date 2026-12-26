@@ -45,7 +45,7 @@ export default defineConfig({
     nav: [
       { text: "Docs", link: "/syntax/" },
       // The playground is a separate app built into the site, not a docs page, so the link is the full address.
-      { text: "Playground", link: "https://ioroot.github.io/mariner-docs/playground/" },
+      { text: "Playground", link: "https://marinerjs.com/playground/" },
     ],
     sidebar: [
       {

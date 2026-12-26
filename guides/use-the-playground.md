@@ -1,6 +1,6 @@
 # Use the playground
 
-The [playground](https://ioroot.github.io/mariner-docs/playground/) draws a diagram from text, and lets you change it on screen. Every change made on screen is an [Edit](/learn/looking-and-changing#edit), written back into the text, so the text is always the whole record. This guide walks through what is in it. To run it yourself, see [Run the playground locally](/guides/run-the-playground).
+The [playground](https://marinerjs.com/playground/) draws a diagram from text, and lets you change it on screen. Every change made on screen is an [Edit](/learn/looking-and-changing#edit), written back into the text, so the text is always the whole record. This guide walks through what is in it. To run it yourself, see [Run the playground locally](/guides/run-the-playground).
 
 ## Opening Mariner
 

@@ -1,6 +1,6 @@
 name: Publish docs
 
-# Checks the docs, builds the site, and deploys it to GitHub Pages at https://ioroot.github.io/mariner-docs/.
+# Checks the docs, builds the site, and deploys it to GitHub Pages at https://marinerjs.com/.
 # The repository's Pages source is set to GitHub Actions, so the built-in token deploys it.
 
 on:
@@ -66,10 +66,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # The pictures are committed, so the build draws nothing. The site is served from /mariner-docs/.
+      # The pictures are committed, so the build draws nothing. The site is served from the root of marinerjs.com.
       - name: Build the site
-        env:
-          SITE_BASE: /mariner-docs/
         run: pnpm build
 
       # The library and the poller are checked out beside the docs: the checks read their source, and the
@@ -96,13 +94,13 @@ jobs:
           MARINER_POLLER_REPO: ${{ github.workspace }}/mariner-poller
         run: pnpm check
 
-      # The playground is served beside the docs, at /mariner-docs/playground/.
+      # The playground is served beside the docs, at /playground/.
       - name: Build the playground
         working-directory: mariner
         run: |
           pnpm install --frozen-lockfile
           cd packages/playground
-          pnpm exec vite build --base /mariner-docs/playground/ --outDir "$GITHUB_WORKSPACE/.vitepress/dist/playground" --emptyOutDir
+          pnpm exec vite build --base /playground/ --outDir "$GITHUB_WORKSPACE/.vitepress/dist/playground" --emptyOutDir
 
       # A missing page would otherwise only show up as a 404 on the live site.
       - name: Check the site is complete

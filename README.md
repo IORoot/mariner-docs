@@ -18,7 +18,7 @@ pnpm images         # draw any missing diagram pictures (needs Chrome)
 pnpm dev            # local preview
 ```
 
-`SITE_BASE=/mariner-docs/ pnpm build` builds for GitHub Pages at that path.
+`pnpm build` builds the site for GitHub Pages at https://marinerjs.com/ (the root path).
 
 ## Layout
 

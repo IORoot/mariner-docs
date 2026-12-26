@@ -4,7 +4,7 @@
  *
  *   pnpm shot <url> <file.png> [width height] [wait ms]    (default 1280 x 800, wait 3000)
  *
- * Example: pnpm shot https://ioroot.github.io/mariner-docs/syntax/ /tmp/syntax.png
+ * Example: pnpm shot https://marinerjs.com/syntax/ /tmp/syntax.png
  */
 import { writeFileSync } from "node:fs";
 import { sleep, withChrome } from "./chrome.ts";

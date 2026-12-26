@@ -73,13 +73,13 @@ jobs:
         run: |
           pnpm typecheck
           pnpm format:check
-          SITE_BASE=/mariner-docs/ pnpm build
+          pnpm build
           git clone --depth 1 --branch "mariner-js-v$V" https://github.com/IORoot/mariner.js.git mariner
           git clone --depth 1 https://github.com/IORoot/mariner-poller.git mariner-poller
           (cd mariner && pnpm install --frozen-lockfile)
           (cd mariner-poller && pnpm install --frozen-lockfile --ignore-workspace)
           MARINER_REPO="$PWD/mariner" MARINER_POLLER_REPO="$PWD/mariner-poller" pnpm check
-          (cd mariner/packages/playground && pnpm exec vite build --base /mariner-docs/playground/ --outDir "$PWD/../../../.vitepress/dist/playground" --emptyOutDir)
+          (cd mariner/packages/playground && pnpm exec vite build --base /playground/ --outDir "$PWD/../../../.vitepress/dist/playground" --emptyOutDir)
           test -f .vitepress/dist/index.html && test -f .vitepress/dist/syntax/index.html && test -f .vitepress/dist/playground/index.html
 
       - name: Commit to main once the checks pass

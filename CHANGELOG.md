@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26
+
+### Changes
+
+- The docs and the playground are at https://marinerjs.com/ rather than the GitHub Pages address.
+
 ## 2026-12-25
 
 ### Changes
