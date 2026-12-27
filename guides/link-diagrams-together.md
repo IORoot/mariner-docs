@@ -4,11 +4,11 @@ Infrastructure, the software on it and the code in that are three different pict
 
 You need two diagrams or more. [Draw a software stack](/guides/draw-a-software-stack) and [Draw how code is laid out](/guides/draw-the-layout-of-code) make two that go together.
 
-## 1. Choose the levels
+## 1. Choose the tiers
 
 Each diagram should answer one question:
 
-| Level | Question | Types to use |
+| Tier | Question | Types to use |
 | --- | --- | --- |
 | Infrastructure | Which machines are there, and how are they connected? | `server`, `rack`, `subnet`, cloud products |
 | Software | What runs on this machine? | `ubuntu`, `nginx`, `postgresql`, `application` |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27
+
+### New features
+
+- Documents levels and layers, platform labels and their settings, and the mariner-js functions for Maps with levels.
+
 ## 2026-12-26
 
 ### Changes

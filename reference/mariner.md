@@ -242,6 +242,16 @@ import type { ViewState } from "mariner-js";
 type CameraNow = ViewState["camera"];
 ```
 
+### LayerRef {#LayerRef}
+
+A Level and one of its Layers, by their places: `level` is an index into a Map's `levels`, and `layer` an index into that Level's `layers`. See [Layer](/learn/what-is-in-a-diagram#layer) in Learn.
+
+```ts
+import type { LayerRef } from "mariner-js";
+
+const second: LayerRef = { level: 0, layer: 1 };
+```
+
 ### rendererNames {#rendererNames}
 
 The names of every registered renderer, in the order they were registered. See [Renderer](/learn/from-text-to-picture#renderer) in Learn.
@@ -357,6 +367,48 @@ What is at a point of the view: the topmost `node` there, the `link` that a clic
 import type { Location } from "mariner-js";
 
 const at: Location = { node: "web", x: 2.5, y: -1 };
+```
+
+### MapLevel {#MapLevel}
+
+A self-contained part of a diagram, such as a floor, with its `name` and its `layers`, of which there is at least one. A Map with Levels has them in its `levels`, and its `nodes` and `links` are those of the first Layer of the first. See [Level](/learn/what-is-in-a-diagram#level) in Learn.
+
+```ts
+import type { MapLevel } from "mariner-js";
+
+type Layers = MapLevel["layers"];
+```
+
+### MapLayer {#MapLayer}
+
+One set of Links over a Level's Nodes, with the `nodes` and `links` laid out for it. Its `name` is absent for the only Layer of a Level with no `layer` blocks. See [Layer](/learn/what-is-in-a-diagram#layer) in Learn.
+
+```ts
+import type { MapLayer } from "mariner-js";
+
+type Name = MapLayer["name"];
+```
+
+### mapOfLayer {#mapOfLayer}
+
+The Map with the Nodes and Links of one Layer, found by a [`LayerRef`](#LayerRef). It defaults to the first Layer of the first Level, and a Map without Levels is returned as it is. See [Layer](/learn/what-is-in-a-diagram#layer) in Learn.
+
+```ts
+import { mapOfLayer, type MarinerMap } from "mariner-js";
+
+declare const map: MarinerMap;
+const second = mapOfLayer(map, { level: 0, layer: 1 });
+```
+
+### everyElement {#everyElement}
+
+Every Node and Link of a Map, on any Level and Layer. A Node or Link that two Layers share is listed once for each of them. See [Level](/learn/what-is-in-a-diagram#level) in Learn.
+
+```ts
+import { everyElement, type MarinerMap } from "mariner-js";
+
+declare const map: MarinerMap;
+const all = everyElement(map);
 ```
 
 ## Editing the Source
@@ -610,6 +662,17 @@ How a label is set: its `size`, `color` and `background` (palette names, CSS col
 import type { LabelLook } from "mariner-js";
 
 const look: LabelLook = { size: 14, color: "#ffffff", font: "sans" };
+```
+
+### debossOn {#debossOn}
+
+Whether a Platform has a [platform label](/learn/what-is-in-a-diagram#platform-label): its own `deboss` setting, else the Header's, else yes. Pass the Map's `header` and the Node.
+
+```ts
+import { debossOn, type MarinerMap } from "mariner-js";
+
+declare const map: MarinerMap;
+const labelled = map.nodes.filter((node) => debossOn(map.header, node));
 ```
 
 ### fontChoices {#fontChoices}

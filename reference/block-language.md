@@ -215,6 +215,38 @@ Makes the label open another diagram, named as `opens: "Shop code"`. On a Node o
 application shop "Shop" [opens: "Shop code"]
 ```
 
+### deboss {#deboss}
+
+Writes a Platform's Label flat on its top face, as its Platform label. On by default. `deboss: off` turns it off for this Platform, and in the Header it turns it off for the whole diagram. A Platform's own setting wins over the Header's. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+
+```mariner
+region q "Q" [deboss: off]
+```
+
+### deboss-size {#deboss-size}
+
+The letter size of a Platform label, in Units. It takes a number above 0, and is 2 unless said. Set in the Header it applies to the whole diagram. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+
+```mariner
+region q "Q" [deboss-size: 3]
+```
+
+### deboss-align {#deboss-align}
+
+Where a Platform label sits along its face: `left`, `center` or `right`. Set in the Header it applies to the whole diagram. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+
+```mariner
+region q "Q" [deboss-align: center]
+```
+
+### deboss-color {#deboss-color}
+
+The colour of a Platform label, as a colour name or a hex value. Set in the Header it applies to the whole diagram. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+
+```mariner
+region q "Q" [deboss-color: #ff8800]
+```
+
 ## Link attributes
 
 A link is written as `a --> b : label [attributes]`. The attributes take the same form as a Node's.

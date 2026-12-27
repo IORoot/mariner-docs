@@ -60,6 +60,10 @@ What moves along a Link to show which way it flows. The names it can take are li
 
 The words shown for a Node or Link. A Node without one shows its id.
 
+## Platform label {#platform-label}
+
+A Platform's Label, written flat on its top face along the edge from the bottom corner to the right corner. It is shown beside the floating Label, not instead of it. Every Platform has one unless it is turned off, for the whole diagram or for one Platform, with [`deboss`](/reference/block-language#deboss). Its letters are sized, aligned and coloured with [`deboss-size`](/reference/block-language#deboss-size), [`deboss-align`](/reference/block-language#deboss-align) and [`deboss-color`](/reference/block-language#deboss-color).
+
 ## Text {#text}
 
 An Object that is only words, its Label, lying flat on the ground or a Platform and seen at the diagram's angle. Its size is the box the words wrap in. See [`text`](/syntax/entity-types#text) in the entity types for an example.
@@ -67,3 +71,11 @@ An Object that is only words, its Label, lying flat on the ground or a Platform 
 ## Icon {#icon}
 
 A small picture placed on a face of a Node.
+
+## Level {#level}
+
+A self-contained part of a diagram with its own Nodes and Links, such as a floor or a building. A diagram can hold several Levels, written as `level "Building 1" { ... }`, and one is shown at a time. The first Level opens first. A stack of plates in the bottom right switches between them.
+
+## Layer {#layer}
+
+One named set of Links over a Level's Nodes, such as network or power, written as `layer "Network" { ... }` inside a Level. One Layer is shown at a time, so Links that would cross on one picture can each have a Layer of their own. A Link outside any Layer shows on all of its Level's Layers.
