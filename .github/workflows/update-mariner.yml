@@ -55,6 +55,8 @@ jobs:
         run: |
           sed -i "s/\"mariner-js\": \"[^\"]*\"/\"mariner-js\": \"$V\"/" package.json
           pnpm install --lockfile-only
+          # The checks read mariner-js from node_modules, so install the new version there too.
+          pnpm install --frozen-lockfile
 
       - name: Stop if nothing changed
         id: changed
