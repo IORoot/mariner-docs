@@ -6,6 +6,8 @@
 
 - The docs have search, from the header or with Cmd-K or Ctrl-K.
 - The home page has eight cards with pictures, linking to the main features.
+- The home page has a Try it button, which opens the playground.
+- A link to the site shows a picture and a description where it is shared.
 
 ### Changes
 
