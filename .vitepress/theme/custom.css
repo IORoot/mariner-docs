@@ -114,6 +114,39 @@
   width: 100%;
 }
 
+/* An editable diagram's source: a box that reads like a code panel, under the diagram. */
+.mariner-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 8em;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+  line-height: 1.7;
+  white-space: pre;
+  tab-size: 2;
+  overflow: auto;
+  resize: vertical;
+}
+
+.mariner-input:focus {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -1px;
+}
+
+.mariner-error {
+  margin: 8px 0 0;
+  color: var(--vp-c-danger-1);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
 /* Until it is drawn it lies unseen over its picture, where it has the size it will be shown at. */
 .mariner-live:not(.is-live) .mariner {
   position: absolute;

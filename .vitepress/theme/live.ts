@@ -28,7 +28,7 @@ const loadMariner = () => {
 /** What the page holds for one live diagram: its source `pre`, and what is drawn in its place while it is shown. */
 interface Slot {
   readonly holder: HTMLElement;
-  readonly pre: HTMLPreElement;
+  readonly pre: HTMLElement;
   /** The play button on its code panel. */
   player?: Player | undefined;
   /** The element the diagram is drawn in, while it is on the page. */
@@ -36,7 +36,63 @@ interface Slot {
   view?: View | undefined;
   /** Draws what has been typed of it, once it is drawn. */
   drawing?: Promise<DrawTyped | undefined> | undefined;
+  /** An editable diagram's source is typed in its box: it redraws from that as the reader types. */
+  editable?: boolean;
+  /** Shows a Map in the diagram, once it is drawn, and the source that it was drawn from. */
+  show?: ((map: MarinerMap) => void) | undefined;
+  shown?: string | undefined;
+  /** The pause after the last key, before an editable diagram redraws. */
+  timer?: number | undefined;
 }
+
+/** The source of a diagram: the text of its code, or what is typed in an editable one's box. */
+const sourceOf = (pre: HTMLElement): string =>
+  pre instanceof HTMLTextAreaElement ? pre.value : (pre.textContent ?? "");
+
+/** Shows, under an editable diagram, why its source does not parse. Nothing shows once it does. */
+const setError = (slot: Slot, message?: string): void => {
+  let note = slot.holder.querySelector<HTMLElement>(".mariner-error");
+  if (!message) {
+    note?.remove();
+    return;
+  }
+  if (!note) {
+    note = document.createElement("p");
+    note.className = "mariner-error";
+    note.setAttribute("role", "status");
+    slot.holder.append(note);
+  }
+  note.textContent = message;
+};
+
+/**
+ * Redraws an editable diagram from what is typed in its box, once the reader has paused. A source that does not parse
+ * leaves the last diagram drawn, with the reason under it.
+ */
+const redraw = async (slot: Slot): Promise<void> => {
+  const source = sourceOf(slot.pre);
+  if (!slot.element) return;
+  // The first source did not parse, so there is no Map to update: draw it again from scratch.
+  if (!slot.show) {
+    take(slot);
+    slot.drawing = draw(slot);
+    return;
+  }
+  if (source === slot.shown) return;
+  const { parse } = await loadMariner();
+  let map: MarinerMap;
+  try {
+    map = await parse(source);
+  } catch (error) {
+    if (sourceOf(slot.pre) === source) setError(slot, error instanceof Error ? error.message : String(error));
+    return;
+  }
+  // A later key has its own redraw, which takes this one's place.
+  if (sourceOf(slot.pre) !== source || !slot.show) return;
+  setError(slot);
+  slot.shown = source;
+  slot.show(map);
+};
 
 /**
  * Fits a diagram to its frame, and again when the frame changes size, until the reader moves the camera. Returns what
@@ -116,14 +172,15 @@ const draw = async (slot: Slot): Promise<DrawTyped | undefined> => {
   const element = document.createElement("div");
   element.className = "mariner";
   element.style.height = slot.pre.dataset.height!;
-  slot.holder.append(element);
+  // Before the source, which an editable diagram's box follows.
+  slot.holder.insertBefore(element, slot.pre);
   slot.element = element;
   /** It may scroll away meanwhile. */
   const isWanted = () => slot.element === element;
   try {
     const library = await loadMariner();
     const { parse, render } = library;
-    const source = slot.pre.textContent ?? "";
+    const source = sourceOf(slot.pre);
     // A source that doesn't parse goes to `render` as it is, which shows what is wrong.
     const map = await parse(source).catch(() => undefined);
     if (!isWanted()) return undefined;
@@ -135,9 +192,14 @@ const draw = async (slot: Slot): Promise<DrawTyped | undefined> => {
     slot.view = view;
     let drawing: DrawTyped | undefined;
     if (!map) slot.player?.remove();
-    else if (view) drawing = drawTyped(map, source, keepFramed(view, element, map, library), library);
+    else if (view && slot.editable) {
+      slot.show = keepFramed(view, element, map, library);
+      slot.shown = source;
+    } else if (view) drawing = drawTyped(map, source, keepFramed(view, element, map, library), library);
     else throw new Error(element.textContent ?? "");
     slot.holder.classList.add("is-live");
+    // Typing that happened while it was being drawn has not reached it yet.
+    if (slot.show) void redraw(slot);
     return drawing;
   } catch (error) {
     if (isWanted()) take(slot);
@@ -152,6 +214,8 @@ const take = (slot: Slot): void => {
   slot.view?.dispose();
   slot.view = undefined;
   slot.drawing = undefined;
+  slot.show = undefined;
+  slot.shown = undefined;
   slot.element?.remove();
   slot.element = undefined;
   slot.holder.classList.remove("is-live");
@@ -182,13 +246,20 @@ export const drawLive = (): void => {
   );
   observer.disconnect();
   for (const holder of document.querySelectorAll<HTMLElement>(".mariner-live")) {
-    const pre = holder.querySelector<HTMLPreElement>("pre.mariner");
+    const pre = holder.querySelector<HTMLElement>("pre.mariner, textarea.mariner-input");
     if (!pre) continue;
     const example = holder.closest(".mariner-example");
     const slot: Slot = { holder, pre };
     const panel = example?.querySelector<HTMLElement>(".language-mariner-source");
     // Focus may bring a button into view, and a key press it, before the observer says so.
     if (panel) slot.player = addPlayer(panel, () => (slot.drawing ??= draw(slot)));
+    if (pre instanceof HTMLTextAreaElement) {
+      slot.editable = true;
+      pre.addEventListener("input", () => {
+        clearTimeout(slot.timer);
+        slot.timer = window.setTimeout(() => void redraw(slot), 150);
+      });
+    }
     slots.set(example ?? holder, slot);
     observer.observe(example ?? holder);
   }

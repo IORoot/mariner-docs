@@ -30,6 +30,10 @@ export const marinerMarkdown = (md: any): void => {
     if (kind === "mariner") {
       // `height=640px` in the fence's info sets the frame's height; the default is 400px.
       const heightAttribute = ` data-height="${frame.height}px"`;
+      // `editable` in the info gives a box to type in instead of the code: the diagram redraws as the reader types.
+      if (/(^|\s)editable(\s|$)/.test(String(token.info))) {
+        return `<div class="mariner-example" v-pre>\n<div class="mariner-live">${picturePart}<textarea class="mariner-input" spellcheck="false" aria-label="Diagram source"${heightAttribute}>${escape(source)}</textarea></div>\n</div>\n`;
+      }
       return `<div class="mariner-example" v-pre>\n<div class="mariner-live">${picturePart}<pre class="mariner"${heightAttribute}>${escape(source)}</pre></div>\n${code}</div>\n`;
     }
     return `<div class="mariner-example" v-pre>\n${picturePart}\n${code}</div>\n`;
