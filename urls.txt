@@ -289,6 +289,7 @@
 /learn/what-is-in-a-diagram#node
 /learn/what-is-in-a-diagram#object
 /learn/what-is-in-a-diagram#platform
+/learn/what-is-in-a-diagram#platform-depth
 /learn/what-is-in-a-diagram#platform-label
 /learn/what-is-in-a-diagram#route
 /learn/what-is-in-a-diagram#text
@@ -413,6 +414,8 @@
 /reference/block-language#outline
 /reference/block-language#outline-color
 /reference/block-language#outline-opacity
+/reference/block-language#platform-depth
+/reference/block-language#platform-radius
 /reference/block-language#renderer
 /reference/block-language#right-of
 /reference/block-language#rotate

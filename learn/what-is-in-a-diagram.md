@@ -64,6 +64,10 @@ The words shown for a Node or Link. A Node without one shows its id.
 
 A Platform's Label, written flat on its top face along the edge from the bottom corner to the right corner. It is shown beside the floating Label, not instead of it. Every Platform has one unless it is turned off, for the whole diagram or for one Platform, with [`deboss`](/reference/block-language#deboss). Its letters are sized, aligned and coloured with [`deboss-size`](/reference/block-language#deboss-size), [`deboss-align`](/reference/block-language#deboss-align) and [`deboss-color`](/reference/block-language#deboss-color).
 
+## Platform depth {#platform-depth}
+
+How thick a Platform is, from its top face down. It is 1 Unit unless said, from 0, which is flat, to 4, and need not be a whole number. What stands on the Platform moves up or down with its top face. Set it for the whole diagram or for one Platform with [`platform-depth`](/reference/block-language#platform-depth). [`platform-radius`](/reference/block-language#platform-radius) rounds a Platform's corners in the same way.
+
 ## Text {#text}
 
 An Object that is only words, its Label, lying flat on the ground or a Platform and seen at the diagram's angle. Its size is the box the words wrap in. See [`text`](/syntax/entity-types#text) in the entity types for an example.

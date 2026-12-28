@@ -8,6 +8,8 @@
 - The home page has eight cards with pictures, linking to the main features.
 - The home page has a Try it button, which opens the playground.
 - A link to the site shows a picture and a description where it is shared.
+- Documents the depth and corner radius of Platforms.
+- The header has a GitHub icon, which opens the mariner.js repository.
 
 ### Changes
 
