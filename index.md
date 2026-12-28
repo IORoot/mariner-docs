@@ -106,4 +106,4 @@ sw --> staff
 - [Mariner poller](https://ioroot.github.io/mariner-poller/): reads `node_exporter` and `windows_exporter` on each machine and sends the values to a diagram.
 - [Mariner importer](https://ioroot.github.io/mariner-importer/): turns infrastructure code, such as Terraform, Docker Compose and Kubernetes manifests, into diagrams.
 - [Mariner viewer](https://ioroot.github.io/mariner-viewer/): a single script that shows a diagram file on a web page, read-only.
-- [Mariner for Obsidian](https://github.com/IORoot/mariner-obsidian): an Obsidian plugin that draws a `mariner` code block in a note as an interactive diagram.
+- [Mariner for Obsidian](https://ioroot.github.io/mariner-obsidian/): an Obsidian plugin that draws a `mariner` code block in a note as an interactive diagram.
