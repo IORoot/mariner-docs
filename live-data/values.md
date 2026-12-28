@@ -1,6 +1,10 @@
 # Live values
 
-A diagram can show values that change while it is on screen: a server's CPU, or a link's bandwidth. The diagram text does not hold the values. They arrive as batches, and the diagram keeps only the latest value of each metric. The source is never changed by them.
+A live value shows on the diagram under its node or link, once you tick it. A node that is down turns red.
+
+![A server with cpu 42 % under it, and the list where the metric is ticked](/guides/sent-values.png)
+
+The diagram text does not hold the values. They arrive as batches, and the diagram keeps only the latest value of each metric. The source is never changed by them.
 
 A diagram is drawn without values, so to see them, run the update server and connect a page to it, as in [Send live values to a diagram](/live-data/send-values).
 
@@ -24,6 +28,8 @@ A new metric starts hidden, so that a machine with thirty metrics doesn't fill t
 
 ## Up and down
 A value of `up: false` marks the node as down. Its body, accent and light turn red until `up` is true again.
+
+<video src="/guides/up-and-down.mp4" poster="/guides/up-and-down.jpg" aria-label="A server turns red when up is false, and goes back when up is true" controls loop muted playsinline preload="none"></video>
 
 ```ts
 import type { LiveBatch } from "mariner-js";

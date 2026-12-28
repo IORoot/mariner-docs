@@ -22,6 +22,12 @@ export const checkLinks = (): string[] => {
   for (const page of markdownPages()) {
     const here = `/${page.replace(/index\.md$/, "").replace(/\.md$/, "")}`;
     walk(parseMarkdown(read(join(SITE, page))), (node: MdNode) => {
+      // Screenshots and videos in public/guides.
+      for (const [, file] of `${node.url ?? ""} ${node.type === "html" ? node.value : ""}`.matchAll(
+        /(\/guides\/[\w-]+\.(?:png|jpg|mp4))/g,
+      )) {
+        if (!existsSync(join(SITE, "public", file!))) problems.push(`${page}: no picture ${file}`);
+      }
       if (node.type !== "link" || !node.url) return;
       const [pathPart, hash] = node.url.split("#") as [string, string | undefined];
       if (!pathPart.startsWith("/") && pathPart !== "") return; // external or relative to the file

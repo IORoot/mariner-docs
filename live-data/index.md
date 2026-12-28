@@ -1,6 +1,22 @@
 # Live data
 
-A diagram can show values that change while it is on screen: a server's CPU, or a link's bandwidth. Three parts carry them from a machine to the page:
+To see a server's CPU or a link's bandwidth on your diagram, run `node_exporter` on the machine, and a poller and an update server to carry its readings to the page.
+
+```mariner height=480px
+%%{ renderer: standard }%%
+server web "Web server"
+server db "Database server"
+server poller "Poller"
+server updates "Update server"
+laptop page "Diagram page"
+
+web --> poller : /metrics
+db --> poller : /metrics
+poller --> updates : POST /update
+updates --> page : live values
+```
+
+Each machine runs its own `node_exporter`, which answers requests for `/metrics`. The arrows show which way the data flows. Three parts carry the values from a machine to the page:
 
 1. The [poller](/live-data/poller) reads each machine's exporter on a schedule and turns what it reads into values. It is optional: anything that can send a batch can take its place.
 2. The [update server](/live-data/update-server) takes the values over HTTP, checks the token, and streams each accepted update to the pages that connect.
@@ -35,7 +51,11 @@ database db
 web ==> db [id: wan1]
 ```
 
-Green dots appear within a few seconds. Select the server or the link to list its metrics, and tick one to show it. Each metric says how long ago it was checked and how long ago its value last changed. The playground remembers the ticks, so they come back after a reload.
+Green dots appear within a few seconds.
+
+<video src="/guides/live-values.mp4" poster="/guides/live-values.jpg" aria-label="Selecting a server and ticking cpu and ram, which then show under it and change" controls loop muted playsinline preload="none"></video>
+
+ Select the server or the link to list its metrics, and tick one to show it. Each metric says how long ago it was checked and how long ago its value last changed. The playground remembers the ticks, so they come back after a reload.
 
 ## Next
 

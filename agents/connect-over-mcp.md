@@ -12,6 +12,10 @@ Replace `<token>` with the token the playground printed. Without it, the server 
 
 ## What the AI can do
 
+Ask for a change in words, and watch it happen in your tab:
+
+<video src="/guides/ai-draws.mp4" poster="/guides/ai-draws.jpg" aria-label="An AI adds a database and a cache to the diagram over MCP, then selects the database. The AI button flashes on each change" controls loop muted playsinline preload="none"></video>
+
 - List, read, create and edit `.mariner` files in the `diagrams` folder, which [`MARINER_MCP_DIR`](/agents/mcp-settings#MARINER_MCP_DIR) changes.
 - Read the text in the playground tab and change it. Each change shows at once, is one step to undo, and is listed in the history.
 - Open a file in the tab, and save the tab's text to a file.

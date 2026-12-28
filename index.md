@@ -14,7 +14,7 @@ hero:
       target: _self
     - theme: alt
       text: Quick start
-      link: /quick-start/browser
+      link: /quick-start/
 features:
   - title: Diagrams from text
     link: /learn/from-text-to-picture

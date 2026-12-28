@@ -74,6 +74,7 @@ export default defineConfig({
         text: `${navIcons["Quick start"]}Quick start`,
         collapsed: true,
         items: [
+          { text: "Start here", link: "/quick-start/" },
           { text: "On a web page", link: "/quick-start/browser" },
           { text: "In React", link: "/quick-start/react" },
           { text: "In Astro", link: "/quick-start/astro" },
@@ -183,6 +184,7 @@ export default defineConfig({
         items: [
           { text: "Overview", link: "/agents/" },
           { text: "Connect an AI over MCP", link: "/agents/connect-over-mcp" },
+          { text: "MCP tools", link: "/agents/mcp-tools" },
           { text: "MCP settings", link: "/agents/mcp-settings" },
         ],
       },

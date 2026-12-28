@@ -428,6 +428,21 @@
   color: var(--vp-c-text-2);
 }
 
+/* Screenshots and videos are full width. */
+.vp-doc img[src^="/guides/"],
+.vp-doc video {
+  width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+/* A phone video, which would be taller than the screen at full width. */
+.vp-doc video[src$="small-screen.mp4"] {
+  display: block;
+  width: min(100%, 320px);
+  margin: 0 auto;
+}
+
 /* The animated cards hold still for readers who turn motion off. */
 @media (prefers-reduced-motion: reduce) {
   .VPFeature img[src*="/home/renderers-moving"] {

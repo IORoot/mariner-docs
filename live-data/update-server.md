@@ -10,7 +10,11 @@ The diagram's file is optional. Given it, the server names each id an update sen
 
 ## In the local playground
 
-Under `pnpm dev` there is no need to start it by hand: **[Settings](/learn/what-is-written#setting) → Live data → Update server** runs it inside the dev server, and the open diagram receives what arrives. The port and token, `8787` and `dev-token` unless changed, can be edited while it is off. They are kept, with the switch, in `~/.config/mariner/live.json`, so a server left on starts with the next `pnpm dev`. It listens on `127.0.0.1` only, and takes none of the settings below. A built or hosted playground has no such switch.
+Under `pnpm dev` there is no need to start it by hand: **[Settings](/learn/what-is-written#setting) → Live data → Update server** runs it inside the dev server, and the open diagram receives what arrives.
+
+![Settings, Live data: the Update server switch on, with its port and token](/guides/update-server.png)
+
+ The port and token, `8787` and `dev-token` unless changed, can be edited while it is off. They are kept, with the switch, in `~/.config/mariner/live.json`, so a server left on starts with the next `pnpm dev`. It listens on `127.0.0.1` only, and takes none of the settings below. A built or hosted playground has no such switch.
 
 ## Settings
 

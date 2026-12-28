@@ -1,5 +1,20 @@
 # API
 
+## How the parts connect
+
+A script or a poller posts values to the update server. The update server streams them to each page. The page applies them through the JavaScript API:
+
+```mariner
+%%{ renderer: standard }%%
+shell-script sender "**Sender**\nscript or poller"
+server updates "Update server" [right-of: sender, gap: 14]
+laptop page "Your page" [right-of: updates, gap: 14]
+sender --> updates : POST /update
+updates --> page : GET /events
+```
+
+## The three APIs
+
 mariner.js has three APIs. Each one is for a different kind of program:
 
 | API | Where it runs | Use it to |
@@ -38,16 +53,3 @@ The servers have separate tokens, sent in different headers:
 | MCP server | `Authorization: Bearer <token>` | [`MARINER_MCP_TOKEN`](/agents/mcp-settings#MARINER_MCP_TOKEN) |
 
 Both servers speak plain HTTP, so a token can be read by anyone on the network between the two machines. Keep each server on `127.0.0.1`, or put your own HTTPS in front of it.
-
-## How the parts connect
-
-A script or a poller posts values to the update server. The update server streams them to each page. The page applies them through the JavaScript API:
-
-```mariner
-%%{ renderer: standard }%%
-shell-script sender "**Sender**\nscript or poller"
-server updates "Update server" [right-of: sender, gap: 14]
-laptop page "Your page" [right-of: updates, gap: 14]
-sender --> updates : POST /update
-updates --> page : GET /events
-```

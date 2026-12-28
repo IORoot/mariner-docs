@@ -48,6 +48,10 @@ Call `dispose` before you remove the element. Browsers allow a page only a few W
 
 ### Move the camera
 
+The same moves, made by hand in the playground:
+
+<video src="/guides/moving-around.mp4" poster="/guides/moving-around.jpg" aria-label="A diagram being panned, zoomed, orbited and re-centred" controls loop muted playsinline preload="none"></video>
+
 | Method | What it does |
 | --- | --- |
 | `getViewState()` | Gives the [view state](/learn/looking-and-changing#view-state): the camera, what is collapsed and what is selected. |
@@ -112,6 +116,10 @@ addEventListener("pointermove", ({ clientX, clientY }) => {
 
 ### Save a picture
 
+The playground's Export window is built on this:
+
+![The Export window, previewing a picture of the diagram](/guides/export.png)
+
 `exportPng(options?)` gives the picture as a `Blob`. With no options it is what is on screen. Its options are in the [`View`](/reference/mariner#View) entry.
 
 ```ts
@@ -160,6 +168,10 @@ A view drawn with `editable: true` also has these. `edit` has every change, so i
 
 ## Let people edit
 
+With editing on, a reader can draw connections and change what is selected, as here in the playground:
+
+<video src="/guides/draw-connection.mp4" poster="/guides/draw-connection.jpg" aria-label="Dragging from a server's dot to a database draws a connection and writes it into the text" controls loop muted playsinline preload="none"></video>
+
 With [`run`](/reference/mariner#run), set `editable` and save the text you are given:
 
 ```ts
@@ -198,6 +210,10 @@ view?.on("edit", (edit) => {
 The queue matters. Parsing takes a moment, and a second edit must be written into the text the first one left. An edit that can't be written throws an [`EditError`](/reference/mariner#EditError).
 
 ## Show live values
+
+Values show under a node once ticked, as here in the playground:
+
+<video src="/guides/live-values.mp4" poster="/guides/live-values.jpg" aria-label="Selecting a server and ticking cpu and ram, which then show under it and change" controls loop muted playsinline preload="none"></video>
 
 `update(batch)` sets values on nodes and links straight from your page, with no server:
 

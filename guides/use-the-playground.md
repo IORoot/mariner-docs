@@ -2,13 +2,21 @@
 
 The [playground](https://marinerjs.com/playground/) draws a diagram from text, and lets you change it on screen. Every change made on screen is an [Edit](/learn/looking-and-changing#edit), written back into the text, so the text is always the whole record. This guide walks through what is in it. To run it yourself, see [Run the playground locally](/guides/run-the-playground).
 
+![The playground: the sidebar with the diagram's text on the left, and the diagram of an office network on the right](/guides/overview.png)
+
 ## Opening Mariner
 
-The first time you open the playground, and whenever you come back later, a welcome modal covers most of the screen. At the top a diagram types itself and grows. Under that are a **New** tile, your twenty most recently edited diagrams, and the templates. A click on a tile opens that diagram. **Diagrams** in the header opens the same modal again. The X, Escape, or a click outside closes it and leaves the diagram behind it as it was. A reload of the same tab, and a share link, skip the modal.
+To start a diagram, click **New** or a template in the welcome modal. It opens the first time you visit, and whenever you come back later.
+
+![The welcome modal, with a New tile, recent diagrams and templates](/guides/welcome.png)
+
+ At the top a diagram types itself and grows. Under that are a **New** tile, your twenty most recently edited diagrams, and the templates. A click on a tile opens that diagram. **Diagrams** in the header opens the same modal again. The X, Escape, or a click outside closes it and leaves the diagram behind it as it was. A reload of the same tab, and a share link, skip the modal.
 
 A diagram is saved in this browser as you edit it. A new diagram, a template and a share link are saved on the first change. Undo and History start again when you switch diagrams.
 
 ## The sidebar
+
+The sidebar is where you write, add and inspect things. The diagram beside it redraws as you go.
 
 The sidebar has five tabs, with [Import, Export and Share](#import-export-and-share) under them, and a button at its edge folds it away.
 
@@ -24,6 +32,10 @@ The toolbar holds the renderer list, the **Iso** and **Top** views with **Flip**
 
 ## On a small screen
 
+On a phone, switch between the diagram and the sidebar with **Diagram** and **Edit** at the bottom.
+
+<video src="/guides/small-screen.mp4" poster="/guides/small-screen.jpg" aria-label="On a phone: tapping Edit shows the sidebar, then the Library tab, then Diagram returns to the diagram" controls loop muted playsinline preload="none"></video>
+
 Where there isn't room for the sidebar beside the diagram, as on a phone, the playground shows one pane at a time. Two buttons at the bottom of the screen switch between them:
 
 - **Diagram** is the pane you start in. It holds the diagram, with the toolbar and Import, Export and Share above it.
@@ -34,6 +46,10 @@ Switching keeps your text, the tab you were on and your view of the diagram. In 
 This happens in a window less than 768 pixels wide, or less than 1024 wide and 512 high, such as a phone on its side. In a larger window both panes are shown, with the sidebar as you left it.
 
 ## Moving around
+
+Drag to pan, scroll to zoom, and right-drag to orbit.
+
+<video src="/guides/moving-around.mp4" poster="/guides/moving-around.jpg" aria-label="A diagram being panned, zoomed and orbited, then re-centred" controls loop muted playsinline preload="none"></video>
 
 | Do                         | To                                                                               |
 | -------------------------- | -------------------------------------------------------------------------------- |
@@ -48,15 +64,25 @@ Orbit, roll and zoom turn about the selected object, or about whatever is under 
 
 ## The Top view and Flip
 
-**Top** looks straight down on the diagram. **Flip** appears only there, and it tips every object so that its front, with its icon, faces up, which makes the icons readable on a plan. Flip is a way of looking, so it is never written into the text, and it ends when the camera leaves the top view. [Objects](/learn/what-is-in-a-diagram#object) cannot be moved while they are flipped, and platforms never flip. A few entity types do not read when tipped, such as the cylinder, the tube, the wedge and the pyramid, and they stay upright. Their `flips` setting is `false`: see [`EntityType`](/reference/mariner#EntityType).
+**Top** looks straight down on the diagram.
+
+<video src="/guides/top-and-flip.mp4" poster="/guides/top-and-flip.jpg" aria-label="Switching from the isometric view to Top, flipping the objects, going back to Iso and rotating a quarter turn" controls loop muted playsinline preload="none"></video>
+
+ **Flip** appears only there, and it tips every object so that its front, with its icon, faces up, which makes the icons readable on a plan. Flip is a way of looking, so it is never written into the text, and it ends when the camera leaves the top view. [Objects](/learn/what-is-in-a-diagram#object) cannot be moved while they are flipped, and platforms never flip. A few entity types do not read when tipped, such as the cylinder, the tube, the wedge and the pyramid, and they stay upright. Their `flips` setting is `false`: see [`EntityType`](/reference/mariner#EntityType).
 
 **Pin view** writes the camera into the header, and `collapsed` onto the platforms that are closed, so that the diagram opens the same way next time. **Re-centre view** puts the starting angle and zoom back.
 
 ## The Library
 
-The Library tab holds pictured tiles in sections, in this order: **Templates**, **[Connections](/learn/what-is-in-a-diagram#connection)**, Standard, Devices, Shapes, Providers (Azure, AWS and Google Cloud), Software, and Languages, with a section for each programming language. Standard, Shapes and Connections start open. A search box finds a tile by name.
+Drag a tile from the Library onto the diagram to add it.
+
+![The Library tab, with tiles for six kinds of connection](/guides/library.png)
+
+The tiles are in sections, in this order: **Templates**, **[Connections](/learn/what-is-in-a-diagram#connection)**, Standard, Devices, Shapes, Providers (Azure, AWS and Google Cloud), Software, and Languages, with a section for each programming language. Standard, Shapes and Connections start open. A search box finds a tile by name.
 
 Drag a tile onto the ground, or onto a platform to put it inside, and a line is added to the text. Drop one onto a **Nestable** object, such as MySQL, to put it inside: the object becomes a platform. Clicking a tile, or pressing Enter or Space on it, adds it at the centre of the diagram instead. A tile marked **Nestable** can [hold other things](/syntax/platforms#nestable-types).
+
+<video src="/guides/drop-onto-nestable.mp4" poster="/guides/drop-onto-nestable.jpg" aria-label="A database tile dragged onto a MySQL object, which becomes a platform with the database on it" controls loop muted playsinline preload="none"></video>
 
 **Connections** has six lines: a plain arrow, a dotted arrow, a heavy arrow, a two-way arrow, a line with no arrow, and a red arrow. Dropping one writes a line 8 units long, centred under the drop.
 
@@ -78,7 +104,11 @@ A large diagram takes longer to lay out. The last picture stays on screen, with 
 
 ## Drawing connections
 
-Drag from an object to draw a connection from it. A connection need not join two objects: its ends can be points on the ground, as written in [loose ends](/syntax/links#loose-ends).
+Drag from one of an object's dots to draw a connection from it. The dots show when the pointer is over the object.
+
+<video src="/guides/draw-connection.mp4" poster="/guides/draw-connection.jpg" aria-label="Dragging from a server's dot to a database draws a connection and writes it into the text" controls loop muted playsinline preload="none"></video>
+
+ A connection need not join two objects: its ends can be points on the ground, as written in [loose ends](/syntax/links#loose-ends).
 
 Clicking empty ground starts a line only if **Draw on the background** is on in Settings, under Config. It is off until you turn it on. With it on, one click starts the line and a second ends it. **Press-drag-release** lets you press, drag and let go instead. Holding Shift or Cmd on the background does not start a line, because those draw a selection box.
 
@@ -86,7 +116,11 @@ A press on the body of a line selects it. A straight connection with both ends o
 
 ## Changing what is selected
 
-Select an object or a connection and its properties appear. For an object these are its id, label, entity type and colours. Changing the type keeps the rest.
+Select an object or a connection and its properties appear.
+
+![A selected server, with its type, id and label on the right and its live values below](/guides/properties.png)
+
+ For an object these are its id, label, entity type and colours. Changing the type keeps the rest.
 
 A connection's properties are set out in sections:
 
@@ -101,6 +135,10 @@ Cmd-C and Cmd-V copy and paste what is selected. A copy lands two units to the r
 
 ## The Infra tab
 
+To see every node, connection and live value at once, open **Infra**.
+
+![The Infra tab in a widened sidebar, with columns for up, uptime, cpu, ram, disks and bandwidth](/guides/infra-live.png)
+
 The Infra tab is two tables: the nodes, then the connections. Each row starts with a picture and the id. [Nodes](/learn/what-is-in-a-diagram#node) have columns for the label and for the platform they are **Inside**, and connections for the label, **From** and **To**. Once a row has live values, **Checked** and **Updated** say how long ago any of its readings last arrived and last changed. Every live value that has arrived has a column of its own, with its values coloured as on the diagram.
 
 - Click a header to sort by it: ascending, then descending, then back to the order of the text.
@@ -112,6 +150,8 @@ The table scrolls both ways. The header stays in view, and so do the picture and
 
 ## Import, export and share
 
+Save or send a diagram with **Import**, **Export** and **Share**.
+
 Three icons at the bottom of the sidebar, on every tab.
 
 ### Import
@@ -120,7 +160,11 @@ Takes `.mariner` files, and Markdown files whose `mariner` blocks each become a 
 
 ### Export
 
-Opens a window with two tabs. **[Picture](/learn/from-text-to-picture#picture)** previews what you will get, and saves it as:
+Opens a window with two tabs.
+
+![The Export window, previewing a picture of the diagram](/guides/export.png)
+
+ **[Picture](/learn/from-text-to-picture#picture)** previews what you will get, and saves it as:
 
 | Format | Good for                                                                                     |
 | ------ | -------------------------------------------------------------------------------------------- |
@@ -143,6 +187,8 @@ Copies a [share link](/learn/from-text-to-picture#share-link) to the diagram as 
 The link always opens the public playground, even if you copied it from one that you run yourself. A diagram whose text is over 2 MB is too long for a link. Use Export for that.
 
 ## Settings
+
+![The Settings tab, with the Files and Config sections open](/guides/settings.png)
 
 - **Diagrams** lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete.
 - **Config** holds the performance panel, animation, [re-layout](/learn/looking-and-changing#re-layout) and the connection drawing settings above.
