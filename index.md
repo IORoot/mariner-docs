@@ -2,13 +2,17 @@
 layout: home
 hero:
   name: mariner.js
-  text: Isometric diagrams of infrastructure, software and code from text
+  text: Isometric infrastructure diagrams with live data, from code
   image:
     light: /logo.svg
     dark: /logo-dark.svg
     alt: mariner.js
   actions:
     - theme: brand
+      text: Try it
+      link: https://marinerjs.com/playground/
+      target: _self
+    - theme: alt
       text: Quick start
       link: /quick-start/browser
 features:
