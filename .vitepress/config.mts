@@ -15,6 +15,10 @@ const marinerVersion = (
 // then the other projects.
 const base = process.env.SITE_BASE ?? "/";
 
+const pitch = "Isometric infrastructure diagrams with live data, from code";
+// What a shared link shows. The sites that show it need full addresses.
+const site = "https://marinerjs.com/";
+
 export default defineConfig({
   // The path the site is served from: `/` locally, `/<repo>/` on a project Pages site.
   base,
@@ -28,7 +32,7 @@ export default defineConfig({
     define: { __MARINER_VERSION__: JSON.stringify(marinerVersion) },
   },
   title: "mariner.js",
-  description: "Isometric infrastructure diagrams from text",
+  description: pitch,
   // Starts in dark mode; a reader can still switch to light, and the choice is kept.
   appearance: "dark",
   head: [
@@ -36,6 +40,20 @@ export default defineConfig({
     ["link", { rel: "icon", href: `${base}favicon-32.png`, type: "image/png", sizes: "32x32" }],
     ["link", { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }],
     ["meta", { name: "theme-color", content: "#16303C" }],
+  ],
+  transformHead: ({ title, description }) => [
+    ["meta", { property: "og:type", content: "website" }],
+    ["meta", { property: "og:site_name", content: "mariner.js" }],
+    ["meta", { property: "og:title", content: title }],
+    ["meta", { property: "og:description", content: description }],
+    ["meta", { property: "og:image", content: `${site}home/share.png` }],
+    ["meta", { property: "og:image:width", content: "1200" }],
+    ["meta", { property: "og:image:height", content: "630" }],
+    [
+      "meta",
+      { property: "og:image:alt", content: "A homelab drawn in 3D, with live CPU, memory and disk values" },
+    ],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
   ],
   // Dead links to pages fail the build. Anchors are checked by checks/links.ts,
   // because VitePress does not check them (spike S2).
