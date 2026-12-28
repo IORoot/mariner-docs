@@ -225,7 +225,7 @@ export default defineConfig({
           { text: "Mariner poller", link: "https://ioroot.github.io/mariner-poller/" },
           { text: "Mariner importer", link: "https://ioroot.github.io/mariner-importer/" },
           { text: "Mariner viewer", link: "https://ioroot.github.io/mariner-viewer/" },
-          { text: "Mariner for Obsidian", link: "https://github.com/IORoot/mariner-obsidian" },
+          { text: "Mariner for Obsidian", link: "https://ioroot.github.io/mariner-obsidian/" },
         ],
       },
     ],
