@@ -267,13 +267,20 @@
   position: relative;
 }
 
-/* The button has a column to itself, so that it never covers code. In a panel of one line the copy button is beside it. */
+/* Play has a column to itself at the top right, so that it never covers code. Copy shows to its left on hover. */
 .vp-doc .mariner-example:has(.mariner-live) .language-mariner-source {
   padding-right: 56px;
 }
 
 .vp-doc .mariner-example:has(.mariner-live) .language-mariner-source > button.copy {
-  right: 56px;
+  right: 52px;
+  width: 32px;
+  height: 32px;
+}
+
+/* The language label would sit under the play button. */
+.vp-doc .mariner-example:has(.mariner-live) .language-mariner-source > span.lang {
+  display: none;
 }
 
 .mariner-untyped {
@@ -299,8 +306,8 @@
 
 .mariner-play {
   position: absolute;
+  top: 12px;
   right: 12px;
-  bottom: 12px;
   z-index: 3;
   display: flex;
   align-items: center;

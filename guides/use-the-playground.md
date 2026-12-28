@@ -56,7 +56,7 @@ Orbit, roll and zoom turn about the selected object, or about whatever is under 
 
 The Library tab holds pictured tiles in sections, in this order: **Templates**, **[Connections](/learn/what-is-in-a-diagram#connection)**, Standard, Devices, Shapes, Providers (Azure, AWS and Google Cloud), Software, and Languages, with a section for each programming language. Standard, Shapes and Connections start open. A search box finds a tile by name.
 
-Drag a tile onto the ground, or onto a platform to put it inside, and a line is added to the text. Clicking a tile, or pressing Enter or Space on it, adds it at the centre of the diagram instead. A tile marked **Nestable** can [hold other things](/syntax/platforms#nestable-types).
+Drag a tile onto the ground, or onto a platform to put it inside, and a line is added to the text. Drop one onto a **Nestable** object, such as MySQL, to put it inside: the object becomes a platform. Clicking a tile, or pressing Enter or Space on it, adds it at the centre of the diagram instead. A tile marked **Nestable** can [hold other things](/syntax/platforms#nestable-types).
 
 **Connections** has six lines: a plain arrow, a dotted arrow, a heavy arrow, a two-way arrow, a line with no arrow, and a red arrow. Dropping one writes a line 8 units long, centred under the drop.
 

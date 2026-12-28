@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28
+
+### Changes
+
+- The play button on live examples is at the top right of the code, with the copy button to its left.
+- The playground guide says that dropping onto a Nestable object puts one inside it.
+
 ## 2026-12-27
 
 ### New features
