@@ -5,6 +5,9 @@
 ### New features
 
 - The docs have search, from the header or with Cmd-K or Ctrl-K.
+- Screenshots and short videos in Use the playground and the Live data pages, and a diagram of how live data gets to a page.
+- A Quick start front page with a diagram you can edit in place, and pictures and videos in the Agents and API sections.
+- A page in Agents that lists every MCP tool.
 - The home page has eight cards with pictures, linking to the main features.
 - The home page has a Try it button, which opens the playground.
 - A link to the site shows a picture and a description where it is shared.

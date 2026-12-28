@@ -4,21 +4,7 @@
 
 ## How the parts fit together
 
-```mariner height=480px
-%%{ renderer: standard }%%
-server web "Web server"
-server db "Database server"
-server poller "Poller"
-server updates "Update server"
-laptop page "Diagram page"
-
-web --> poller : /metrics
-db --> poller : /metrics
-poller --> updates : POST /update
-updates --> page : live values
-```
-
-Each machine runs its own `node_exporter`, which listens on a port and answers requests for `/metrics`. The poller asks each one on a schedule, works out the values, and sends them to the update server. The update server passes them on to every page showing the diagram. The arrows show which way the data flows: the poller starts each request, and `node_exporter` only answers.
+The poller reads each machine's `node_exporter`, and sends the values on to your diagram. [Live data](/live-data/) draws the whole path.
 
 Two machines can share one `node_exporter` port number, because each has its own address. In the diagram, each machine is a [Node](/learn/what-is-in-a-diagram#node) with its own id, and the poller's config names that id for each target.
 

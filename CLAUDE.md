@@ -5,6 +5,7 @@
 - The library is `mariner-js` from npm. The local `../mariner` checkout may be on a feature branch: before publishing library changes, build from `origin/main`. Committing inside a fresh worktree needs its own `pnpm install`, because the library's commit hook runs `format:check`.
 - Checks: `pnpm typecheck`, `pnpm format:check`, `pnpm check`. `pnpm check` reads the library source (`MARINER_REPO`, default `../mariner`) and the poller (`MARINER_POLLER_REPO`, default `../mariner-poller`).
 - Pictures in `public/diagrams/` are committed. `pnpm images` draws the missing ones and needs Chrome.
+- The screenshots and videos in `public/guides/` are committed. `pnpm capture [name]` retakes them: see the top of `images/capture.ts` for what must be running.
 - To see a page, run `pnpm shot <url> <file.png>` and read the PNG.
 - After changing a diagram, its framing or `mariner-js`, run `pnpm check:diagrams`: it builds the site and checks in Chrome, at desktop and phone widths, that every live diagram is drawn, whole and centred. It takes about a minute and does not run in CI.
 - To wait on CI, use `gh run watch <id>`, not `sleep`.

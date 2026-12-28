@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "format": "biome format --write .",
     "format:check": "biome format .",
+    "capture": "node images/capture.ts",
     "shot": "node images/shot.ts",
     "check:diagrams": "vitepress build && node images/diagrams.ts",
     "check:stills": "vitepress build && node images/stills.ts"

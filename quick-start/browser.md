@@ -2,6 +2,14 @@
 
 Draw a diagram on any web page. The page holds a `mariner` block, and one call draws it.
 
+You get a diagram like this, which the reader can pan and zoom:
+
+```mariner
+cloud internet "Internet"
+server web "Web"
+internet --> web : HTTPS
+```
+
 Install the library from npm:
 
 ```sh

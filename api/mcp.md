@@ -2,6 +2,8 @@
 
 The local playground serves the [Model Context Protocol](https://modelcontextprotocol.io), so that an AI can read, write and look at diagrams. This page describes the endpoint and every tool. To add it to an AI tool, see [Connect over MCP](/agents/connect-over-mcp). A built or hosted playground has no MCP server.
 
+<video src="/guides/ai-draws.mp4" poster="/guides/ai-draws.jpg" aria-label="An AI adds a database and a cache to the diagram over MCP, then selects the database. The AI button flashes on each change" controls loop muted playsinline preload="none"></video>
+
 ## The endpoint {#the-endpoint}
 
 `POST http://localhost:5180/mcp`, while `pnpm dev` runs. It uses MCP's Streamable HTTP transport, which carries JSON-RPC 2.0. An MCP client handles all of this for you. To call it by hand, send these headers:
@@ -47,6 +49,8 @@ A write is also refused if the result does not parse. The reply gives the line, 
 
 An argument marked `?` can be left out. The tools for files work on the diagrams folder. The tools for the tab work on the playground tab that the person focused last. If no tab is open, they fail with `No tab is connected`.
 
+<!-- #region tools -->
+
 ### Learn the language
 
 | Tool | Arguments | What it does |
@@ -90,6 +94,8 @@ These tools change how the diagram is seen, and never its text.
 | `select` | `id` | Selects a node or a link, to point it out to the person. An empty string selects nothing. |
 | `focus` | `id` | Puts a node in the middle of the view. |
 | `collapse` | `ids`, `collapsed` | Collapses these platforms, or opens them if `collapsed` is `false`. |
+
+<!-- #endregion tools -->
 
 ## A good order to work in
 

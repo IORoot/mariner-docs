@@ -1,6 +1,6 @@
 # Send values
 
-Values reach a diagram as a batch, sent to the [update server](/live-data/update-server). The [poller](/live-data/poller) builds these batches from a machine's exporter. A script can send them itself, as this page shows.
+Post a JSON batch to the [update server](/live-data/update-server), and the diagram shows it. The [poller](/live-data/poller) builds these batches from a machine's exporter. A script can send them itself, as this page shows.
 
 ## A batch
 
@@ -26,6 +26,10 @@ const response = await fetch("http://127.0.0.1:8787/update", {
 });
 const { rejected } = await response.json();
 ```
+
+Select `web` in the diagram and tick `cpu` to show it:
+
+![A server with the posted value, cpu 42 %, under it](/guides/sent-values.png)
 
 The reply lists each id Mariner could not apply, and why. The rest were applied. A missing or wrong token gets a 401.
 

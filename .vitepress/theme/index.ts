@@ -6,6 +6,7 @@ import type { Theme } from "vitepress";
 import { inBrowser, useData } from "vitepress";
 import { h } from "vue";
 import { drawLive } from "./live.ts";
+import { playVideos } from "./videos.ts";
 
 /** The mariner-js version, from the installed package at build time (see `vite.define` in the config). */
 declare const __MARINER_VERSION__: string;
@@ -45,7 +46,10 @@ const theme: Theme = {
   enhanceApp({ router }) {
     if (!inBrowser) return;
     const later = () => {
-      setTimeout(drawLive, 0);
+      setTimeout(() => {
+        drawLive();
+        playVideos();
+      }, 0);
     };
     later();
     router.onAfterRouteChange = later;

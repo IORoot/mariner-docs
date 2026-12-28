@@ -2,6 +2,8 @@
 
 The MCP server in the playground reads these from the environment. They are set before `pnpm dev`. See [Connect over MCP](/agents/connect-over-mcp) for how a client uses them.
 
+![Settings, MCP: the switch, port and token of the MCP server](/guides/mcp-settings.png)
+
 ### MARINER_MCP_TOKEN {#MARINER_MCP_TOKEN}
 
 The token a client must send. If unset, a token is made on first run and kept in `mariner/mcp-token` under `XDG_CONFIG_HOME` (or `~/.config`), readable by you only. See [Source](/learn/from-text-to-picture#source) in Learn.

@@ -39,7 +39,7 @@ interface Slot {
   /** An editable diagram's source is typed in its box: it redraws from that as the reader types. */
   editable?: boolean;
   /** Shows a Map in the diagram, once it is drawn, and the source that it was drawn from. */
-  show?: ((map: MarinerMap) => void) | undefined;
+  show?: ((map: MarinerMap, refit?: boolean) => void) | undefined;
   shown?: string | undefined;
   /** The pause after the last key, before an editable diagram redraws. */
   timer?: number | undefined;
@@ -91,12 +91,12 @@ const redraw = async (slot: Slot): Promise<void> => {
   if (sourceOf(slot.pre) !== source || !slot.show) return;
   setError(slot);
   slot.shown = source;
-  slot.show(map);
+  slot.show(map, true);
 };
 
 /**
  * Fits a diagram to its frame, and again when the frame changes size, until the reader moves the camera. Returns what
- * draws another Map in its place, with the camera where it is.
+ * draws another Map in its place: with the camera where it is, or fitted to the new Map if `refit` is set.
  */
 const keepFramed = (view: View, element: HTMLElement, map: MarinerMap, { frameMap, lookAt, setMapStill }: Library) => {
   let framed: Camera | undefined;
@@ -118,9 +118,19 @@ const keepFramed = (view: View, element: HTMLElement, map: MarinerMap, { frameMa
   // Now, as the diagram is about to be shown. The observer goes with the element: nothing else holds on to it.
   fit();
   new ResizeObserver(fit).observe(element);
-  return (next: MarinerMap) => {
+  return (next: MarinerMap, refit = false) => {
     const wasFramed = isFramed();
     shown = next;
+    // An edited diagram grows and shrinks, so it is fitted again unless the reader has moved the camera.
+    if (refit && wasFramed) {
+      map = next;
+      size = "";
+      view.setMap(next);
+      // Drawing it replaced the camera, which would read as the reader having moved it.
+      framed = undefined;
+      fit();
+      return;
+    }
     setMapStill(view, next);
     if (wasFramed) framed = view.getViewState().camera;
   };

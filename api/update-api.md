@@ -6,6 +6,10 @@ The examples use the address `http://127.0.0.1:8787` and the token `dev-token`.
 
 ## POST /update {#post-update}
 
+Post `up: false` for a node and it turns red on every page that shows it:
+
+<video src="/guides/up-and-down.mp4" poster="/guides/up-and-down.jpg" aria-label="A server turns red when up is false, and goes back when up is true" controls loop muted playsinline preload="none"></video>
+
 Sets values on nodes and links.
 
 ```sh
