@@ -8,6 +8,7 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Camera } from "mariner-js";
 import { createServer } from "vite";
 import { fenceFrame, type Frame, GALLERY_FRAME, pictureName } from "../.vitepress/diagrams.ts";
 import { markdownPages, parseMarkdown, read, SITE, walk, type MdNode } from "../checks/lib.ts";
@@ -21,6 +22,12 @@ const PUBLIC = join(SITE, "public", "diagrams");
 export interface Request {
   readonly source: string;
   readonly frame: Frame;
+  /** The Source that the camera is framed on, if not this one: for the steps of a diagram being built. */
+  readonly framedBy?: string;
+  /** A closer or further zoom than the one that fits. */
+  readonly zoom?: number;
+  /** The angle to look from, if not the usual one. */
+  readonly camera?: Partial<Camera>;
 }
 
 /** The Source of every `mariner` and `mariner-picture` block in the docs, by picture name. */

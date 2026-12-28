@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+### New features
+
+- The docs have search, from the header or with Cmd-K or Ctrl-K.
+- The home page has eight cards with pictures, linking to the main features.
+
 ### Changes
 
 - The play button on live examples is at the top right of the code, with the copy button to its left.

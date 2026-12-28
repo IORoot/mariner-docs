@@ -11,6 +11,55 @@ hero:
     - theme: brand
       text: Quick start
       link: /quick-start/browser
+features:
+  - title: Diagrams from text
+    link: /learn/from-text-to-picture
+    icon:
+      src: /home/text.png
+      alt: ""
+      wrap: true
+  - title: 12 renderers
+    link: /renderers/
+    icon:
+      src: /home/renderers-moving.png
+      alt: ""
+      wrap: true
+  - title: Live data
+    link: /live-data/
+    icon:
+      src: /home/live-data.png
+      alt: ""
+      wrap: true
+  - title: Draw with AI / MCP
+    link: /agents/connect-over-mcp
+    icon:
+      src: /home/agents-moving.png
+      alt: ""
+      wrap: true
+  - title: Levels and layers
+    link: /learn/what-is-in-a-diagram#level
+    icon:
+      src: /home/levels-moving.png
+      alt: ""
+      wrap: true
+  - title: 3D views
+    link: /guides/use-the-playground#moving-around
+    icon:
+      src: /home/views-moving.png
+      alt: ""
+      wrap: true
+  - title: Nesting and platforms
+    link: /syntax/platforms#nestable-types
+    icon:
+      src: /home/nesting.png
+      alt: ""
+      wrap: true
+  - title: Embed it anywhere
+    link: /quick-start/browser
+    icon:
+      src: /home/embed.svg
+      alt: ""
+      wrap: true
 ---
 
 ## A network, from text

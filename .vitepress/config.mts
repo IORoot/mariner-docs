@@ -41,6 +41,8 @@ export default defineConfig({
   // because VitePress does not check them (spike S2).
   ignoreDeadLinks: false,
   themeConfig: {
+    // VitePress's own search, with its index built into the site: no service to sign up to.
+    search: { provider: "local" },
     logo: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "mariner.js" },
     nav: [
       { text: "Docs", link: "/syntax/" },
