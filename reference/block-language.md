@@ -247,6 +247,22 @@ The colour of a Platform label, as a colour name or a hex value. Set in the Head
 region q "Q" [deboss-color: #ff8800]
 ```
 
+### platform-depth {#platform-depth}
+
+How thick a Platform is, in Units: a number from 0, which is flat, to 4. It is 1 unless said, and fractions such as `0.5` are allowed. Set in the Header it applies to the whole diagram. A Platform's own setting wins over the Header's, and Platforms nested in it don't take it. See [Platform depth](/learn/what-is-in-a-diagram#platform-depth) in Learn.
+
+```mariner
+region q "Q" [platform-depth: 0.5]
+```
+
+### platform-radius {#platform-radius}
+
+How round a Platform's corners are, seen from above, in Units: a number from 0, which is square, to 4. Unless said, each renderer draws its own corners. More than half the Platform's shorter side is drawn as half. Set in the Header it applies to the whole diagram. A Platform's own setting wins over the Header's, and Platforms nested in it don't take it. See [Platform depth](/learn/what-is-in-a-diagram#platform-depth) in Learn.
+
+```mariner
+region q "Q" [platform-radius: 2]
+```
+
 ## Link attributes
 
 A link is written as `a --> b : label [attributes]`. The attributes take the same form as a Node's.

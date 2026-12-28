@@ -16,7 +16,7 @@ One way of drawing a Map, with its own colours and its own look. A different loo
 
 ## Unit {#unit}
 
-The measure of every position and size in a Map. A Unit is always a whole number, so a position never falls between two places.
+The measure of every position and size in a Map. Across the ground it is always a whole number, so a position never falls between two places. A height may be a fraction.
 
 ## Saved diagram {#saved-diagram}
 

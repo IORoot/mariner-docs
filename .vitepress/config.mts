@@ -63,6 +63,8 @@ export default defineConfig({
     search: { provider: "local" },
     logo: { light: "/logo.svg", dark: "/logo-dark.svg", alt: "mariner.js" },
     nav: [
+      // Drawn as an icon in the bar (custom.css); the mobile menu shows the name too.
+      { text: "GitHub", link: "https://github.com/IORoot/mariner.js", noIcon: true },
       { text: "Docs", link: "/syntax/" },
       // The playground is a separate app built into the site, not a docs page, so the link is the full address.
       { text: "Playground", link: "https://marinerjs.com/playground/" },
