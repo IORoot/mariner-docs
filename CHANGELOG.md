@@ -6,6 +6,7 @@
 
 - The docs have search, from the header or with Cmd-K or Ctrl-K.
 - The home page has eight cards with pictures, linking to the main features.
+- Other projects lists Mariner for Obsidian, which draws Mariner diagrams in Obsidian notes.
 
 ### Changes
 
