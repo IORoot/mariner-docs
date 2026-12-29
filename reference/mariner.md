@@ -664,15 +664,15 @@ import type { LabelLook } from "mariner-js";
 const look: LabelLook = { size: 14, color: "#ffffff", font: "sans" };
 ```
 
-### debossOn {#debossOn}
+### topLabelOn {#topLabelOn}
 
-Whether a Platform has a [platform label](/learn/what-is-in-a-diagram#platform-label): its own `deboss` setting, else the Header's, else yes. Pass the Map's `header` and the Node.
+Whether a Platform has a [top label](/learn/what-is-in-a-diagram#top-label): its own `top-label` setting, else the Header's, else yes. Pass the Map's `header` and the Node.
 
 ```ts
-import { debossOn, type MarinerMap } from "mariner-js";
+import { topLabelOn, type MarinerMap } from "mariner-js";
 
 declare const map: MarinerMap;
-const labelled = map.nodes.filter((node) => debossOn(map.header, node));
+const labelled = map.nodes.filter((node) => topLabelOn(map.header, node));
 ```
 
 ### fontChoices {#fontChoices}

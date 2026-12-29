@@ -51,6 +51,9 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      - name: Test the checks
+        run: node --test checks/behind.check.ts
+
   build:
     needs: [actionlint, check]
     runs-on: ubuntu-latest

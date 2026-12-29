@@ -45,8 +45,14 @@ const homesProblems = (terms: string[], homes: Map<string, string[]>): string[] 
   return problems;
 };
 
+/** The terms with a home. A term new in a release has none yet: that is one problem, not one per mention. */
+const termsWithHomes = (): string[] => {
+  const ids = new Set(LEARN_ORDER.flatMap((page) => headingIds(read(join(SITE, page)))));
+  return glossaryTerms().filter((term) => ids.has(slugOf(term)));
+};
+
 export const checkLearnOrder = (): string[] => {
-  const terms = glossaryTerms();
+  const terms = termsWithHomes();
   const problems: string[] = [];
   const homes = new Map<string, string[]>();
   const homed = new Set<string>();
@@ -78,7 +84,7 @@ export const checkLearnOrder = (): string[] => {
     };
     visit(tree);
   }
-  problems.push(...homesProblems(terms, homes));
+  problems.push(...homesProblems(glossaryTerms(), homes));
   return problems;
 };
 
@@ -87,7 +93,7 @@ export const checkLearnOrder = (): string[] => {
  * term must be a link to its home. Headings are titles, not prose, so they are not counted.
  */
 export const checkFirstMentions = (): string[] => {
-  const terms = glossaryTerms();
+  const terms = termsWithHomes();
   const problems: string[] = [];
   for (const page of markdownPages().filter((p) =>
     /^(guides|quick-start|live-data|agents|renderers|api|extend)\//.test(p),

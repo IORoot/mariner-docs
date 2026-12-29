@@ -60,9 +60,9 @@ What moves along a Link to show which way it flows. The names it can take are li
 
 The words shown for a Node or Link. A Node without one shows its id.
 
-## Platform label {#platform-label}
+## Top label {#top-label}
 
-A Platform's Label, written flat on its top face along the edge from the bottom corner to the right corner. It is shown beside the floating Label, not instead of it. Every Platform has one unless it is turned off, for the whole diagram or for one Platform, with [`deboss`](/reference/block-language#deboss). Its letters are sized, aligned and coloured with [`deboss-size`](/reference/block-language#deboss-size), [`deboss-align`](/reference/block-language#deboss-align) and [`deboss-color`](/reference/block-language#deboss-color).
+A Platform's Label, written flat on its top face along the edge from the bottom corner to the right corner. It is shown beside the floating Label, not instead of it. Every Platform has one unless it is turned off, for the whole diagram or for one Platform, with [`top-label`](/reference/block-language#top-label). Its letters are sized, aligned and coloured with [`top-label-size`](/reference/block-language#top-label-size), [`top-label-align`](/reference/block-language#top-label-align) and [`top-label-color`](/reference/block-language#top-label-color).
 
 ## Platform depth {#platform-depth}
 

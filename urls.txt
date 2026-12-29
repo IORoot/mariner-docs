@@ -298,9 +298,9 @@
 /learn/what-is-in-a-diagram#object
 /learn/what-is-in-a-diagram#platform
 /learn/what-is-in-a-diagram#platform-depth
-/learn/what-is-in-a-diagram#platform-label
 /learn/what-is-in-a-diagram#route
 /learn/what-is-in-a-diagram#text
+/learn/what-is-in-a-diagram#top-label
 /learn/what-is-in-a-diagram#traffic
 /learn/what-is-in-a-diagram#what-is-in-a-diagram
 /learn/what-is-written
@@ -405,10 +405,6 @@
 /reference/block-language#collapsed
 /reference/block-language#color
 /reference/block-language#crisp
-/reference/block-language#deboss
-/reference/block-language#deboss-align
-/reference/block-language#deboss-color
-/reference/block-language#deboss-size
 /reference/block-language#end-head
 /reference/block-language#end-head-color
 /reference/block-language#end-head-size
@@ -447,6 +443,10 @@
 /reference/block-language#text-size
 /reference/block-language#thickness
 /reference/block-language#to
+/reference/block-language#top-label
+/reference/block-language#top-label-align
+/reference/block-language#top-label-color
+/reference/block-language#top-label-size
 /reference/block-language#traffic
 /reference/block-language#traffic-color
 /reference/block-language#traffic-opacity
@@ -529,7 +529,6 @@
 /reference/mariner#connectUpdates
 /reference/mariner#createColourPicker
 /reference/mariner#createUpdateHandler
-/reference/mariner#debossOn
 /reference/mariner#drawing
 /reference/mariner#editSource
 /reference/mariner#editing-the-source
@@ -572,6 +571,7 @@
 /reference/mariner#source-and-map
 /reference/mariner#sourceSpans
 /reference/mariner#splitAlpha
+/reference/mariner#topLabelOn
 /reference/mariner#updates-over-http
 /reference/mariner#voxSkin
 /reference/mariner#voxel-skins

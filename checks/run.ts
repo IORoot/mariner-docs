@@ -1,7 +1,8 @@
 /** Runs the docs checks and reports every failure. Exits 1 if a check failed on the docs' own content.
  *
- * Problems in the library's own files (its README, its specs, its exports) come with each release, so they are
- * reported as warnings and do not fail the build: the docs catch up after. */
+ * What a release adds or renames comes before the docs for it, so that is reported as a warning and does not
+ * fail the build: the docs catch up after (see behind.ts). */
+import { isBehind } from "./behind.ts";
 import { checkCoverage } from "./coverage.ts";
 import { checkCrossLinks } from "./cross-links.ts";
 import { checkExamples } from "./examples.ts";
@@ -18,23 +19,20 @@ const checks: [string, () => string[] | Promise<string[]>][] = [
   ["redirects", checkUrls],
 ];
 
-/** The library's own README, specs and exports, checked from the repo's clone of mariner.js and mariner-poller. */
-const fromLibrary = (problem: string) => /^mariner(-poller)?\//.test(problem) || problem.endsWith("of mariner-js");
-
 let failed = 0;
 for (const [name, check] of checks) {
   const problems = await check();
-  const own = problems.filter((problem) => !fromLibrary(problem));
-  const library = problems.filter(fromLibrary);
+  const own = problems.filter((problem) => !isBehind(problem));
+  const behind = problems.filter(isBehind);
   if (own.length === 0) console.log(`ok    ${name}`);
   else {
     failed += 1;
     console.log(`FAIL  ${name}`);
     for (const problem of own) console.log(`      ${problem}`);
   }
-  if (library.length > 0) {
-    console.log(`WARN  ${name}: ${library.length} in the library's own files, to document after the release`);
-    for (const problem of library) console.log(`      ${problem}`);
+  if (behind.length > 0) {
+    console.log(`WARN  ${name}: ${behind.length} where the docs are behind the library`);
+    for (const problem of behind) console.log(`      ${problem}`);
   }
 }
 process.exit(failed === 0 ? 0 : 1);

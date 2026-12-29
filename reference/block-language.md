@@ -215,36 +215,36 @@ Makes the label open another diagram, named as `opens: "Shop code"`. On a Node o
 application shop "Shop" [opens: "Shop code"]
 ```
 
-### deboss {#deboss}
+### top-label {#top-label}
 
-Writes a Platform's Label flat on its top face, as its Platform label. On by default. `deboss: off` turns it off for this Platform, and in the Header it turns it off for the whole diagram. A Platform's own setting wins over the Header's. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+Writes a Platform's Label flat on its top face, as its top label. On by default. It was once called `deboss`, and the old names, such as `deboss-size`, are still read. `top-label: off` turns it off for this Platform, and in the Header it turns it off for the whole diagram. A Platform's own setting wins over the Header's. See [Top label](/learn/what-is-in-a-diagram#top-label) in Learn.
 
 ```mariner
-region q "Q" [deboss: off]
+region q "Q" [top-label: off]
 ```
 
-### deboss-size {#deboss-size}
+### top-label-size {#top-label-size}
 
-The letter size of a Platform label, in Units. It takes a number above 0, and is 2 unless said. Set in the Header it applies to the whole diagram. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+The letter size of a top label, in Units. It takes a number above 0, and is 2 unless said. Set in the Header it applies to the whole diagram. See [Top label](/learn/what-is-in-a-diagram#top-label) in Learn.
 
 ```mariner
-region q "Q" [deboss-size: 3]
+region q "Q" [top-label-size: 3]
 ```
 
-### deboss-align {#deboss-align}
+### top-label-align {#top-label-align}
 
-Where a Platform label sits along its face: `left`, `center` or `right`. Set in the Header it applies to the whole diagram. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+Where a top label sits along its face: `left`, `center` or `right`. Set in the Header it applies to the whole diagram. See [Top label](/learn/what-is-in-a-diagram#top-label) in Learn.
 
 ```mariner
-region q "Q" [deboss-align: center]
+region q "Q" [top-label-align: center]
 ```
 
-### deboss-color {#deboss-color}
+### top-label-color {#top-label-color}
 
-The colour of a Platform label, as a colour name or a hex value. Set in the Header it applies to the whole diagram. See [Platform label](/learn/what-is-in-a-diagram#platform-label) in Learn.
+The colour of a top label, as a colour name or a hex value. Set in the Header it applies to the whole diagram. See [Top label](/learn/what-is-in-a-diagram#top-label) in Learn.
 
 ```mariner
-region q "Q" [deboss-color: #ff8800]
+region q "Q" [top-label-color: #ff8800]
 ```
 
 ### platform-depth {#platform-depth}
@@ -257,7 +257,7 @@ region q "Q" [platform-depth: 0.5]
 
 ### platform-radius {#platform-radius}
 
-How round a Platform's corners are, seen from above, in Units: a number from 0, which is square, to 4. Unless said, each renderer draws its own corners. More than half the Platform's shorter side is drawn as half. Set in the Header it applies to the whole diagram. A Platform's own setting wins over the Header's, and Platforms nested in it don't take it. See [Platform depth](/learn/what-is-in-a-diagram#platform-depth) in Learn.
+How round a Platform's corners are, seen from above, in Units: a number from 0, which is square, to 4. It is 2 unless said. More than half the Platform's shorter side is drawn as half. Set in the Header it applies to the whole diagram. A Platform's own setting wins over the Header's, and Platforms nested in it don't take it. See [Platform depth](/learn/what-is-in-a-diagram#platform-depth) in Learn.
 
 ```mariner
 region q "Q" [platform-radius: 2]

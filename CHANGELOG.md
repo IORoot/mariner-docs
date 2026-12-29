@@ -8,6 +8,7 @@
 
 ### Changes
 
+- The site and the playground run mariner-js 0.8.1. The Reference has `top-label`, the new name of `deboss`.
 - The site and the playground count visits with Google Analytics, which sets cookies. Diagrams are not sent.
 
 ## 2026-12-28
