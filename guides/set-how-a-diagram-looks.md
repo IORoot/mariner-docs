@@ -18,6 +18,17 @@ Where the label sits on its object, and how far it moves, are set by `text-posit
 server web "Web" [text-position: top, text-offset: 0,-12]
 ```
 
+To lift a label clear of its object, make it a callout: a rounded box with a dotted line down to the object. [`text-line-length`](/reference/block-language#text-line-length) sets how long the line is:
+
+```mariner
+%%{ text-style: callout }%%
+server web "Web" [text-line-length: 10]
+database db "Orders" [right-of: web, gap: 10, text-line-length: 50]
+web --> db
+```
+
+In the header, as here, [`text-style`](/reference/block-language#text-style) makes every label a callout. On one node or link it changes only that one. A picture saved as a PNG or PDF leaves out the line and the edge of the box.
+
 A label can also open another diagram, with [`opens`](/reference/block-language#opens). This keeps infrastructure, the software on it and the code in that as separate diagrams.
 
 ## The whole diagram

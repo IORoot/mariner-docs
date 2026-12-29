@@ -39,7 +39,7 @@ The MCP server listens on `http://localhost:5180` by default, while `pnpm dev` r
 
 | Endpoint | What it does | Needs |
 | --- | --- | --- |
-| [`POST /mcp`](/api/mcp#the-endpoint) | Calls one of [18 tools](/api/mcp#tools). | The token |
+| [`POST /mcp`](/api/mcp#the-endpoint) | Calls one of [19 tools](/api/mcp#tools). | The token |
 
 These are all the endpoints there are. The playground's dev server has a few more under `/__mariner` and `/__live`. They are private to the playground and change without notice.
 

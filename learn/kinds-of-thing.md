@@ -26,6 +26,16 @@ An [`icon`](/reference/block-language#icon) attribute puts an Icon into one of t
 
 What a kind of Node is, such as `server`, whichever Renderer draws it: its size, its Icon slots and its Colour roles. The names of the registered kinds are listed by [`entityTypeNames`](/reference/mariner#entityTypeNames).
 
+## Flat shape {#flat-shape}
+
+One of the shapes of a [Mermaid](https://mermaid.js.org) flowchart, lying on the ground with its Label written on top. Its name is `flat-` and what Mermaid calls it, such as `flat-diamond`. [Flat shapes](/syntax/entity-types#flat-shapes) lists them all.
+
+::: details More detail
+
+A Flat shape is drawn afresh for the size it is given, so its lines and corners aren't stretched, and it is as high at any size. The plain solids, such as `diamond` and `sphere`, are not Flat shapes.
+
+:::
+
 ## Skin {#skin}
 
 How one Renderer draws one Entity type.

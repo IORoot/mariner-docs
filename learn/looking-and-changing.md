@@ -17,3 +17,13 @@ A change asked for on screen and written into the Source, leaving the rest of th
 ## Re-layout {#re-layout}
 
 Placing every Node afresh, forgetting where each one was last.
+
+## Auto arrange {#auto-arrange}
+
+An Edit that gives Nodes new places by a chosen method: along the Links, as a tree or in a grid. It moves every Node on the Level, or only those selected. What each Node stands on, and what it is linked to, stay the same.
+
+::: details More detail
+
+A Re-layout leaves a Node that has a place written in the Source where it is. Auto arrange replaces places set by hand, and writes the new ones into the Source. The [playground](/guides/use-the-playground#auto-arrange) has a menu for it, and [`arrangement`](/reference/mariner#arrangement) does it in code.
+
+:::

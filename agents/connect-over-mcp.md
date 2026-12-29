@@ -20,6 +20,7 @@ Ask for a change in words, and watch it happen in your tab:
 - Read the text in the playground tab and change it. Each change shows at once, is one step to undo, and is listed in the history.
 - Open a file in the tab, and save the tab's text to a file.
 - Take a picture of the diagram, set the camera, focus on a node, select a node or link, collapse and open platforms, switch renderer, and ask for a re-layout.
+- Arrange the whole diagram, or some of its nodes, along the links, as a tree or in a grid.
 
 It cannot write text that does not parse, or text that has changed since it read it. It cannot delete a file or reach anything outside the folder.
 
@@ -27,7 +28,7 @@ While a tab can be driven, it shows an **AI** button that flashes on each change
 
 ## The tools
 
-The server has 18 tools: for the language, for files, for the text in the tab, and for the view. Each one is listed with its arguments in the [MCP API](/api/mcp#tools). An AI tool reads the same list from the server by itself, so you don't have to give it to one.
+The server has 19 tools: for the language, for files, for the text in the tab, and for the view. Each one is listed with its arguments in the [MCP API](/api/mcp#tools). An AI tool reads the same list from the server by itself, so you don't have to give it to one.
 
 ## Remote and network access
 

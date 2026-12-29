@@ -429,6 +429,7 @@ const next = editSource(source, map, { type: "move", id: "web", dx: 1, dy: 0 });
 One change to a diagram. Its `type` says which kind, and the kind decides the other fields:
 
 - Place a Node: `move`, `resize`, `scale`, `rotate`.
+- Place many at once: `arrange`, which [`arrangement`](#arrangement) makes.
 - Add and remove: `add`, `duplicate`, `link`, `delete`.
 - Change a Node: `rename`, `entity-type`, `label`, `color`, `icon`, `opacity`, `flag`, `reset-style`.
 - Change a Link: `reshape`, `restyle`.
@@ -442,6 +443,68 @@ A view gives you one in its `edit` event, and you can make your own. Pass it to 
 import type { Edit } from "mariner-js";
 
 const move: Edit = { type: "move", id: "web", dx: 1, dy: 0 };
+```
+
+### arrangement {#arrangement}
+
+Works out new places for a diagram's Nodes, and resolves to an [`Edit`](#Edit) that puts them there. Pass it to [`editSource`](#editSource) with the same Map. It resolves to `undefined` if there is nothing to arrange, as with a single Object. See [Auto arrange](/learn/looking-and-changing#auto-arrange) in Learn.
+
+```ts fold=1-2
+import { arrangement, editSource, parse } from "mariner-js";
+declare const source: string;
+const map = await parse(source);
+const edit = await arrangement(map, { method: "tree" });
+const next = edit ? editSource(source, map, edit) : source;
+```
+
+### ArrangeOptions {#ArrangeOptions}
+
+What [`arrangement`](#arrangement) takes. See [Auto arrange](/learn/looking-and-changing#auto-arrange) in Learn.
+
+- `method`: one of [`ARRANGE_METHODS`](#ARRANGE_METHODS).
+- `ids`: the Nodes to arrange. One Platform's id arranges what is on it, and several ids arrange only those. Leave it out for all of them.
+- `spacing`: the least gap between them, in Units. See [`ARRANGE_SPACING`](#ARRANGE_SPACING).
+- `where`: the [`LayerRef`](#LayerRef) to arrange. It is the first Level and Layer unless said.
+
+```ts
+import type { ArrangeOptions } from "mariner-js";
+
+const options: ArrangeOptions = { method: "grid", ids: ["web", "db"], spacing: 6 };
+```
+
+### ARRANGE_METHODS {#ARRANGE_METHODS}
+
+The ways to arrange. See [Auto arrange](/learn/looking-and-changing#auto-arrange) in Learn.
+
+- `horizontal` and `vertical` follow the Links, along one side of the ground or the other.
+- `tree` puts parents above children, by the direction of the Links.
+- `grid` makes rows and columns in the order of the Source, and ignores the Links.
+- `keep` leaves the layout as it is, and only changes the gaps.
+
+```ts
+import { ARRANGE_METHODS } from "mariner-js";
+
+const methods: readonly string[] = ARRANGE_METHODS;
+```
+
+### ArrangeMethod {#ArrangeMethod}
+
+One of [`ARRANGE_METHODS`](#ARRANGE_METHODS). See [Auto arrange](/learn/looking-and-changing#auto-arrange) in Learn.
+
+```ts
+import type { ArrangeMethod } from "mariner-js";
+
+const method: ArrangeMethod = "horizontal";
+```
+
+### ARRANGE_SPACING {#ARRANGE_SPACING}
+
+The gap that [`arrangement`](#arrangement) leaves, in Units: the `least` it can be (2), the `most` (100), and the `usual`, which is used if you give none (4). See [Auto arrange](/learn/looking-and-changing#auto-arrange) in Learn.
+
+```ts
+import { ARRANGE_SPACING } from "mariner-js";
+
+const { least, most, usual } = ARRANGE_SPACING;
 ```
 
 ### EditError {#EditError}
@@ -488,7 +551,7 @@ const pack: EntityPack = { types: {} };
 
 ### EntityType {#EntityType}
 
-An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, whether it `holds` others once something is put in it, whether it `flips` face-up in the Top view (it does unless this is `false`), its `colourRoles`, its own `colours`, its `iconSlots`, the `anchors` where links join it, and its product `name`. A type that is only words has `words`. [Add entity types](/extend/entity-types) makes one. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
+An entity type: its `size` (footprint and `height`, in units), whether it is a `platform` other nodes stand on, whether it `holds` others once something is put in it, whether it `flips` face-up in the Top view (it does unless this is `false`), its `colourRoles`, its own `colours`, its `iconSlots`, the `anchors` where links join it, and its product `name`. A type that is only words has `words`, and a [flat shape](/learn/kinds-of-thing#flat-shape) has `flat`, which gives its outline for a size. [Add entity types](/extend/entity-types) makes one. See [Entity type](/learn/kinds-of-thing#entity-type) in Learn.
 
 ```ts
 import type { EntityType } from "mariner-js";
@@ -581,6 +644,16 @@ import { primitiveNames } from "mariner-js";
 const names: readonly string[] = primitiveNames;
 ```
 
+### flatShapeNames {#flatShapeNames}
+
+The names of the 52 [flat shapes](/syntax/entity-types#flat-shapes), such as `flat-diamond`. See [Flat shape](/learn/kinds-of-thing#flat-shape) in Learn.
+
+```ts
+import { flatShapeNames } from "mariner-js";
+
+const isFlat = (type: string): boolean => flatShapeNames.includes(type);
+```
+
 ### librarySections {#librarySections}
 
 Every section of the entity library, in order, with the types registered so far. Each type is in exactly one. See [Entity types](/learn/kinds-of-thing#entity-type) in Learn.
@@ -656,7 +729,7 @@ setIconUrlLoading(false);
 
 ### LabelLook {#LabelLook}
 
-How a label is set: its `size`, `color` and `background` (palette names, CSS colour names or hex values), its `font` (a built-in name, or a font installed on the reader's machine), its `padding`, its `position` and its `offset`. The text may also say where clicking it leads. See [Look](/learn/what-is-written#look) in Learn.
+How a label is set: its `size`, `color` and `background` (palette names, CSS colour names or hex values), its `font` (a built-in name, or a font installed on the reader's machine), its `padding`, its `position`, its `offset`, its [`style`](#LABEL_STYLES), the `lineLength` of a callout, and the `template` its live values are laid out by. The text may also say where clicking it leads. See [Look](/learn/what-is-written#look) in Learn.
 
 ```ts
 import type { LabelLook } from "mariner-js";
@@ -754,6 +827,26 @@ Where a label can sit on its object: `top`, `bottom`, `left`, `right` or `center
 import { POSITIONS } from "mariner-js";
 
 const positions: readonly string[] = POSITIONS;
+```
+
+### LABEL_STYLES {#LABEL_STYLES}
+
+The ways a label can be drawn, which [`text-style`](/reference/block-language#text-style) takes: `on-shape`, `standard` and `callout`. See [Look](/learn/what-is-written#look) in Learn.
+
+```ts
+import { LABEL_STYLES } from "mariner-js";
+
+const styles: readonly string[] = LABEL_STYLES;
+```
+
+### LabelStyleKind {#LabelStyleKind}
+
+One of [`LABEL_STYLES`](#LABEL_STYLES). See [Look](/learn/what-is-written#look) in Learn.
+
+```ts
+import type { LabelStyleKind } from "mariner-js";
+
+const style: LabelStyleKind = "callout";
 ```
 
 ### NODE_SIDES {#NODE_SIDES}
@@ -997,6 +1090,26 @@ The reply to an update: each id it could not apply, with why. The rest were appl
 import type { LiveReply } from "mariner-js";
 
 const reply: LiveReply = { rejected: [{ id: "ghost", reason: "unknown id" }] };
+```
+
+### DEFAULT_TEMPLATE {#DEFAULT_TEMPLATE}
+
+The template that lays out live values where none is written: a row for each metric, with a bar for a percentage. See [Live data template](/learn/live-data#live-data-template) in Learn.
+
+```ts
+import { DEFAULT_TEMPLATE } from "mariner-js";
+
+const html: string = DEFAULT_TEMPLATE;
+```
+
+### TEMPLATE_PRESETS {#TEMPLATE_PRESETS}
+
+Ready-made templates to start from, each with a `name` and its `template`: Table, Bars, Chips and Inline. See [Live data template](/learn/live-data#live-data-template) in Learn.
+
+```ts
+import { TEMPLATE_PRESETS } from "mariner-js";
+
+const table = TEMPLATE_PRESETS.find(({ name }) => name === "Table")?.template;
 ```
 
 ### connectUpdates {#connectUpdates}

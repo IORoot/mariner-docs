@@ -1,6 +1,6 @@
 # MCP tools
 
-A connected AI has 18 tools: it can read the language, work on files, change the diagram in your tab, and move the view. You don't call them yourself. Ask for what you want in words, and the AI picks them.
+A connected AI has 19 tools: it can read the language, work on files, change the diagram in your tab, and move the view. You don't call them yourself. Ask for what you want in words, and the AI picks them.
 
 To add the server to your AI tool, see [Connect over MCP](/agents/connect-over-mcp).
 

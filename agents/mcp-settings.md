@@ -19,3 +19,9 @@ The address the MCP server listens on. Unset, it listens on all addresses. `127.
 ### MARINER_MCP_DIR {#MARINER_MCP_DIR}
 
 The folder of `.mariner` files the MCP server can read and write. A relative path starts at the repo root. Default `diagrams`. See [Source](/learn/from-text-to-picture#source) in Learn.
+
+### MARINER_TRUSTED_ADDRESS {#MARINER_TRUSTED_ADDRESS}
+
+One IP address to treat as this machine. The playground's MCP tabs, and its MCP and live data settings, answer only this machine, and a browser that reaches a container comes from the address of Docker's network instead. Unset, no other address is trusted. It takes one exact address, with no ranges.
+
+[`docker compose up`](/guides/run-the-playground#with-docker) sets it for you. Anything that comes from the address is trusted, so publish the container's ports to `127.0.0.1` only.

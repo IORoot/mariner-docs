@@ -25,4 +25,26 @@ To see every renderer draw the same diagram, use the renderer list in the playgr
 
 The playground also serves an MCP endpoint, so an AI tool can read and change the diagram too. See [connect an AI to the playground over MCP](/agents/connect-over-mcp).
 
+## With Docker
+
+If you have Docker, one command runs the playground, with nothing else to install:
+
+```sh
+git clone https://github.com/IORoot/mariner.js
+cd mariner.js
+docker compose up
+```
+
+| Address | What it is |
+| --- | --- |
+| `http://localhost:8800` | The playground. |
+| `http://localhost:8801/mcp` | The [MCP server](/agents/connect-over-mcp). The command that adds it to Claude Code is in the output. |
+| `http://localhost:8802` | The [update server](/live-data/update-server), once you switch it on in [Settings](/learn/what-is-written#setting), under Live data. |
+
+Your `.mariner` files are in the `diagrams` folder. After you update your clone, run `docker compose up --build`.
+
+The ports are open to your computer only. Leave them that way, because the container treats your browser's Docker address [as your own machine](/agents/mcp-settings#MARINER_TRUSTED_ADDRESS).
+
+## Check your setup
+
 To check your setup, run the tests with `pnpm test`, and `pnpm build` to build the playground.

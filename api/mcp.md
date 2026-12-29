@@ -77,6 +77,7 @@ No tool deletes a file.
 | `replace_in_tab` | `passage`, `replacement`, `revision` | Replaces one passage, by the same rules as in a file. |
 | `replace_tab` | `source`, `revision` | Replaces the whole text. |
 | `open_in_tab` | `path`, `revision` | Opens a file in the tab. The revision is the tab's, not the file's. |
+| `arrange` | `method`, `ids?`, `spacing?` | Gives the nodes new places, by [Auto arrange](/learn/looking-and-changing#auto-arrange). `method` is `horizontal`, `vertical`, `tree`, `grid` or `keep`, and `spacing` is from 2 to 100. Give `ids` to arrange only those, or what is on one platform. |
 | `save_tab` | `path`, `revision?` | Saves the tab's text to a file. Give the file's revision only to write over an existing file. |
 
 The person sees each change at once, and can undo it.
@@ -90,7 +91,7 @@ These tools change how the diagram is seen, and never its text.
 | `picture` | none | Gives a PNG of the tab's diagram. If the text can't be drawn as it is now, a second message says why. |
 | `set_camera` | `angle?`, `panX?`, `panY?`, `zoom?`, `yaw?` | Moves the camera. `angle` is `iso` or `top`, and `zoom` is from 0.1 to 64. With no arguments it only says where the camera is. |
 | `set_renderer` | `renderer` | Changes the renderer. An empty string goes back to the one the text asks for. |
-| `relayout` | none | Places every node afresh. |
+| `relayout` | none | Places every node afresh, except those with a place written in the text. |
 | `select` | `id` | Selects a node or a link, to point it out to the person. An empty string selects nothing. |
 | `focus` | `id` | Puts a node in the middle of the view. |
 | `collapse` | `ids`, `collapsed` | Collapses these platforms, or opens them if `collapsed` is `false`. |

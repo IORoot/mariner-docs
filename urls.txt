@@ -18,6 +18,7 @@
 /agents/mcp-settings#MARINER_MCP_HOST
 /agents/mcp-settings#MARINER_MCP_PORT
 /agents/mcp-settings#MARINER_MCP_TOKEN
+/agents/mcp-settings#MARINER_TRUSTED_ADDRESS
 /agents/mcp-settings#mcp-settings
 /agents/mcp-tools
 /agents/mcp-tools#files
@@ -184,7 +185,9 @@
 /guides/make-diagrams-accessible#name-it-and-say-what-it-shows
 /guides/make-diagrams-accessible#what-each-reader-gets
 /guides/run-the-playground
+/guides/run-the-playground#check-your-setup
 /guides/run-the-playground#run-the-playground-locally
+/guides/run-the-playground#with-docker
 /guides/set-how-a-diagram-looks
 /guides/set-how-a-diagram-looks#choose-a-renderer
 /guides/set-how-a-diagram-looks#colours-and-opacity
@@ -232,6 +235,7 @@
 /guides/start-from-a-template#web-server
 /guides/use-the-playground
 /guides/use-the-playground#an-ai-in-the-tab
+/guides/use-the-playground#auto-arrange
 /guides/use-the-playground#changing-what-is-selected
 /guides/use-the-playground#drawing-connections
 /guides/use-the-playground#export
@@ -266,6 +270,7 @@
 /learn/kinds-of-thing#colour-role
 /learn/kinds-of-thing#colour-theme
 /learn/kinds-of-thing#entity-type
+/learn/kinds-of-thing#flat-shape
 /learn/kinds-of-thing#icon-slot
 /learn/kinds-of-thing#kinds-of-thing
 /learn/kinds-of-thing#pack
@@ -273,10 +278,12 @@
 /learn/kinds-of-thing#theme
 /learn/live-data
 /learn/live-data#live-data
+/learn/live-data#live-data-template
 /learn/live-data#metric
 /learn/live-data#poller
 /learn/live-data#stale
 /learn/looking-and-changing
+/learn/looking-and-changing#auto-arrange
 /learn/looking-and-changing#camera
 /learn/looking-and-changing#edit
 /learn/looking-and-changing#looking-and-changing
@@ -355,6 +362,7 @@
 /live-data/values
 /live-data/values#a-batch
 /live-data/values#bandwidth
+/live-data/values#lay-out-the-values
 /live-data/values#live-values
 /live-data/values#percentages
 /live-data/values#showing-a-metric
@@ -417,6 +425,7 @@
 /reference/block-language#left-of
 /reference/block-language#line
 /reference/block-language#link-attributes
+/reference/block-language#live-template
 /reference/block-language#node-attributes
 /reference/block-language#nudge
 /reference/block-language#opacity
@@ -437,10 +446,12 @@
 /reference/block-language#text-bg
 /reference/block-language#text-color
 /reference/block-language#text-font
+/reference/block-language#text-line-length
 /reference/block-language#text-offset
 /reference/block-language#text-padding
 /reference/block-language#text-position
 /reference/block-language#text-size
+/reference/block-language#text-style
 /reference/block-language#thickness
 /reference/block-language#to
 /reference/block-language#top-label
@@ -456,8 +467,12 @@
 /reference/environment
 /reference/environment#environment-variables
 /reference/mariner
+/reference/mariner#ARRANGE_METHODS
+/reference/mariner#ARRANGE_SPACING
 /reference/mariner#ARROWHEADS
 /reference/mariner#ARROW_SIZE_WORDS
+/reference/mariner#ArrangeMethod
+/reference/mariner#ArrangeOptions
 /reference/mariner#ArrowHeads
 /reference/mariner#ArrowSize
 /reference/mariner#Backdrop
@@ -468,6 +483,7 @@
 /reference/mariner#ColourPickerOptions
 /reference/mariner#DEFAULT_ARROW_SIZE
 /reference/mariner#DEFAULT_CAMERA
+/reference/mariner#DEFAULT_TEMPLATE
 /reference/mariner#DEFAULT_THICKNESS
 /reference/mariner#Edit
 /reference/mariner#EditError
@@ -478,8 +494,10 @@
 /reference/mariner#Gadget
 /reference/mariner#HEAD_SHAPES
 /reference/mariner#HeadShape
+/reference/mariner#LABEL_STYLES
 /reference/mariner#LINE_STYLES
 /reference/mariner#LabelLook
+/reference/mariner#LabelStyleKind
 /reference/mariner#LayerRef
 /reference/mariner#LibrarySection
 /reference/mariner#LineStyle
@@ -510,6 +528,7 @@
 /reference/mariner#SectionName
 /reference/mariner#SharedLookKey
 /reference/mariner#Size
+/reference/mariner#TEMPLATE_PRESETS
 /reference/mariner#THICKNESS_WORDS
 /reference/mariner#TOKEN_HEADER
 /reference/mariner#TRAFFIC
@@ -523,6 +542,7 @@
 /reference/mariner#ViewState
 /reference/mariner#VoxelSkin
 /reference/mariner#ago
+/reference/mariner#arrangement
 /reference/mariner#camera
 /reference/mariner#canListFonts
 /reference/mariner#colours
@@ -536,6 +556,7 @@
 /reference/mariner#entityTypeNames
 /reference/mariner#everyElement
 /reference/mariner#extendTheme
+/reference/mariner#flatShapeNames
 /reference/mariner#fontChoices
 /reference/mariner#fontMenu
 /reference/mariner#getEntityType
@@ -639,6 +660,7 @@
 /syntax/entity-types#dns
 /syntax/entity-types#entity-types
 /syntax/entity-types#firewall
+/syntax/entity-types#flat-shapes
 /syntax/entity-types#function
 /syntax/entity-types#games-console
 /syntax/entity-types#gateway

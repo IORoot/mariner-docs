@@ -191,12 +191,42 @@ Where a label sits on its object: `top`, `bottom`, `left`, `right` or `center`. 
 server web "Web" [text-position: top]
 ```
 
+### text-style {#text-style}
+
+How a label is drawn: `on-shape`, `standard` or `callout`. In the header it sets the style of every label. See [Look](/learn/what-is-written#look) in Learn.
+
+- `on-shape`, the default, writes the label on a [flat shape](/syntax/entity-types#flat-shapes). On anything else it is the same as `standard`.
+- `standard` is a plain box beside the object.
+- `callout` is a rounded box a little above the object, with a dotted line joining the two.
+
+```mariner
+server web "Web" [text-style: callout]
+```
+
+### text-line-length {#text-line-length}
+
+How long the dotted line of a `callout` label is, in CSS pixels: a whole number from 0 to 400. It is 24 unless said, and a crowded callout then moves higher to stay clear of other labels. A length you give is kept even where labels overlap. It does nothing to other styles. See [Look](/learn/what-is-written#look) in Learn.
+
+```mariner
+server web "Web" [text-style: callout, text-line-length: 40]
+```
+
 ### text-offset {#text-offset}
 
 Shifts a label by `x,y`, in CSS pixels, which need not be whole. Right and down are positive. See [Look](/learn/what-is-written#look) in Learn.
 
 ```mariner
 server web "Web" [text-offset: 0,-12]
+```
+
+### live-template {#live-template}
+
+Lays out the live values under a label in your own HTML, in double quotes. In the header it applies to every label. Without one, values are drawn as bars. The placeholders are listed in [Lay out the values](/live-data/values#lay-out-the-values). See [Live data template](/learn/live-data#live-data-template) in Learn.
+
+Inside the quotes, write `\q` for a double quote, `\n` for a new line and `\\` for a backslash. Single quotes need nothing. The playground's panels take plain HTML and do this for you.
+
+```mariner
+server web "Web" [live-template: "<b>{{cpu.value}}</b> {{cpu.unit}}"]
 ```
 
 ### href {#href}

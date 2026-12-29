@@ -14,7 +14,7 @@ Under `pnpm dev` there is no need to start it by hand: **[Settings](/learn/what-
 
 ![Settings, Live data: the Update server switch on, with its port and token](/guides/update-server.png)
 
- The port and token, `8787` and `dev-token` unless changed, can be edited while it is off. They are kept, with the switch, in `~/.config/mariner/live.json`, so a server left on starts with the next `pnpm dev`. It listens on `127.0.0.1` only, and takes none of the settings below. A built or hosted playground has no such switch.
+ The port and token, `8787` and `dev-token` unless changed, can be edited while it is off. They are kept, with the switch, in `~/.config/mariner/live.json`, so a server left on starts with the next `pnpm dev`. Of the settings below it takes two: `MARINER_HOST`, and `MARINER_PORT`, which wins over the port set here. A built or hosted playground has no such switch.
 
 ## Settings
 

@@ -27,7 +27,7 @@ a --> b
 
 ## Text settings
 
-`text-size`, `text-color`, `text-bg`, `text-font`, `text-padding`, `text-position` and `text-offset` set the labels of the whole diagram. Each one is the same as on a node, but applies to every node. See [Block language](/reference/block-language#text-size).
+`text-size`, `text-color`, `text-bg`, `text-font`, `text-padding`, `text-position`, `text-style`, `text-line-length` and `text-offset` set the labels of the whole diagram. Each one is the same as on a node, but applies to every node. See [Block language](/reference/block-language#text-size).
 
 ```mariner
 %%{ renderer: tech, text-size: 14, text-font: mono }%%

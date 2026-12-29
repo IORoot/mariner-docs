@@ -24,7 +24,33 @@ The metric names `up`, `bw-up` and `bw-down` have a meaning, as described below.
 
 ## Showing a metric
 
-A new metric starts hidden, so that a machine with thirty metrics doesn't fill the diagram. Only the dot for `up` shows by itself. To show another one, select the node or link and tick it in the list, or call `setMetricShown` on the [view](/api/javascript#show-live-values). The list has every metric that has arrived.
+A new metric starts hidden, so that a machine with thirty metrics doesn't fill the diagram. Only the dot for `up` shows by itself. To show another one, select the node or link and tick it in the list, or call `setMetricShown` on the [view](/api/javascript#show-live-values). The list has every metric that has arrived. A metric that a [template](#lay-out-the-values) names shows without a tick.
+
+## Lay out the values
+
+Values are drawn as bars unless you say otherwise. To lay them out your own way, write a [Live data template](/learn/live-data#live-data-template): HTML with a placeholder wherever a value goes.
+
+![Two servers with live values: the first has the default bars, and the second has a table laid out by its own template](/guides/live-template.png)
+
+The quickest way is in the playground. Select a node or link, open **Live data label** in its properties, and click **Table**, **Bars**, **Chips** or **Inline**. Then change the HTML it writes. **Live data label** in [Settings](/learn/what-is-written#setting) does the same for every label.
+
+In the text, it is the [`live-template`](/reference/block-language#live-template) attribute:
+
+```text
+server web "Web" [live-template: "<b>{{cpu}}</b> of cpu, {{ram}} of ram"]
+```
+
+| Write | To get |
+| --- | --- |
+| `{{cpu}}` | The value and unit of `cpu`. |
+| `{{cpu.value}}`, `{{cpu.unit}}`, `{{cpu.label}}`, `{{cpu.colour}}` | One part of it. |
+| `{{#cpu}}…{{/cpu}}` | What is inside, only when `cpu` has a value. |
+| `{{#metrics}}…{{/metrics}}` | What is inside, once for each ticked metric. Use `{{label}}`, `{{value}}`, `{{unit}}` and `{{colour}}` in it. |
+| `{{#percent}}…{{/percent}}` | Inside `{{#metrics}}`, what is shown only for a percentage. |
+
+A metric with no value gives nothing. A name can hold dots, slashes and spaces, as in `{{disk./Volumes/Data}}`.
+
+The HTML can use tables, SVG shapes, `<style>` and layout CSS, and a `<style>` applies only inside its own label. Scripts, images, forms, `url()` and positioning are taken out. A picture saved as a PNG or PDF leaves out a template's borders and SVG.
 
 ## Up and down
 A value of `up: false` marks the node as down. Its body, accent and light turn red until `up` is true again.

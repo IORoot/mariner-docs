@@ -338,6 +338,82 @@ wedge wedge "wedge"
 ```
 
 
+## Flat shapes
+
+To draw a flowchart, use the flat shapes. They are the shapes of [Mermaid's flowcharts](https://mermaid.js.org/syntax/flowchart.html), lying on the ground with the label written on top.
+
+```mariner
+flat-stadium start "Order placed"
+flat-diamond stock "In stock?"
+flat-document invoice "Send invoice"
+flat-rectangle reorder "Order more"
+start --> stock
+stock --> invoice : yes
+stock --> reorder : no
+```
+
+- **Size**: the words wrap inside the shape, and what doesn't fit ends in an ellipsis (…). Make room with [`size`](/reference/block-language#size), as `size: 20x14`. The lines and corners aren't stretched.
+- **Label**: to float the label beside the shape instead, set [`text-style`](/reference/block-language#text-style) to `standard` or `callout`. The smallest shapes, such as `flat-filled-circle`, have no room for words, so their labels always float.
+- **From Mermaid**: the playground turns a Mermaid flowchart into a diagram of these. See [Import](/guides/use-the-playground#import).
+
+There are 52, and [`flatShapeNames`](/reference/mariner#flatShapeNames) lists them in code:
+
+| Type | What it stands for |
+| --- | --- |
+| `flat-rectangle` | Process |
+| `flat-rounded-rectangle` | Event |
+| `flat-stadium` | Terminal point |
+| `flat-circle` | Start |
+| `flat-diamond` | Decision |
+| `flat-hexagon` | Prepare conditional |
+| `flat-lean-right` | Data input or output |
+| `flat-lean-left` | Data output or input |
+| `flat-trapezoid-bottom` | Priority action |
+| `flat-trapezoid-top` | Manual operation |
+| `flat-cylinder` | Database |
+| `flat-lined-cylinder` | Disk storage |
+| `flat-horizontal-cylinder` | Direct access storage |
+| `flat-data-store` | Data store |
+| `flat-framed-rectangle` | Subprocess |
+| `flat-lined-rectangle` | Lined process |
+| `flat-divided-rectangle` | Divided process |
+| `flat-window-pane` | Internal storage |
+| `flat-stacked-rectangle` | Multi-process |
+| `flat-tagged-rectangle` | Tagged process |
+| `flat-notched-rectangle` | Card |
+| `flat-sloped-rectangle` | Manual input |
+| `flat-half-rounded-rectangle` | Delay |
+| `flat-curved-trapezoid` | Display |
+| `flat-notched-pentagon` | Loop limit |
+| `flat-bow-tie-rectangle` | Stored data |
+| `flat-odd` | Odd |
+| `flat-flag` | Paper tape |
+| `flat-document` | Document |
+| `flat-lined-document` | Lined document |
+| `flat-stacked-document` | Multi-document |
+| `flat-tagged-document` | Tagged document |
+| `flat-triangle` | Extract |
+| `flat-flipped-triangle` | Manual file |
+| `flat-double-circle` | Stop, as a double circle |
+| `flat-small-circle` | Start, small |
+| `flat-framed-circle` | Stop |
+| `flat-filled-circle` | Junction |
+| `flat-crossed-circle` | Summary |
+| `flat-filled-rectangle` | Fork or join |
+| `flat-hourglass` | Collate |
+| `flat-lightning-bolt` | Communication link |
+| `flat-curly-brace` | Comment |
+| `flat-curly-brace-right` | Comment, brace on the right |
+| `flat-curly-braces` | Comment, braces on both sides |
+| `flat-person` | Person |
+| `flat-cloud` | Cloud |
+| `flat-bang` | Bang |
+| `flat-bucket` | Object storage bucket |
+| `flat-folder` | Folder |
+| `flat-browser` | Browser window |
+| `flat-console` | Terminal window |
+
+
 ## Platforms
 
 Platforms hold other nodes. See [Platforms](/syntax/platforms) for how nesting works.

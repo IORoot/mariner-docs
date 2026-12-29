@@ -239,6 +239,12 @@ export default defineConfig({
     languages: [marinerSource],
     config: (md) => {
       marinerMarkdown(md);
+      // Inline code is shown as written: without this, Vue would run a live data template's `{{cpu}}`.
+      const code = md.renderer.rules.code_inline!;
+      md.renderer.rules.code_inline = (tokens, idx, opts, env, self) => {
+        tokens[idx]!.attrSet("v-pre", "");
+        return code(tokens, idx, opts, env, self);
+      };
       // Spike S4: a `ts fold=1-4` fence keeps its range as data-fold on the <pre>.
       const fence = md.renderer.rules.fence!;
       md.renderer.rules.fence = (tokens, idx, opts, env, self) => {

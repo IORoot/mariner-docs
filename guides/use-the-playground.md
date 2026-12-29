@@ -18,7 +18,7 @@ A diagram is saved in this browser as you edit it. A new diagram, a template and
 
 The sidebar is where you write, add and inspect things. The diagram beside it redraws as you go.
 
-The sidebar has five tabs, with [Import, Export and Share](#import-export-and-share) under them, and a button at its edge folds it away.
+The sidebar has five tabs, and a button at its edge folds it away.
 
 | Tab      | What it holds                                                                                                |
 | -------- | ------------------------------------------------------------------------------------------------------------ |
@@ -38,8 +38,8 @@ On a phone, switch between the diagram and the sidebar with **Diagram** and **Ed
 
 Where there isn't room for the sidebar beside the diagram, as on a phone, the playground shows one pane at a time. Two buttons at the bottom of the screen switch between them:
 
-- **Diagram** is the pane you start in. It holds the diagram, with the toolbar and Import, Export and Share above it.
-- **Edit** holds the sidebar at full width, with its five tabs, the **Diagrams** button and those same controls.
+- **Diagram** is the pane you start in. It holds the diagram, with the toolbar above it.
+- **Edit** holds the sidebar at full width, with its five tabs.
 
 Switching keeps your text, the tab you were on and your view of the diagram. In the Library, tap a tile to add it, as a touch drag scrolls the list.
 
@@ -148,15 +148,46 @@ The Infra tab is two tables: the nodes, then the connections. Each row starts wi
 
 The table scrolls both ways. The header stays in view, and so do the picture and id when the sidebar is wide enough to show other columns beside them. The browser remembers the columns and the sort.
 
+## Auto arrange
+
+To tidy a diagram, open **Infra**, click **[Auto arrange](/learn/looking-and-changing#auto-arrange)**, and pick a layout. The menu stays open, so you can try another, and each one is a single step to undo.
+
+<video src="/guides/auto-arrange.mp4" poster="/guides/auto-arrange.jpg" aria-label="An untidy diagram is arranged horizontally, vertically, as a tree and in a grid from the Auto arrange menu" controls loop muted playsinline preload="none"></video>
+
+| Pick | To place objects |
+| --- | --- |
+| Horizontal | Along the connections, in one direction across the ground. |
+| Vertical | Along the connections, in the other direction. |
+| Tree | With parents above children, by the direction of the connections. |
+| Grid | In rows and columns, in the order of the text. |
+| Change spacing only | Where they are now, with only the gaps changed. |
+
+- **What it moves**: the whole diagram, or only what is selected. With one platform selected, it arranges what is on it. The top of the menu says which.
+- **Spacing** is the least gap between things, from 2 to 100 units. Moving the slider changes nothing until you pick a layout.
+- **What stays**: what each object stands on, and what it is connected to. Connections you shaped by hand lose their corners if an object on them moves.
+
+Auto arrange replaces places you set by dragging. A [re-layout](/learn/looking-and-changing#re-layout) doesn't.
+
 ## Import, export and share
 
 Save or send a diagram with **Import**, **Export** and **Share**.
 
-Three icons at the bottom of the sidebar, on every tab.
+All three are in Settings, under **Files**.
 
 ### Import
 
-Takes `.mariner` files, and Markdown files whose `mariner` blocks each become a diagram.
+Turns a Mermaid flowchart into a diagram, or opens your files. What you import opens as a new diagram, and the one you had open is left as it was.
+
+![The Import window, with a Mermaid flowchart pasted into it](/guides/import-mermaid.png)
+
+**A Mermaid flowchart**: paste it and click **Import**. You can paste a whole Markdown page, and each `mermaid` block in it becomes a diagram.
+
+- Each node becomes its [flat shape](/syntax/entity-types#flat-shapes), or the thing its label names, such as Redis or a load balancer.
+- Subgraphs become platforms. Lines keep their style, ends and labels.
+- Colours, links to pages and direction are left out.
+- Only flowcharts can be imported: those that start with `flowchart` or `graph`. If a line can't be read, the window says which, and keeps your text.
+
+**Files**: click **Choose files…** for `.mariner` files, and Markdown files whose `mariner` blocks each become a diagram.
 
 ### Export
 
@@ -190,11 +221,13 @@ The link always opens the public playground, even if you copied it from one that
 
 ![The Settings tab, with the Files and Config sections open](/guides/settings.png)
 
-- **Diagrams** lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete.
+- **Files** has [Import, Export and Share](#import-export-and-share), and lists every [saved diagram](/learn/from-text-to-picture#saved-diagram) as a pictured tile, with rename, duplicate and delete.
 - **Config** holds the performance panel, animation, [re-layout](/learn/looking-and-changing#re-layout) and the connection drawing settings above.
 - **Background** sets the colour behind the diagram or a ground texture: grass, fields, sea, sand, forest, snow or tarmac. A grid of lines, dots, crosses or triangles can go on top. These are the [`Backdrop`](/reference/mariner#Backdrop) options.
 - **MCP**, only under [`pnpm dev`](/guides/run-the-playground), starts and stops the [MCP server](/agents/connect-over-mcp), changes its port, and shows, copies or replaces its token.
-- **All labels** sets the font, size, colours and position of every label at once, written into the header. Where the browser allows it, the font menu can list the fonts installed on your machine. It asks permission once, loads them when you ask, and bundles nothing. A font only shows where it is installed.
+- **All labels** sets the style, font, size, colours and position of every label at once, written into the header. Where the browser allows it, the font menu can list the fonts installed on your machine. It asks permission once, loads them when you ask, and bundles nothing. A font only shows where it is installed.
+- **Live data label** sets how live values are laid out under every label. See [Lay out the values](/live-data/values#lay-out-the-values).
+- **[Platforms](/learn/what-is-in-a-diagram#platform)** sets how thick platforms are, and how round their corners are.
 - **[Colour themes](/learn/kinds-of-thing#colour-theme)** keep sets of colours to paint objects with, and **Reset all objects to default** takes every object's own colours away.
 - **Live data**, only under [`pnpm dev`](/guides/run-the-playground), switches the [update server](/live-data/update-server) on and off, and says when values last arrived. Which values are ticked on each object and connection is remembered by the browser.
 - **Keyboard** lists the [shortcuts](#keyboard-shortcuts).
