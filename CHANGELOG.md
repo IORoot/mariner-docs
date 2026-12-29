@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+### New features
+
+- Mariner for Obsidian is on Obsidian's community plugins, with a link from Other projects.
+
 ### Changes
 
 - The site and the playground count visits with Google Analytics, which sets cookies. Diagrams are not sent.

@@ -229,6 +229,7 @@ export default defineConfig({
           { text: "Mariner importer", link: "https://ioroot.github.io/mariner-importer/" },
           { text: "Mariner viewer", link: "https://ioroot.github.io/mariner-viewer/" },
           { text: "Mariner for Obsidian", link: "https://ioroot.github.io/mariner-obsidian/" },
+          { text: "Mariner in Obsidian community plugins", link: "https://community.obsidian.md/plugins/mariner" },
         ],
       },
     ],
