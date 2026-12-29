@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29
+
+### Changes
+
+- The site and the playground count visits with Google Analytics, which sets cookies. Diagrams are not sent.
+
 ## 2026-12-28
 
 ### New features
