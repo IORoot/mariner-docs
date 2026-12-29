@@ -238,12 +238,12 @@ const playThrough = async (index: number): Promise<string[]> => {
   const at = button.getBoundingClientRect();
   const corner = panel.getBoundingClientRect();
   expect(
-    corner.right - at.right <= 16 && corner.bottom - at.bottom <= 16 && at.top >= corner.top,
-    "has its button out of the corner",
+    corner.right - at.right <= 16 && at.right <= corner.right && at.top - corner.top <= 16 && at.top >= corner.top,
+    "has its button out of the top right corner",
   );
   expect(code.parentElement!.getBoundingClientRect().right <= at.left, "has code under its button");
   const other = copy.getBoundingClientRect();
-  expect(other.right <= at.left || other.bottom <= at.top, "has its copy button under its play button");
+  expect(other.right <= at.left, "has its copy button under its play button");
 
   /** Presses play, and waits for the code and diagram to clear. */
   const start = async () => {
