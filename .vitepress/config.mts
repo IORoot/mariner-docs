@@ -71,6 +71,7 @@ export default defineConfig({
       { text: "Playground", link: "https://marinerjs.com/playground/" },
     ],
     sidebar: [
+      { text: `${navIcons["Key features"]}Key features`, link: "/features" },
       {
         text: `${navIcons["Quick start"]}Quick start`,
         collapsed: true,

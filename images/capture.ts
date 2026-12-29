@@ -298,9 +298,9 @@ const DB = { x: 900, y: 370 };
 const PAIR = `server web "Web"
 database db "Orders" [right-of: web, gap: 12]`;
 
-/** Pans the diagram by so many px, from an empty corner of it. */
+/** Pans the diagram by so many px, from the empty ground above it. */
 const pan = async (page: Playground, dx: number, dy: number) => {
-  const from = await on(page, dx < 0 ? 0.9 : 0.1, 0.9);
+  const from = await on(page, dx < 0 ? 0.6 : 0.1, 0.08);
   await page.drag(from, { x: from.x + dx, y: from.y + dy }, { ms: 300 });
 };
 
@@ -559,7 +559,10 @@ const CAPTURES: Record<string, Capture> = {
     source: `cloud net "Internet"`,
     size: FILM,
     video: true,
-    ready: (page) => pan(page, -170, -70),
+    ready: async (page) => {
+      await widen(page, 450);
+      await pan(page, -170, -110);
+    },
     steps: async (page) => {
       await page.evaluate(`document.querySelector(".cm-content").focus()`);
       await page.send("Input.dispatchKeyEvent", {
@@ -570,11 +573,11 @@ const CAPTURES: Record<string, Capture> = {
       });
       await sleep(800);
       for (const line of [
-        `firewall fw "Firewall"`,
+        `firewall fw "Firewall" [right-of: net]`,
         `net --> fw`,
-        `server web "Web"`,
+        `server web "Web" [right-of: fw]`,
         `fw --> web`,
-        `database db "Orders"`,
+        `database db "Orders" [right-of: web]`,
         `web --> db`,
       ]) {
         await page.type(`\n${line}`);
@@ -587,7 +590,7 @@ const CAPTURES: Record<string, Capture> = {
     source: `%%{ live-template: "${bars("cpu", "ram")}" }%%\n${HOMELAB}`,
     size: FILM,
     folded: true,
-    zoom: 3,
+    zoom: 2,
     video: true,
     steps: async () => {
       const loads = [
@@ -613,7 +616,7 @@ const CAPTURES: Record<string, Capture> = {
     source: HOMELAB,
     size: FILM,
     folded: true,
-    zoom: 3,
+    zoom: 2,
     video: true,
     steps: async () => {
       const all = (db: boolean) => ({ web: { up: true }, fw: { up: true }, backup: { up: true }, db: { up: db } });
@@ -642,7 +645,7 @@ const CAPTURES: Record<string, Capture> = {
     source: HOMELAB,
     size: FILM,
     folded: true,
-    zoom: 3,
+    zoom: 2,
     video: true,
     steps: async (page) => {
       for (const look of [
@@ -695,6 +698,7 @@ const CAPTURES: Record<string, Capture> = {
       await page.drag({ x: 470, y: 300 }, { x: 800, y: 270 }, { button: "right", ms: 2200 });
       await page.wheel({ x: 480, y: 300 }, -100, 4);
       await page.wheel({ x: 480, y: 300 }, 100, 4);
+      await page.move({ x: 60, y: 560 }, 300);
       await page.use("#recentre-view");
       await sleep(1000);
       await page.use("#view-top");
@@ -750,7 +754,8 @@ const CAPTURES: Record<string, Capture> = {
     ).join("\n"),
     size: FILM,
     folded: true,
-    zoom: 3,
+    zoom: 1,
+    ready: (page) => pan(page, -40, 10),
     video: true,
     steps: () => sleep(5000),
   },
@@ -787,10 +792,10 @@ web2 --> redis`,
   "feature-focus": {
     source: `client user "Browser" [at: 0,0]
 load-balancer lb "Load balancer" [at: 16,0]
-server web1 "Web 1" [at: 34,-9]
-server web2 "Web 2" [at: 34,11]
-cache redis "Cache" [at: 52,-9]
-database db "Orders" [at: 52,11]
+server web1 "Web 1" [at: 36,-13]
+server web2 "Web 2" [at: 36,13]
+cache redis "Cache" [at: 54,-13]
+database db "Orders" [at: 54,13]
 user --> lb
 lb --> web1
 lb --> web2
@@ -1005,6 +1010,8 @@ for (const [name, { source, size = DESKTOP, video, address, folded, ready, zoom 
         await sleep(1500);
       }
       await ready?.(page);
+      // Off the diagram, where it shows no tooltip.
+      if (folded) await page.move({ x: 24, y: size.height - 24 }, 30);
       if (video) await record(page, async () => steps?.(page), join(OUT, `${name}.mp4`));
       else {
         await steps?.(page);
