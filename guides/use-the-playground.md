@@ -88,7 +88,7 @@ Drag a tile onto the ground, or onto a platform to put it inside, and a line is 
 
 **Templates** are starting points:
 
-- A home network, small homelab, small web business, medium business and large business.
+- A home network, small homelab, small web business, medium business, large business and office building.
 - Kubernetes cluster, Docker infrastructure and Nomad.
 - Web server, three-tier web, microservices, serverless API, CI/CD pipeline, site-to-site VPN and data centre rack.
 - AWS, Azure and Google Cloud applications.

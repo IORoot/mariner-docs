@@ -1,6 +1,6 @@
 # Start from a template
 
-The playground has 20 finished diagrams to start from. This page shows them all, so that you can pick the one closest to what you want to draw.
+The playground has 21 finished diagrams to start from. This page shows them all, so that you can pick the one closest to what you want to draw.
 
 **Open in the playground** opens the template as a diagram of your own. Nothing is saved until you change it. In the playground itself, the same templates are in the [Library](/guides/use-the-playground#the-library).
 
@@ -396,6 +396,73 @@ large-db-primary --> large-db-standby : Streaming replication [id: large-databas
 large-db-primary --> large-backups : Encrypted snapshots [id: large-production-backup]
 large-erp-db --> large-backups : Encrypted database backup [id: large-erp-offsite]
 large-files --> large-backups : Encrypted file backup [id: large-files-offsite]
+```
+
+### Office building
+
+A level for each floor, with its network, power and security as layers. Pick them bottom right.
+
+[Open in the playground](https://marinerjs.com/playground/#text=fVTBbtswDL3nKwgBvVX9AB8GbOu6S5AZC9qeZUVuBCtWICk1gqH_PkqiY7nYdBIpPpGP5LPv7uBX32upoLtoc9DjWwMCjHpXBnrrQAl5hN5Y6-5h0uEIOngYVZisG-7hbCflQIwH8EpenA5XEB6MuCrnH6DVcoBwVCfobAj2BE6_HcPDJmdnP5294MuUnMGfDQBeBMxnO04W-51OhrFeOzUJY2L0ZrMnsiLCIz8ki3Fju-7KyWfb6FE04hJp7oPT5wWcO2Ht43OESHFSTsToAclxctkjOhSLqCA6o0JEDdr6AdiL9jogJLkRkSYBbJfnlZuEoj_O-aqfBl6_7mbM7ZZQq64a2C7IVYTQiUMNUHSGsI-FbRtHUXAtB8T5l4V-BTBzr0BKThXY3EdBcE9aKziWa_pEAUf1og_Kphwfm1l9qBwfSvEt8rHpg7jph76P_wqI4GsFCSmV93ipx6SQSfca2KvmTzoL4xxsll-22DadPuV3-Ch_B7PJ2mxURbXmTWuOhasAKjFjEtFZcZkbqjLyrqtkNQVawapeDZiKNtDaHzXUwrRc5F65d8Q4a0-fFymtW9b4HZ1iiT4_QxRZlCjGRvyJYaATcrjgar6lM60GjxiJB3tu99V1lNVpoLnUDKDC1B1Va2AX_5LmWh93ZEAPizr_iK5LFoFcLw_zLw&name=Office+building&renderer=)
+
+```mariner-picture large
+%% Office building: a level for each floor, with its network, power and security as layers. Pick them bottom right.
+level "Ground floor" {
+  router ob-router "Router"
+  firewall ob-firewall "Firewall"
+  switch ob-lobby-switch "Lobby switch"
+  power-strip ob-lobby-power "PDU"
+  camera ob-door-camera "Door camera"
+  tablet ob-kiosk "Visitor kiosk"
+  layer "Network" {
+    ob-router --- ob-firewall : WAN
+    ob-firewall --- ob-lobby-switch : LAN
+    ob-lobby-switch --- ob-kiosk
+    ob-lobby-switch --- ob-door-camera
+  }
+  layer "Power" {
+    ob-lobby-power --> ob-router
+    ob-lobby-power --> ob-firewall
+    ob-lobby-power --> ob-lobby-switch
+    ob-lobby-power --> ob-kiosk
+  }
+  layer "Security" {
+    ob-door-camera --> ob-firewall : Video
+  }
+}
+
+level "First floor" {
+  switch ob-office-switch "Office switch"
+  power-strip ob-office-power "PDU"
+  access-point ob-wifi "Wi-Fi"
+  laptop ob-laptop "Laptops"
+  printer ob-printer "Printer"
+  layer "Network" {
+    ob-office-switch --- ob-wifi
+    ob-office-switch --- ob-printer
+    ob-wifi --- ob-laptop : Wi-Fi
+  }
+  layer "Power" {
+    ob-office-power --> ob-office-switch
+    ob-office-power --> ob-wifi : PoE
+    ob-office-power --> ob-printer
+  }
+}
+
+level "Server room" {
+  switch ob-core-switch "Core switch"
+  server ob-server "Server"
+  nas ob-backup "Backups"
+  ups ob-ups "UPS"
+  layer "Network" {
+    ob-core-switch --- ob-server
+    ob-server --> ob-backup : Nightly
+  }
+  layer "Power" {
+    ob-ups --> ob-core-switch
+    ob-ups --> ob-server
+    ob-ups --> ob-backup
+  }
+}
 ```
 
 ### Site-to-site VPN

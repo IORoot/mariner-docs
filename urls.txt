@@ -237,6 +237,7 @@
 /guides/start-from-a-template#medium-business
 /guides/start-from-a-template#microservices
 /guides/start-from-a-template#nomad
+/guides/start-from-a-template#office-building
 /guides/start-from-a-template#serverless-api
 /guides/start-from-a-template#shop-code
 /guides/start-from-a-template#site-to-site-vpn

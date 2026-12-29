@@ -3,6 +3,7 @@
  * parse error. Driven by `build.ts`, which saves the pictures under `public/diagrams`.
  */
 import { type MarinerMap, parse, registerIcons, render } from "mariner-js";
+import type { Frame } from "../.vitepress/diagrams.ts";
 import { frameMap, lookAt } from "../.vitepress/frame.ts";
 import { sampleIcons } from "../.vitepress/icons.ts";
 import type { Request } from "./build.ts";
@@ -64,9 +65,15 @@ Object.defineProperty(document, "hidden", { configurable: true, get: () => false
 
 /**
  * Draws a diagram with levels and leaves it on screen, with its level switcher, for the tool to photograph: a picture
- * from `exportPng` has no switcher. The diagram sits up and to the left, clear of it.
+ * from `exportPng` has no switcher. The diagram is fitted to `room`, and sits `shift` px left of and above the middle,
+ * clear of it.
  */
-(window as unknown as { stage: (source: string) => Promise<void> }).stage = async (source) => {
+type Stage = (source: string, room?: Frame, shift?: readonly [number, number]) => Promise<void>;
+(window as unknown as { stage: Stage }).stage = async (
+  source,
+  room = { width: 370, height: 290 },
+  shift = [100, 30],
+) => {
   document.body.style.margin = "0";
   document.body.innerHTML = "<style>button:not([data-mariner] button) { visibility: hidden }</style>";
   const element = document.createElement("div");
@@ -74,11 +81,11 @@ Object.defineProperty(document, "hidden", { configurable: true, get: () => false
   document.body.append(element);
   const map = await parse(source);
   const view = await render(map, element, { animate: true, labels: true });
-  const framing = frameMap(map, { width: 370, height: 290 });
+  const framing = frameMap(map, room);
   if (view && framing) {
     // Screen px to ground units: right is +x -y, down is +x +y.
-    const right = 100 / (11.31 * framing.zoom);
-    const down = 30 / (6.53 * framing.zoom);
+    const right = shift[0] / (11.31 * framing.zoom);
+    const down = shift[1] / (6.53 * framing.zoom);
     lookAt(view, element, { ...framing, x: framing.x + right + down, y: framing.y - right + down });
   }
   (window as unknown as { show: (level: number, layer: number) => Promise<void> }).show = async (level, layer) => {
