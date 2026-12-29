@@ -52,7 +52,7 @@ jobs:
         run: pnpm format:check
 
       - name: Test the checks
-        run: node --test checks/behind.check.ts
+        run: node --test checks/behind.check.ts images/retry.check.ts
 
   build:
     needs: [actionlint, check]

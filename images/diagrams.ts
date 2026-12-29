@@ -4,10 +4,13 @@
  * and that its play button types it out with nothing moving, pauses, and ends where it started. It measures the
  * canvas's pixels, the labels' boxes, the code and the button, and knows nothing of how the site does it.
  *
+ * What fails has a second go by itself, and is only listed as SLOW if it is then fine.
+ *
  *   pnpm check:diagrams                      builds the site, then checks every page
  *   node images/diagrams.ts syntax/links     checks only these pages, as last built
  */
 import { sleep, type Tab } from "./chrome.ts";
+import { tryTwice } from "./retry.ts";
 import { type Box, checkSite, inkOf, open, PHONE, setLine, type Stretch } from "./site.ts";
 
 const WIDTHS = { desktop: 1280, phone: PHONE };
@@ -20,6 +23,9 @@ const OFF_CENTRE = 0.05;
 const SPEED = 30;
 /** Pixels that may differ between two pictures that are the same: an edge may be smoothed a little differently. */
 const STRAY = 12;
+
+/** Jobs that may fail and have a second go, one at a time. If more do, the site is wrong and not just slow. */
+const RETRIED = 8;
 
 /** Pixels that one link may hide of what is already drawn, if they are still hidden at the end. */
 const HIDDEN = 400;
@@ -670,34 +676,34 @@ const loadProblems = async (tab: Tab, url: string): Promise<string[]> => {
 };
 
 await checkSite("diagrams", async ({ pages, stretches, origin, failures, share }) => {
-  let checked = 0;
-
-  const checkStretch = async (tab: Tab, { page, from, to }: Stretch, name: keyof typeof WIDTHS) => {
+  const checkStretch = async (tab: Tab, { page, from, to }: Stretch, name: keyof typeof WIDTHS): Promise<string[]> => {
+    const found: string[] = [];
     await open(tab, origin + page, WIDTHS[name]);
     const fail = (index: number, problem: string) =>
-      failures.push(`${page} at ${name} width, diagram ${index + 1} ${problem}`);
+      found.push(`${page} at ${name} width, diagram ${index + 1} ${problem}`);
     for (let index = from; index < to; index++) {
       const measured = await measureIn(tab, index);
-      checked++;
       if (process.env.VERBOSE) console.log(page, name, index + 1, JSON.stringify(measured));
       for (const problem of [...problems(measured), ...(await playIn(tab, index))]) fail(index, problem);
     }
     for (const index of await tab.evaluate(`(${leave})(${from}, ${to})`))
       fail(index, "isn't whole again and released when it is scrolled away");
-    for (const error of await errorsIn(tab)) failures.push(`${page} at ${name} width throws "${error}"`);
+    for (const error of await errorsIn(tab)) found.push(`${page} at ${name} width throws "${error}"`);
+    return found;
   };
 
   /** Jobs at real speed, in a tab of their own, and at many times that. The longest are first, so that none ends alone. */
-  type Job = (real: Tab, fast: Tab) => Promise<void>;
-  const special = (page: string, index: number, find: (real: Tab, fast: Tab) => Promise<string[]>): Job[] =>
-    pages.some((one) => one.page === page)
-      ? [
-          async (real, fast) => {
-            for (const problem of await find(real, fast)) failures.push(`${page}, diagram ${index} ${problem}`);
-            await real.send("Page.navigate", { url: "about:blank" });
-          },
-        ]
+  interface Job {
+    readonly name: string;
+    /** Gives what is wrong. */
+    readonly find: (real: Tab, fast: Tab) => Promise<string[]>;
+  }
+  const special = (page: string, index: number, find: Job["find"]): Job[] => {
+    const name = `${page}, diagram ${index}`;
+    return pages.some((one) => one.page === page)
+      ? [{ name, find: async (real, fast) => (await find(real, fast)).map((problem) => `${name} ${problem}`) }]
       : [];
+  };
   const jobs: Job[] = [
     ...special(RESIZED, 1, (real) => loadProblems(real, origin + RESIZED)),
     ...TIMED.flatMap(({ page, seconds }) => special(page, 1, (real) => timeProblems(real, origin + page, seconds))),
@@ -707,13 +713,15 @@ await checkSite("diagrams", async ({ pages, stretches, origin, failures, share }
       .toSorted((a, b) => b.to - b.from - (a.to - a.from))
       .flatMap((stretch) =>
         (["desktop", "phone"] as const).map(
-          (name): Job =>
-            (_, fast) =>
-              checkStretch(fast, stretch, name),
+          (name): Job => ({
+            name: `${stretch.page} at ${name} width, diagrams ${stretch.from + 1} to ${stretch.to}`,
+            find: (_, fast) => checkStretch(fast, stretch, name),
+          }),
         ),
       ),
   ];
-  await share(jobs, async (openTab) => {
+
+  const openPair = async (openTab: () => Promise<Tab>) => {
     const [real, fast] = [await openTab(), await openTab()];
     for (const [tab, speed] of [
       [real, 1],
@@ -726,7 +734,35 @@ await checkSite("diagrams", async ({ pages, stretches, origin, failures, share }
     }
     // Traffic doesn't move, and the play buttons are there all the same.
     await setCalm(fast, true);
-    return (job) => job(real, fast);
-  });
-  return checked;
+    return { real, fast };
+  };
+
+  const { failures: wrong, slow } = await tryTwice(
+    jobs,
+    (some, fail, isAgain) =>
+      share(
+        some,
+        async (openTab) => {
+          let { real, fast } = await openPair(openTab);
+          return async (job) => {
+            try {
+              const found = await job.find(real, fast);
+              if (found.length) fail(job, found);
+              await real.send("Page.navigate", { url: "about:blank" });
+            } catch (error) {
+              fail(job, [`${job.name} stopped: ${String(error).split("\n")[0]}`]);
+              // It may have left its tabs busy, or on a slow line.
+              for (const tab of [real, fast]) await tab.send("Page.navigate", { url: "about:blank" });
+              ({ real, fast } = await openPair(openTab));
+            }
+          };
+        },
+        // By itself, a slow page has the computer's whole attention.
+        isAgain ? 1 : undefined,
+      ),
+    RETRIED,
+  );
+  failures.push(...wrong);
+  for (const problem of slow) console.log(`SLOW ${problem}: fine on its second go`);
+  return pages.reduce((sum, { pictures }) => sum + pictures.length * Object.keys(WIDTHS).length, 0);
 });

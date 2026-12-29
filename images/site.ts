@@ -94,6 +94,8 @@ interface Site {
   share<T>(
     jobs: readonly T[],
     setUp: (openTab: () => Promise<Tab>) => Promise<(job: T) => Promise<void>>,
+    /** How many jobs run at once, if not the usual number. */
+    atOnce?: number,
   ): Promise<void>;
 }
 
@@ -132,10 +134,10 @@ export const checkSite = async (name: string, check: (site: Site) => Promise<num
       stretches,
       origin,
       failures,
-      async share(jobs, setUp) {
+      async share(jobs, setUp, atOnce = TABS) {
         const left = [...jobs];
         await Promise.all(
-          Array.from({ length: TABS }, async () => {
+          Array.from({ length: atOnce }, async () => {
             const work = await setUp(openTab);
             for (let job = left.shift(); job; job = left.shift()) await work(job);
           }),
