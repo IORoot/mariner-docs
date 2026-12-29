@@ -23,7 +23,7 @@ if (!templates.length) throw new Error("no templates found in templates.ts");
 /** The groups of the page, by template id. */
 const groups: Record<string, string[]> = {
   "Homes and small networks": ["home-network", "nomad", "homelab"],
-  "Businesses and sites": ["small-web-business", "medium-business", "large-business", "site-to-site-vpn", "data-centre-rack"],
+  "Businesses and sites": ["small-web-business", "medium-business", "large-business", "office-building", "site-to-site-vpn", "data-centre-rack"],
   "Web applications": ["web-server", "three-tier-web", "microservices", "serverless-api"],
   "Cloud providers": ["aws-web-app", "azure-web-app", "gcp-web-app"],
   "Containers and delivery": ["docker", "kubernetes", "ci-cd"],

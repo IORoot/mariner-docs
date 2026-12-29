@@ -50,6 +50,8 @@ export const sources = (): Map<string, Request> => {
 
 /** Tabs drawing at once: each picture takes a few seconds, as its traffic has to get going. */
 const TABS = 4;
+/** How much of a picture's width is kept clear for the level switcher, in px. */
+const SWITCHER = 340;
 
 const drawMissing = async (missing: [string, Request][]): Promise<string[]> => {
   const server = await createServer({
@@ -62,12 +64,30 @@ const drawMissing = async (missing: [string, Request][]): Promise<string[]> => {
   const failures: string[] = [];
   mkdirSync(PUBLIC, { recursive: true });
   const draw = async ({ send, evaluate }: Tab) => {
+    const open = async (size: Frame) => {
+      await send("Emulation.setDeviceMetricsOverride", { ...size, deviceScaleFactor: 1, mobile: false });
+      await send("Page.navigate", { url });
+      for (let i = 0; i < 200 && (await evaluate("typeof window.draw")) !== "function"; i++) await sleep(100);
+    };
     // Wide enough for the gallery picture (688 x 800) to be drawn whole.
-    await send("Emulation.setDeviceMetricsOverride", { width: 1400, height: 900, deviceScaleFactor: 1, mobile: false });
-    await send("Page.navigate", { url });
-    for (let i = 0; i < 200 && (await evaluate("typeof window.draw")) !== "function"; i++) await sleep(100);
+    const usual = { width: 1400, height: 900 };
+    await open(usual);
     for (let next = missing.shift(); next; next = missing.shift()) {
       const [name, request] = next;
+      // A diagram with levels is photographed on the page, as its level switcher is not part of an exported picture.
+      if (/^level /m.test(request.source)) {
+        const { width, height } = request.frame;
+        await open(request.frame);
+        const room = { width: width - SWITCHER, height };
+        await evaluate(
+          `window.stage(${JSON.stringify(request.source)}, ${JSON.stringify(room)}, [${SWITCHER / 2}, 0])`,
+        );
+        await sleep(3000);
+        const { data } = await send("Page.captureScreenshot", { format: "png" });
+        writeFileSync(join(PUBLIC, name), Buffer.from(data, "base64"));
+        await open(usual);
+        continue;
+      }
       const result: Picture = await evaluate(`window.draw(${JSON.stringify(request)})`);
       if ("error" in result)
         failures.push(`${name} (${JSON.stringify(request.source.split("\n")[0])}): ${result.error}`);
