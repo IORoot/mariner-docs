@@ -54,10 +54,25 @@
 }
 
 /* The icon sits to the left of each sidebar section's title, on the same line. */
-.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+.VPSidebar .VPSidebarItem.level-0 > .item > .text,
+.VPSidebar .link > .text:has(> .nav-icon) {
   display: flex;
   align-items: center;
   gap: 0.5em;
+}
+
+/* A page of its own, with no section to open, reads like the sections beside it. */
+.VPSidebar .link > .text:has(> .nav-icon) {
+  font-weight: 700;
+}
+
+/* The theme leaves more room under an open section, which it takes this for. */
+.VPSidebar .VPSidebarItem.level-0:has(> .items > .is-link .nav-icon) {
+  padding-bottom: 10px;
+}
+
+.VPSidebar .VPSidebarItem:not(.is-active) > .item > .link:not(:hover) > .text:has(> .nav-icon) {
+  color: var(--vp-c-text-1);
 }
 
 .VPSidebar .nav-icon {
@@ -434,6 +449,109 @@
   width: 100%;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
+}
+
+/* The Key features table: words on the left, level with the middle of the video on the right. On a phone, the video
+   goes under the words. */
+.vp-doc .top-features table {
+  display: table;
+  width: 100%;
+}
+
+/* Out of sight, still read by screen readers. */
+.vp-doc .top-features thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.vp-doc .top-features tr {
+  border: 0;
+  background: none;
+}
+
+.vp-doc .top-features tr + tr {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .top-features td {
+  padding: 40px 0;
+  border: 0;
+  vertical-align: middle;
+}
+
+.vp-doc .top-features td:first-child {
+  padding-right: 48px;
+}
+
+.vp-doc .top-features td:last-child {
+  width: 60%;
+}
+
+.vp-doc .top-features :is(.number, strong, .about) {
+  display: block;
+}
+
+.vp-doc .top-features .number {
+  color: var(--vp-c-brand-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vp-doc .top-features strong {
+  margin: 8px 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.vp-doc .top-features .about {
+  margin-bottom: 16px;
+  color: var(--vp-c-text-2);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.vp-doc .top-features a {
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.vp-doc .top-features a:hover {
+  text-decoration: underline;
+}
+
+.vp-doc .top-features a::after {
+  content: " →";
+}
+
+.vp-doc .top-features video {
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+
+@media (max-width: 767px) {
+  .vp-doc .top-features :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .vp-doc .top-features :is(td:first-child, td:last-child) {
+    width: 100%;
+    padding: 32px 0 20px;
+  }
+
+  .vp-doc .top-features td:last-child {
+    padding: 0 0 32px;
+  }
+
+  .vp-doc .top-features strong {
+    font-size: 21px;
+  }
 }
 
 /* A phone video, which would be taller than the screen at full width. */

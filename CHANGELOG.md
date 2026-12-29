@@ -4,6 +4,7 @@
 
 ### New features
 
+- Key features: a page with the 20 best features, each with a short video, and a table of every feature.
 - Documents mariner-js 0.8.1: Auto arrange, flat shapes, Mermaid import, live data templates, callout labels and running the playground with Docker.
 - Mariner for Obsidian is on Obsidian's community plugins, with a link from Other projects.
 
