@@ -40,6 +40,7 @@ export default defineConfig({
     ["link", { rel: "icon", href: `${base}favicon-32.png`, type: "image/png", sizes: "32x32" }],
     ["link", { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }],
     ["meta", { name: "theme-color", content: "#16303C" }],
+    ["script", { src: `${base}ga.js` }],
   ],
   transformHead: ({ title, description }) => [
     ["meta", { property: "og:type", content: "website" }],

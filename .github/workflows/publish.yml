@@ -102,6 +102,12 @@ jobs:
           cd packages/playground
           pnpm exec vite build --base /playground/ --outDir "$GITHUB_WORKSPACE/.vitepress/dist/playground" --emptyOutDir
 
+      # Added here, so that the library's playground carries no tracking when others run it.
+      - name: Count visits to the playground
+        run: |
+          sed -i 's#</head>#<script src="/ga.js"></script></head>#' .vitepress/dist/playground/index.html
+          grep -q '/ga.js' .vitepress/dist/playground/index.html
+
       # A missing page would otherwise only show up as a 404 on the live site.
       - name: Check the site is complete
         run: test -f .vitepress/dist/index.html && test -f .vitepress/dist/syntax/index.html && test -f .vitepress/dist/playground/index.html
